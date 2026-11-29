@@ -32,6 +32,20 @@ namespace BusinessLogic.Repository
             }
         }
 
+        public bool HasGuardianInfo(string studentId)
+        {
+            using (var conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (var cmd = new SqlCommand(
+                    "SELECT COUNT(1) FROM Students WHERE StudentId = @StudentId AND ISNULL(LTRIM(RTRIM(GuardianFirstName)), '') <> '' AND ISNULL(LTRIM(RTRIM(GuardianLastName)), '') <> ''", conn))
+                {
+                    cmd.Parameters.AddWithValue("@StudentId", studentId);
+                    return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+                }
+            }
+        }
+
         public Enrollment GetActiveEnrollment(string studentId)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
@@ -108,7 +122,7 @@ namespace BusinessLogic.Repository
                             SELECT ISNULL(SUM(p.AmountPaid), 0)
                             FROM Payments p
                             INNER JOIN Assessments a ON p.AssessmentId = a.AssessmentId
-                            WHERE a.StudentId = @StudentId AND a.SchoolYear = @SchoolYear AND a.Status <> 'Voided'", conn, tx))
+                            WHERE a.StudentId = @StudentId AND a.SchoolYear = @SchoolYear AND a.Status <> 'Voided' AND ISNULL(p.Status, 'Active') = 'Active'", conn, tx))
                         {
                             payCheck.Parameters.AddWithValue("@StudentId", studentId);
                             payCheck.Parameters.AddWithValue("@SchoolYear", schoolYear);
@@ -118,16 +132,14 @@ namespace BusinessLogic.Repository
                             {
                                 tx.Rollback();
                                 return (false,
-                                    $"Cannot cancel enrollment for School Year {schoolYear} because PHP {paidAmount:N2} in payments has already been recorded.\n\n" +
-                                    "Please coordinate with the Cashier / Accounting office for refund or withdrawal adjustment first.");
+                                    $"Cannot cancel enrollment for School Year {schoolYear} because ₱{paidAmount:N2} in active payments is recorded.\n\n" +
+                                    "Ask an Admin to void the payment in Payment History first before cancelling enrollment.");
                             }
                         }
 
                         using (var cancelCmd = new SqlCommand(@"
                             UPDATE Enrollments
-                            SET Status = 'Cancelled',
-                                CancellationReason = @Reason,
-                                CancelledDate = GETDATE()
+                            SET Status = 'Cancelled', CancellationReason = @Reason, CancelledDate = GETDATE()
                             WHERE EnrollmentId = @EnrollmentId", conn, tx))
                         {
                             cancelCmd.Parameters.AddWithValue("@Reason", reason);
@@ -136,8 +148,7 @@ namespace BusinessLogic.Repository
                         }
 
                         using (var voidAsmCmd = new SqlCommand(@"
-                            UPDATE Assessments
-                            SET Status = 'Voided'
+                            UPDATE Assessments SET Status = 'Voided'
                             WHERE StudentId = @StudentId AND SchoolYear = @SchoolYear AND Status IN ('Unpaid', 'Partial')", conn, tx))
                         {
                             voidAsmCmd.Parameters.AddWithValue("@StudentId", studentId);
@@ -146,7 +157,7 @@ namespace BusinessLogic.Repository
                         }
 
                         tx.Commit();
-                        return (true, $"Enrollment for School Year {schoolYear} has been cancelled/voided. The section slot has been released and any unpaid assessment was voided.");
+                        return (true, $"Enrollment for School Year {schoolYear} has been cancelled. The section slot was released and the unpaid assessment was voided.");
                     }
                     catch (Exception ex)
                     {
@@ -164,7 +175,6 @@ namespace BusinessLogic.Repository
                 conn.Open();
                 var cmd = new SqlCommand("SELECT Status FROM Students WHERE StudentId = @StudentId", conn);
                 cmd.Parameters.AddWithValue("@StudentId", studentId);
-
                 var result = cmd.ExecuteScalar();
                 return result != null ? result.ToString() : "";
             }
@@ -175,17 +185,74 @@ namespace BusinessLogic.Repository
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "SELECT COUNT(*) FROM Enrollments WHERE StudentId = @StudentId AND SchoolYear = @SchoolYear AND Status = 'Enrolled'";
+                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Enrollments WHERE StudentId = @StudentId AND SchoolYear = @SchoolYear AND Status = 'Enrolled'", conn))
+                {
+                    cmd.Parameters.AddWithValue("@StudentId", studentId);
+                    cmd.Parameters.AddWithValue("@SchoolYear", schoolYear);
+                    return (int)cmd.ExecuteScalar() > 0;
+                }
+            }
+        }
+
+        public (bool IsFull, int CurrentCount, int Capacity) CheckSectionCapacity(string sectionCode)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = @"
+                    SELECT s.Capacity,
+                           (SELECT COUNT(*) FROM Enrollments e WHERE e.SectionCode = s.SectionCode AND e.Status = 'Enrolled') AS CurrentCount
+                    FROM Sections s
+                    WHERE s.SectionCode = @SectionCode";
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@SectionCode", sectionCode);
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            int capacity = Convert.ToInt32(reader["Capacity"]);
+                            int currentCount = Convert.ToInt32(reader["CurrentCount"]);
+                            return (currentCount >= capacity, currentCount, capacity);
+                        }
+                    }
+                }
+            }
+            return (false, 0, 0);
+        }
+
+        public (bool HasUnpaidBalance, string UnpaidSchoolYear, decimal RemainingBalance) GetPreviousUnpaidBalance(string studentId, string targetSchoolYear)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = @"
+                    SELECT TOP 1
+                        a.SchoolYear,
+                        a.TotalAssessment - ISNULL((SELECT SUM(p.AmountPaid) FROM Payments p WHERE p.AssessmentId = a.AssessmentId AND ISNULL(p.Status, 'Active') = 'Active'), 0) AS RemainingBalance
+                    FROM Assessments a
+                    WHERE a.StudentId = @StudentId
+                      AND a.SchoolYear <> @TargetSchoolYear
+                      AND a.Status IN ('Unpaid', 'Partial')
+                    ORDER BY a.AssessmentDate DESC";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@StudentId", studentId);
-                    cmd.Parameters.AddWithValue("@SchoolYear", schoolYear);
+                    cmd.Parameters.AddWithValue("@TargetSchoolYear", targetSchoolYear);
 
-                    int count = (int)cmd.ExecuteScalar();
-                    return count > 0;
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            string unpaidYear = reader["SchoolYear"].ToString();
+                            decimal balance = Convert.ToDecimal(reader["RemainingBalance"]);
+                            if (balance > 0) return (true, unpaidYear, balance);
+                        }
+                    }
                 }
             }
+            return (false, "", 0m);
         }
 
         public (bool IsFull, int CurrentCount, int Capacity) CheckSectionCapacity(string sectionCode)

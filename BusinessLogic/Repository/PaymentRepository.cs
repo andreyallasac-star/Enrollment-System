@@ -16,10 +16,12 @@ namespace BusinessLogic.Repository
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                var cmd = new SqlCommand(
-                    "SELECT TOP 1 AssessmentId, TotalAssessment, Status FROM Assessments " +
-                    "WHERE StudentId = @StudentId AND Status IN ('Unpaid', 'Partial') " +
-                    "ORDER BY AssessmentDate DESC", conn);
+                var cmd = new SqlCommand(@"
+                    SELECT TOP 1 AssessmentId, SchoolYear, GradeLevel, SectionCode, TotalAssessment,
+                                 PaymentPlan, EnrollmentFee, InstallmentCount, InstallmentAmount, Status
+                    FROM Assessments
+                    WHERE StudentId = @StudentId AND Status IN ('Unpaid', 'Partial')
+                    ORDER BY AssessmentDate DESC", conn);
 
                 cmd.Parameters.AddWithValue("@StudentId", studentId);
 
@@ -30,7 +32,14 @@ namespace BusinessLogic.Repository
                         return new Assessment
                         {
                             AssessmentId = (int)reader["AssessmentId"],
+                            SchoolYear = reader["SchoolYear"].ToString(),
+                            GradeLevel = reader["GradeLevel"] != DBNull.Value ? reader["GradeLevel"].ToString() : "",
+                            SectionCode = reader["SectionCode"] != DBNull.Value ? reader["SectionCode"].ToString() : "",
                             TotalAssessment = (decimal)reader["TotalAssessment"],
+                            PaymentPlan = reader["PaymentPlan"] != DBNull.Value ? reader["PaymentPlan"].ToString() : "Full Payment",
+                            EnrollmentFee = reader["EnrollmentFee"] != DBNull.Value ? Convert.ToDecimal(reader["EnrollmentFee"]) : 0m,
+                            InstallmentCount = reader["InstallmentCount"] != DBNull.Value ? Convert.ToInt32(reader["InstallmentCount"]) : 0,
+                            InstallmentAmount = reader["InstallmentAmount"] != DBNull.Value ? Convert.ToDecimal(reader["InstallmentAmount"]) : 0m,
                             Status = reader["Status"].ToString()
                         };
                     }
@@ -44,10 +53,12 @@ namespace BusinessLogic.Repository
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                var cmd = new SqlCommand(
-                    "SELECT TOP 1 AssessmentId, TotalAssessment, Status FROM Assessments " +
-                    "WHERE StudentId = @StudentId AND Status <> 'Voided' " +
-                    "ORDER BY AssessmentDate DESC", conn);
+                var cmd = new SqlCommand(@"
+                    SELECT TOP 1 AssessmentId, SchoolYear, GradeLevel, SectionCode, TotalAssessment,
+                                 PaymentPlan, EnrollmentFee, InstallmentCount, InstallmentAmount, Status
+                    FROM Assessments
+                    WHERE StudentId = @StudentId AND Status <> 'Voided'
+                    ORDER BY AssessmentDate DESC", conn);
 
                 cmd.Parameters.AddWithValue("@StudentId", studentId);
 
@@ -58,7 +69,14 @@ namespace BusinessLogic.Repository
                         return new Assessment
                         {
                             AssessmentId = (int)reader["AssessmentId"],
+                            SchoolYear = reader["SchoolYear"].ToString(),
+                            GradeLevel = reader["GradeLevel"] != DBNull.Value ? reader["GradeLevel"].ToString() : "",
+                            SectionCode = reader["SectionCode"] != DBNull.Value ? reader["SectionCode"].ToString() : "",
                             TotalAssessment = (decimal)reader["TotalAssessment"],
+                            PaymentPlan = reader["PaymentPlan"] != DBNull.Value ? reader["PaymentPlan"].ToString() : "Full Payment",
+                            EnrollmentFee = reader["EnrollmentFee"] != DBNull.Value ? Convert.ToDecimal(reader["EnrollmentFee"]) : 0m,
+                            InstallmentCount = reader["InstallmentCount"] != DBNull.Value ? Convert.ToInt32(reader["InstallmentCount"]) : 0,
+                            InstallmentAmount = reader["InstallmentAmount"] != DBNull.Value ? Convert.ToDecimal(reader["InstallmentAmount"]) : 0m,
                             Status = reader["Status"].ToString()
                         };
                     }
@@ -75,12 +93,12 @@ namespace BusinessLogic.Repository
                 SqlCommand cmd;
                 if (assessmentId.HasValue && assessmentId.Value > 0)
                 {
-                    cmd = new SqlCommand("SELECT ISNULL(SUM(AmountPaid), 0) FROM Payments WHERE AssessmentId = @AssessmentId", conn);
+                    cmd = new SqlCommand("SELECT ISNULL(SUM(AmountPaid), 0) FROM Payments WHERE AssessmentId = @AssessmentId AND ISNULL(Status, 'Active') = 'Active'", conn);
                     cmd.Parameters.AddWithValue("@AssessmentId", assessmentId.Value);
                 }
                 else
                 {
-                    cmd = new SqlCommand("SELECT ISNULL(SUM(AmountPaid), 0) FROM Payments WHERE StudentId = @StudentId", conn);
+                    cmd = new SqlCommand("SELECT ISNULL(SUM(AmountPaid), 0) FROM Payments WHERE StudentId = @StudentId AND ISNULL(Status, 'Active') = 'Active'", conn);
                     cmd.Parameters.AddWithValue("@StudentId", studentId);
                 }
                 return Convert.ToDecimal(cmd.ExecuteScalar());
@@ -98,14 +116,16 @@ namespace BusinessLogic.Repository
                 {
                     try
                     {
-                        var cmd = new SqlCommand(
-                            "INSERT INTO Payments (StudentId, AssessmentId, AmountPaid, PaymentMethod, ProcessedBy, PaymentDate) " +
-                            "OUTPUT INSERTED.ReceiptId " +
-                            "VALUES (@StudentId, @AssessmentId, @AmountPaid, @PaymentMethod, @ProcessedBy, GETDATE())", conn, tx);
+                        var cmd = new SqlCommand(@"
+                            INSERT INTO Payments (StudentId, AssessmentId, AmountPaid, AmountTendered, ChangeAmount, PaymentMethod, ProcessedBy, PaymentDate, Status)
+                            OUTPUT INSERTED.ReceiptId
+                            VALUES (@StudentId, @AssessmentId, @AmountPaid, @AmountTendered, @ChangeAmount, @PaymentMethod, @ProcessedBy, GETDATE(), 'Active')", conn, tx);
 
                         cmd.Parameters.AddWithValue("@StudentId", payment.StudentId);
                         cmd.Parameters.AddWithValue("@AssessmentId", targetAssessmentId > 0 ? (object)targetAssessmentId : DBNull.Value);
                         cmd.Parameters.AddWithValue("@AmountPaid", payment.AmountPaid);
+                        cmd.Parameters.AddWithValue("@AmountTendered", payment.AmountTendered > 0 ? payment.AmountTendered : payment.AmountPaid);
+                        cmd.Parameters.AddWithValue("@ChangeAmount", payment.ChangeAmount);
                         cmd.Parameters.AddWithValue("@PaymentMethod", payment.PaymentMethod);
                         cmd.Parameters.AddWithValue("@ProcessedBy", payment.ProcessedBy);
 
@@ -113,20 +133,7 @@ namespace BusinessLogic.Repository
                         int receiptId = result != null ? Convert.ToInt32(result) : 0;
 
                         if (receiptId > 0 && targetAssessmentId > 0)
-                        {
-                            var updateCmd = new SqlCommand(@"
-                                DECLARE @TotalPaid DECIMAL(18,2) = (SELECT ISNULL(SUM(AmountPaid), 0) FROM Payments WHERE AssessmentId = @AssessmentId);
-                                UPDATE Assessments
-                                SET Status = CASE
-                                    WHEN @TotalPaid >= TotalAssessment THEN 'Paid'
-                                    WHEN @TotalPaid > 0 THEN 'Partial'
-                                    ELSE 'Unpaid'
-                                END
-                                WHERE AssessmentId = @AssessmentId;", conn, tx);
-
-                            updateCmd.Parameters.AddWithValue("@AssessmentId", targetAssessmentId);
-                            updateCmd.ExecuteNonQuery();
-                        }
+                            RecalculateAssessmentStatus(conn, tx, targetAssessmentId);
 
                         tx.Commit();
                         return receiptId;
@@ -140,6 +147,75 @@ namespace BusinessLogic.Repository
             }
         }
 
+        public (bool Success, string Message) VoidPayment(int receiptId, string reason)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (SqlTransaction tx = conn.BeginTransaction())
+                {
+                    try
+                    {
+                        int assessmentId = 0;
+                        string currentStatus = "";
+                        using (var checkCmd = new SqlCommand("SELECT ISNULL(AssessmentId, 0) AS AssessmentId, ISNULL(Status, 'Active') AS Status FROM Payments WHERE ReceiptId = @ReceiptId", conn, tx))
+                        {
+                            checkCmd.Parameters.AddWithValue("@ReceiptId", receiptId);
+                            using (var r = checkCmd.ExecuteReader())
+                            {
+                                if (!r.Read())
+                                {
+                                    tx.Rollback();
+                                    return (false, "Receipt not found.");
+                                }
+                                assessmentId = Convert.ToInt32(r["AssessmentId"]);
+                                currentStatus = r["Status"].ToString();
+                            }
+                        }
+
+                        if (currentStatus == "Voided")
+                        {
+                            tx.Rollback();
+                            return (false, $"Receipt #{receiptId} has already been voided.");
+                        }
+
+                        using (var voidCmd = new SqlCommand("UPDATE Payments SET Status = 'Voided', VoidReason = @Reason WHERE ReceiptId = @ReceiptId", conn, tx))
+                        {
+                            voidCmd.Parameters.AddWithValue("@Reason", reason);
+                            voidCmd.Parameters.AddWithValue("@ReceiptId", receiptId);
+                            voidCmd.ExecuteNonQuery();
+                        }
+
+                        if (assessmentId > 0)
+                            RecalculateAssessmentStatus(conn, tx, assessmentId);
+
+                        tx.Commit();
+                        return (true, $"Payment Receipt #{receiptId} has been voided and the student's balance was recalculated.");
+                    }
+                    catch (Exception ex)
+                    {
+                        tx.Rollback();
+                        return (false, "Database error while voiding payment: " + ex.Message);
+                    }
+                }
+            }
+        }
+
+        private void RecalculateAssessmentStatus(SqlConnection conn, SqlTransaction tx, int assessmentId)
+        {
+            var updateCmd = new SqlCommand(@"
+                DECLARE @TotalPaid DECIMAL(18,2) = (SELECT ISNULL(SUM(AmountPaid), 0) FROM Payments WHERE AssessmentId = @AssessmentId AND ISNULL(Status, 'Active') = 'Active');
+                UPDATE Assessments
+                SET Status = CASE
+                    WHEN @TotalPaid >= TotalAssessment THEN 'Paid'
+                    WHEN @TotalPaid > 0 THEN 'Partial'
+                    ELSE 'Unpaid'
+                END
+                WHERE AssessmentId = @AssessmentId AND Status <> 'Voided';", conn, tx);
+            updateCmd.Parameters.AddWithValue("@AssessmentId", assessmentId);
+            updateCmd.ExecuteNonQuery();
+        }
+
         public InvoiceData GetInvoiceDetails(int receiptId)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
@@ -147,29 +223,23 @@ namespace BusinessLogic.Repository
                 conn.Open();
                 string query = @"
                     SELECT
-                        p.ReceiptId,
-                        p.PaymentDate,
-                        p.StudentId,
+                        p.ReceiptId, p.PaymentDate, p.StudentId,
                         s.FirstName + ' ' + ISNULL(s.MiddleName + ' ', '') + s.LastName AS StudentName,
-                        ISNULL(a.SchoolYear, ISNULL(e.SchoolYear, 'N/A')) AS SchoolYear,
-                        ISNULL(sec.GradeLevel, 'N/A') AS GradeLevel,
+                        ISNULL(a.SchoolYear, 'N/A') AS SchoolYear,
+                        ISNULL(a.GradeLevel, ISNULL(sec.GradeLevel, 'N/A')) AS GradeLevel,
                         ISNULL(sec.SectionName, 'N/A') AS Section,
-                        p.PaymentMethod,
-                        p.AmountPaid,
+                        p.PaymentMethod, p.AmountPaid,
+                        ISNULL(p.AmountTendered, p.AmountPaid) AS AmountTendered,
+                        ISNULL(p.ChangeAmount, 0) AS ChangeAmount,
+                        ISNULL(p.Status, 'Active') AS Status,
+                        ISNULL(p.VoidReason, '') AS VoidReason,
                         ISNULL(a.TotalAssessment, p.AmountPaid) AS TotalAssessment,
-                        ISNULL((SELECT SUM(p2.AmountPaid) FROM Payments p2 WHERE p2.AssessmentId = p.AssessmentId AND p2.ReceiptId <= p.ReceiptId), p.AmountPaid) AS TotalPaidToDate,
+                        ISNULL((SELECT SUM(p2.AmountPaid) FROM Payments p2 WHERE p2.AssessmentId = p.AssessmentId AND p2.ReceiptId <= p.ReceiptId AND ISNULL(p2.Status, 'Active') = 'Active'), 0) AS TotalPaidToDate,
                         p.ProcessedBy
                     FROM Payments p
                     INNER JOIN Students s ON p.StudentId = s.StudentId
                     LEFT JOIN Assessments a ON p.AssessmentId = a.AssessmentId
-                    OUTER APPLY (
-                        SELECT TOP 1 en.SchoolYear, en.SectionCode
-                        FROM Enrollments en
-                        WHERE en.StudentId = p.StudentId
-                          AND (a.SchoolYear IS NULL OR en.SchoolYear = a.SchoolYear)
-                        ORDER BY CASE WHEN en.Status = 'Enrolled' THEN 0 ELSE 1 END, en.EnrollmentDate DESC
-                    ) e
-                    LEFT JOIN Sections sec ON e.SectionCode = sec.SectionCode
+                    LEFT JOIN Sections sec ON a.SectionCode = sec.SectionCode
                     WHERE p.ReceiptId = @ReceiptId";
 
                 using (var cmd = new SqlCommand(query, conn))
@@ -190,6 +260,10 @@ namespace BusinessLogic.Repository
                                 Section = r["Section"].ToString(),
                                 PaymentMethod = r["PaymentMethod"].ToString(),
                                 AmountPaid = Convert.ToDecimal(r["AmountPaid"]),
+                                AmountTendered = Convert.ToDecimal(r["AmountTendered"]),
+                                ChangeAmount = Convert.ToDecimal(r["ChangeAmount"]),
+                                Status = r["Status"].ToString(),
+                                VoidReason = r["VoidReason"].ToString(),
                                 TotalAssessment = Convert.ToDecimal(r["TotalAssessment"]),
                                 TotalPaidToDate = Convert.ToDecimal(r["TotalPaidToDate"]),
                                 ProcessedBy = r["ProcessedBy"].ToString()
@@ -208,15 +282,13 @@ namespace BusinessLogic.Repository
             {
                 conn.Open();
                 string query = assessmentId > 0
-                    ? "SELECT ReceiptId, PaymentDate, PaymentMethod, ProcessedBy, AmountPaid FROM Payments WHERE AssessmentId = @AssessmentId ORDER BY PaymentDate ASC, ReceiptId ASC"
-                    : "SELECT ReceiptId, PaymentDate, PaymentMethod, ProcessedBy, AmountPaid FROM Payments WHERE StudentId = @StudentId ORDER BY PaymentDate ASC, ReceiptId ASC";
+                    ? "SELECT ReceiptId, PaymentDate, PaymentMethod, ProcessedBy, AmountPaid, ISNULL(Status, 'Active') AS Status FROM Payments WHERE AssessmentId = @AssessmentId ORDER BY PaymentDate ASC, ReceiptId ASC"
+                    : "SELECT ReceiptId, PaymentDate, PaymentMethod, ProcessedBy, AmountPaid, ISNULL(Status, 'Active') AS Status FROM Payments WHERE StudentId = @StudentId ORDER BY PaymentDate ASC, ReceiptId ASC";
 
                 using (var cmd = new SqlCommand(query, conn))
                 {
-                    if (assessmentId > 0)
-                        cmd.Parameters.AddWithValue("@AssessmentId", assessmentId);
-                    else
-                        cmd.Parameters.AddWithValue("@StudentId", studentId);
+                    if (assessmentId > 0) cmd.Parameters.AddWithValue("@AssessmentId", assessmentId);
+                    else cmd.Parameters.AddWithValue("@StudentId", studentId);
 
                     using (var r = cmd.ExecuteReader())
                     {
@@ -228,7 +300,8 @@ namespace BusinessLogic.Repository
                                 PaymentDate = Convert.ToDateTime(r["PaymentDate"]),
                                 PaymentMethod = r["PaymentMethod"].ToString(),
                                 ProcessedBy = r["ProcessedBy"].ToString(),
-                                AmountPaid = Convert.ToDecimal(r["AmountPaid"])
+                                AmountPaid = Convert.ToDecimal(r["AmountPaid"]),
+                                Status = r["Status"].ToString()
                             });
                         }
                     }
@@ -242,16 +315,12 @@ namespace BusinessLogic.Repository
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "SELECT PaymentDate, PaymentMethod, AmountPaid, ReceiptId FROM Payments WHERE StudentId = @StudentId ORDER BY PaymentDate DESC";
-
+                string query = "SELECT PaymentDate, PaymentMethod, AmountPaid, ReceiptId, ISNULL(Status, 'Active') AS Status FROM Payments WHERE StudentId = @StudentId ORDER BY PaymentDate DESC";
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@StudentId", studentId);
                     DataTable dt = new DataTable();
-                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                    {
-                        da.Fill(dt);
-                    }
+                    using (SqlDataAdapter da = new SqlDataAdapter(cmd)) da.Fill(dt);
                     return dt;
                 }
             }
@@ -262,15 +331,12 @@ namespace BusinessLogic.Repository
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-
                 using (SqlCommand cmd = new SqlCommand("SearchPaymentHistory", conn))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-
                     cmd.Parameters.AddWithValue("@DateFrom", dateFrom.Date);
                     cmd.Parameters.AddWithValue("@DateTo", dateTo.Date);
-                    cmd.Parameters.AddWithValue("@StudentId",
-                        string.IsNullOrWhiteSpace(studentId) ? (object)DBNull.Value : studentId.Trim());
+                    cmd.Parameters.AddWithValue("@StudentId", string.IsNullOrWhiteSpace(studentId) ? (object)DBNull.Value : studentId.Trim());
 
                     if (!string.IsNullOrWhiteSpace(receiptId) && int.TryParse(receiptId.Trim(), out int parsedReceiptId))
                         cmd.Parameters.AddWithValue("@ReceiptId", parsedReceiptId);
@@ -278,10 +344,7 @@ namespace BusinessLogic.Repository
                         cmd.Parameters.AddWithValue("@ReceiptId", DBNull.Value);
 
                     DataTable dt = new DataTable();
-                    using (SqlDataAdapter da = new SqlDataAdapter(cmd))
-                    {
-                        da.Fill(dt);
-                    }
+                    using (SqlDataAdapter da = new SqlDataAdapter(cmd)) da.Fill(dt);
                     return dt;
                 }
             }
