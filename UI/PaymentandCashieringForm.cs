@@ -31,10 +31,47 @@ namespace UI
             dataGridView1.DefaultCellStyle.ForeColor = System.Drawing.Color.Black;
             dataGridView1.DefaultCellStyle.BackColor = System.Drawing.Color.White;
             dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.White;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.ReadOnly = true;
 
-            cmbPaymentMethod.Items.AddRange(new string[] { "Cash", "GCash", "Bank Transfer" });
+            cmbPaymentMethod.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbPaymentMethod.Items.AddRange(new string[] { "Cash (Full Payment)", "Installment" });
 
             ClearForm();
+        }
+
+        private void cmbPaymentMethod_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ApplyPaymentMode();
+        }
+
+        private void ApplyPaymentMode()
+        {
+            bool canPay = _currentAssessmentId > 0 && _currentBalance > 0;
+            btnConfirm.Enabled = canPay;
+            txtPaymentAmount.Enabled = canPay;
+
+            if (!canPay)
+            {
+                txtPaymentAmount.ReadOnly = false;
+                txtPaymentAmount.BackColor = Color.White;
+                txtPaymentAmount.Clear();
+                return;
+            }
+
+            string selectedMode = cmbPaymentMethod.SelectedItem?.ToString();
+            if (selectedMode == "Cash (Full Payment)")
+            {
+                txtPaymentAmount.Text = _currentBalance.ToString("F2");
+                txtPaymentAmount.ReadOnly = true;
+                txtPaymentAmount.BackColor = SystemColors.Control;
+            }
+            else
+            {
+                txtPaymentAmount.ReadOnly = false;
+                txtPaymentAmount.BackColor = Color.White;
+                txtPaymentAmount.Clear();
+            }
         }
 
         private void btnSearchID_Click(object sender, EventArgs e)
@@ -56,6 +93,8 @@ namespace UI
             lblSection.Text = profile.Section;
             _studentGrade = profile.GradeLevel;
 
+            int? paidLookupAssessmentId = null;
+
             var assessment = _paymentController.GetStudentAssessment(studentId);
             if (assessment == null)
             {
@@ -64,6 +103,7 @@ namespace UI
                 {
                     _currentAssessmentId = 0;
                     _totalAssessment = latest.TotalAssessment;
+                    paidLookupAssessmentId = latest.AssessmentId;
                     MessageBox.Show("This student is already fully paid.", "Fully Paid", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
@@ -77,22 +117,22 @@ namespace UI
             {
                 _currentAssessmentId = assessment.AssessmentId;
                 _totalAssessment = assessment.TotalAssessment;
+                paidLookupAssessmentId = assessment.AssessmentId;
             }
 
-            _totalPaid = _paymentController.GetTotalPaid(studentId);
+            _totalPaid = paidLookupAssessmentId.HasValue
+                ? _paymentController.GetTotalPaid(studentId, paidLookupAssessmentId.Value)
+                : 0;
             _currentBalance = Math.Max(0, _totalAssessment - _totalPaid);
 
             lblAssessment.Text = _totalAssessment.ToString("F2");
             lblPaid.Text = _totalPaid.ToString("F2");
             lblBalance.Text = _currentBalance.ToString("F2");
 
-            txtPaymentAmount.Clear();
             lblRemaining.Text = _currentBalance.ToString("F2");
             lblReceipt.Text = "---";
 
-            bool canPay = _currentAssessmentId > 0 && _currentBalance > 0;
-            btnConfirm.Enabled = canPay;
-            txtPaymentAmount.Enabled = canPay;
+            ApplyPaymentMode();
 
             dataGridView1.Rows.Clear();
             var history = _paymentController.GetPaymentHistory(studentId);
@@ -142,6 +182,13 @@ namespace UI
                 return;
             }
 
+            string method = cmbPaymentMethod.SelectedItem?.ToString();
+            if (string.IsNullOrWhiteSpace(method))
+            {
+                MessageBox.Show("Please select a payment method.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if (!decimal.TryParse(txtPaymentAmount.Text, System.Globalization.NumberStyles.Any, null, out decimal paymentAmount) || paymentAmount <= 0)
             {
                 MessageBox.Show("Payment amount must be greater than zero.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -154,10 +201,9 @@ namespace UI
                 return;
             }
 
-            string method = cmbPaymentMethod.SelectedItem?.ToString();
-            if (string.IsNullOrWhiteSpace(method))
+            if (method == "Cash (Full Payment)" && paymentAmount < _currentBalance)
             {
-                MessageBox.Show("Please select a payment method.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Cash (Full Payment) must pay the full remaining balance. Select Installment for partial payments.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -172,6 +218,7 @@ namespace UI
             var payment = new Payment
             {
                 StudentId = lblID.Text,
+                AssessmentId = _currentAssessmentId,
                 AmountPaid = paymentAmount,
                 PaymentMethod = method,
                 ProcessedBy = _processedBy
@@ -181,10 +228,22 @@ namespace UI
 
             if (result.Success)
             {
-                MessageBox.Show(result.Message + $"\n\nOfficial Receipt ID: {result.ReceiptId}", "Transaction Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+                int issuedReceiptId = result.ReceiptId;
                 btnSearchID.PerformClick();
-                lblReceipt.Text = result.ReceiptId.ToString();
+                lblReceipt.Text = issuedReceiptId.ToString();
+
+                DialogResult printNow = MessageBox.Show(
+                    $"{result.Message}\n\nOfficial Invoice / Receipt No.: INV-{issuedReceiptId:D6} (OR #{issuedReceiptId})\n\n" +
+                    "Would you like to preview / print the Official Receipt & Billing Invoice now?",
+                    "Transaction Complete",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Information);
+
+                if (printNow == DialogResult.Yes)
+                {
+                    var invoice = _paymentController.GetInvoiceDetails(issuedReceiptId);
+                    PrintHelper.PreviewOfficialInvoice(invoice);
+                }
             }
             else
             {
@@ -211,6 +270,8 @@ namespace UI
         private void ClearForm()
         {
             txtSearchStudent.Clear();
+            txtPaymentAmount.ReadOnly = false;
+            txtPaymentAmount.BackColor = Color.White;
             txtPaymentAmount.Clear();
 
             lblID.Text = "---";
@@ -222,21 +283,26 @@ namespace UI
             lblRemaining.Text = "0.00";
             lblReceipt.Text = "---";
 
-            if (cmbPaymentMethod.Items.Count > 0)
-                cmbPaymentMethod.SelectedIndex = 0;
-
-            dtpPayment.Value = DateTime.Now;
-
             _currentBalance = 0;
             _totalAssessment = 0;
             _totalPaid = 0;
             _studentGrade = "";
             _currentAssessmentId = 0;
 
+            if (cmbPaymentMethod.Items.Count > 0)
+                cmbPaymentMethod.SelectedIndex = 0;
+
+            dtpPayment.Value = DateTime.Now;
+
             btnConfirm.Enabled = true;
             txtPaymentAmount.Enabled = true;
 
             dataGridView1.Rows.Clear();
+        }
+
+        private void txtCashTendered_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
