@@ -32,13 +32,22 @@
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             label12 = new Label();
             panel3 = new Panel();
+            lblChange = new Label();
+            labelChange = new Label();
+            txtCashTendered = new TextBox();
             lblPaymentPlanInfo = new Label();
             lblCashTenderedLabel = new Label();
             label4 = new Label();
-            label3 = new Label();
             lblReceipt = new Label();
             label2 = new Label();
             dataGridView1 = new DataGridView();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column5 = new DataGridViewTextBoxColumn();
+            Column6 = new DataGridViewTextBoxColumn();
+            Column7 = new DataGridViewTextBoxColumn();
             lblSection = new Label();
             LabelSection = new Label();
             btnClear = new Button();
@@ -64,16 +73,6 @@
             lblTotalAssessment = new Label();
             lblStudentName = new Label();
             lblStudentID = new Label();
-            txtCashTendered = new TextBox();
-            labelChange = new Label();
-            lblChange = new Label();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column5 = new DataGridViewTextBoxColumn();
-            Column6 = new DataGridViewTextBoxColumn();
-            Column7 = new DataGridViewTextBoxColumn();
             panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -99,7 +98,6 @@
             panel3.Controls.Add(lblPaymentPlanInfo);
             panel3.Controls.Add(lblCashTenderedLabel);
             panel3.Controls.Add(label4);
-            panel3.Controls.Add(label3);
             panel3.Controls.Add(lblReceipt);
             panel3.Controls.Add(label2);
             panel3.Controls.Add(dataGridView1);
@@ -135,6 +133,39 @@
             panel3.Size = new Size(1326, 688);
             panel3.TabIndex = 2;
             // 
+            // lblChange
+            // 
+            lblChange.AutoSize = true;
+            lblChange.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblChange.ForeColor = Color.Black;
+            lblChange.Location = new Point(640, 298);
+            lblChange.Name = "lblChange";
+            lblChange.Size = new Size(62, 28);
+            lblChange.TabIndex = 34;
+            lblChange.Text = "₱0.00";
+            lblChange.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // labelChange
+            // 
+            labelChange.AutoSize = true;
+            labelChange.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelChange.ForeColor = Color.Black;
+            labelChange.Location = new Point(530, 298);
+            labelChange.Name = "labelChange";
+            labelChange.Size = new Size(86, 28);
+            labelChange.TabIndex = 33;
+            labelChange.Text = "Change:";
+            // 
+            // txtCashTendered
+            // 
+            txtCashTendered.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtCashTendered.Location = new Point(687, 245);
+            txtCashTendered.Margin = new Padding(3, 2, 3, 2);
+            txtCashTendered.Name = "txtCashTendered";
+            txtCashTendered.Size = new Size(218, 34);
+            txtCashTendered.TabIndex = 32;
+            txtCashTendered.TextAlign = HorizontalAlignment.Right;
+            // 
             // lblPaymentPlanInfo
             // 
             lblPaymentPlanInfo.AutoSize = true;
@@ -163,19 +194,9 @@
             label4.Font = new Font("Segoe UI", 22.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label4.Location = new Point(771, 66);
             label4.Name = "label4";
-            label4.Size = new Size(55, 41);
+            label4.Size = new Size(59, 41);
             label4.TabIndex = 28;
             label4.Text = "\U0001f9fe";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 25.8000011F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(9, 10);
-            label3.Name = "label3";
-            label3.Size = new Size(61, 47);
-            label3.TabIndex = 27;
-            label3.Text = "💰";
             // 
             // lblReceipt
             // 
@@ -222,6 +243,57 @@
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.Size = new Size(1271, 256);
             dataGridView1.TabIndex = 24;
+            // 
+            // Column1
+            // 
+            Column1.HeaderText = "Name";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Column2
+            // 
+            Column2.HeaderText = "Grade";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            Column3.HeaderText = "Section";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            Column3.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            Column4.HeaderText = "Date";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            Column4.ReadOnly = true;
+            // 
+            // Column5
+            // 
+            Column5.HeaderText = "Payment Mode";
+            Column5.MinimumWidth = 6;
+            Column5.Name = "Column5";
+            Column5.ReadOnly = true;
+            // 
+            // Column6
+            // 
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
+            Column6.DefaultCellStyle = dataGridViewCellStyle2;
+            Column6.HeaderText = "Amount Paid";
+            Column6.MinimumWidth = 6;
+            Column6.Name = "Column6";
+            Column6.ReadOnly = true;
+            // 
+            // Column7
+            // 
+            Column7.HeaderText = "Receipt ID";
+            Column7.MinimumWidth = 6;
+            Column7.Name = "Column7";
+            Column7.ReadOnly = true;
             // 
             // lblSection
             // 
@@ -504,96 +576,12 @@
             lblStudentID.TabIndex = 0;
             lblStudentID.Text = "Student ID:";
             // 
-            // txtCashTendered
-            // 
-            txtCashTendered.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtCashTendered.Location = new Point(687, 245);
-            txtCashTendered.Margin = new Padding(3, 2, 3, 2);
-            txtCashTendered.Name = "txtCashTendered";
-            txtCashTendered.Size = new Size(218, 34);
-            txtCashTendered.TabIndex = 32;
-            txtCashTendered.TextAlign = HorizontalAlignment.Right;
-            // 
-            // labelChange
-            // 
-            labelChange.AutoSize = true;
-            labelChange.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelChange.ForeColor = Color.Black;
-            labelChange.Location = new Point(530, 298);
-            labelChange.Name = "labelChange";
-            labelChange.Size = new Size(86, 28);
-            labelChange.TabIndex = 33;
-            labelChange.Text = "Change:";
-            // 
-            // lblChange
-            // 
-            lblChange.AutoSize = true;
-            lblChange.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblChange.ForeColor = Color.Black;
-            lblChange.Location = new Point(640, 298);
-            lblChange.Name = "lblChange";
-            lblChange.Size = new Size(62, 28);
-            lblChange.TabIndex = 34;
-            lblChange.Text = "₱0.00";
-            lblChange.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Name";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Grade";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.ReadOnly = true;
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Section";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.ReadOnly = true;
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Date";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.ReadOnly = true;
-            // 
-            // Column5
-            // 
-            Column5.HeaderText = "Payment Mode";
-            Column5.MinimumWidth = 6;
-            Column5.Name = "Column5";
-            Column5.ReadOnly = true;
-            // 
-            // Column6
-            // 
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
-            Column6.DefaultCellStyle = dataGridViewCellStyle2;
-            Column6.HeaderText = "Amount Paid";
-            Column6.MinimumWidth = 6;
-            Column6.Name = "Column6";
-            Column6.ReadOnly = true;
-            // 
-            // Column7
-            // 
-            Column7.HeaderText = "Receipt ID";
-            Column7.MinimumWidth = 6;
-            Column7.Name = "Column7";
-            Column7.ReadOnly = true;
-            // 
             // PaymentandCashieringForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            ClientSize = new Size(1199, 562);
+            ClientSize = new Size(1199, 754);
             Controls.Add(panel3);
             ForeColor = Color.Black;
             Margin = new Padding(3, 2, 3, 2);
@@ -636,7 +624,6 @@
         private DataGridView dataGridView1;
         private Label lblReceipt;
         private Label label2;
-        private Label label3;
         private Label label4;
         private Label lblPaymentPlanInfo;
         private Label lblCashTenderedLabel;

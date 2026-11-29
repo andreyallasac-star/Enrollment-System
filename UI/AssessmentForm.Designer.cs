@@ -110,7 +110,7 @@
             panel2.Location = new Point(0, 0);
             panel2.Margin = new Padding(3, 2, 3, 2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1386, 737);
+            panel2.Size = new Size(1507, 737);
             panel2.TabIndex = 1;
             panel2.Paint += panel2_Paint;
             // 
@@ -130,7 +130,7 @@
             gbSection.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gbSection.Location = new Point(993, 140);
             gbSection.Name = "gbSection";
-            gbSection.Size = new Size(400, 530);
+            gbSection.Size = new Size(483, 530);
             gbSection.TabIndex = 42;
             gbSection.TabStop = false;
             gbSection.Text = "Section";
@@ -138,7 +138,7 @@
             // lstFailedSubjects
             // 
             lstFailedSubjects.FormattingEnabled = true;
-            lstFailedSubjects.Location = new Point(19, 262);
+            lstFailedSubjects.Location = new Point(54, 260);
             lstFailedSubjects.Name = "lstFailedSubjects";
             lstFailedSubjects.Size = new Size(362, 132);
             lstFailedSubjects.TabIndex = 46;
@@ -149,7 +149,7 @@
             lblPrereqStatus.BackColor = Color.Transparent;
             lblPrereqStatus.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPrereqStatus.ForeColor = Color.Black;
-            lblPrereqStatus.Location = new Point(19, 397);
+            lblPrereqStatus.Location = new Point(54, 395);
             lblPrereqStatus.Name = "lblPrereqStatus";
             lblPrereqStatus.Size = new Size(180, 30);
             lblPrereqStatus.TabIndex = 45;
@@ -161,7 +161,7 @@
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(19, 229);
+            label2.Location = new Point(54, 227);
             label2.Name = "label2";
             label2.Size = new Size(303, 30);
             label2.TabIndex = 44;
@@ -173,7 +173,7 @@
             lblSectionCapacity.BackColor = Color.Transparent;
             lblSectionCapacity.Font = new Font("Segoe UI Semibold", 12.2F, FontStyle.Bold);
             lblSectionCapacity.ForeColor = Color.Black;
-            lblSectionCapacity.Location = new Point(155, 157);
+            lblSectionCapacity.Location = new Point(190, 155);
             lblSectionCapacity.Name = "lblSectionCapacity";
             lblSectionCapacity.Size = new Size(106, 23);
             lblSectionCapacity.TabIndex = 40;
@@ -184,7 +184,7 @@
             cmbSchoolYear.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSchoolYear.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbSchoolYear.FormattingEnabled = true;
-            cmbSchoolYear.Location = new Point(155, 42);
+            cmbSchoolYear.Location = new Point(190, 40);
             cmbSchoolYear.Margin = new Padding(3, 2, 3, 2);
             cmbSchoolYear.Name = "cmbSchoolYear";
             cmbSchoolYear.Size = new Size(226, 36);
@@ -195,7 +195,7 @@
             cmbGradeLevel.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbGradeLevel.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbGradeLevel.FormattingEnabled = true;
-            cmbGradeLevel.Location = new Point(155, 109);
+            cmbGradeLevel.Location = new Point(190, 107);
             cmbGradeLevel.Margin = new Padding(3, 2, 3, 2);
             cmbGradeLevel.Name = "cmbGradeLevel";
             cmbGradeLevel.Size = new Size(226, 36);
@@ -206,7 +206,7 @@
             cmbSection.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSection.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbSection.FormattingEnabled = true;
-            cmbSection.Location = new Point(155, 182);
+            cmbSection.Location = new Point(190, 180);
             cmbSection.Margin = new Padding(3, 2, 3, 2);
             cmbSection.Name = "cmbSection";
             cmbSection.Size = new Size(226, 36);
@@ -218,7 +218,7 @@
             lableSection.BackColor = Color.Transparent;
             lableSection.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lableSection.ForeColor = Color.Black;
-            lableSection.Location = new Point(19, 184);
+            lableSection.Location = new Point(54, 182);
             lableSection.Name = "lableSection";
             lableSection.Size = new Size(92, 30);
             lableSection.TabIndex = 39;
@@ -230,7 +230,7 @@
             labelSchoolYear.BackColor = Color.Transparent;
             labelSchoolYear.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelSchoolYear.ForeColor = Color.Black;
-            labelSchoolYear.Location = new Point(19, 44);
+            labelSchoolYear.Location = new Point(54, 42);
             labelSchoolYear.Name = "labelSchoolYear";
             labelSchoolYear.Size = new Size(134, 30);
             labelSchoolYear.TabIndex = 37;
@@ -242,7 +242,7 @@
             labelGradeLevel.BackColor = Color.Transparent;
             labelGradeLevel.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelGradeLevel.ForeColor = Color.Black;
-            labelGradeLevel.Location = new Point(19, 109);
+            labelGradeLevel.Location = new Point(54, 107);
             labelGradeLevel.Name = "labelGradeLevel";
             labelGradeLevel.Size = new Size(135, 30);
             labelGradeLevel.TabIndex = 38;
@@ -673,7 +673,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
-            ClientSize = new Size(1386, 737);
+            ClientSize = new Size(1507, 737);
             Controls.Add(panel2);
             FormBorderStyle = FormBorderStyle.None;
             Margin = new Padding(3, 2, 3, 2);

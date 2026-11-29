@@ -28,14 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             panel1 = new Panel();
+            txtAdviser = new TextBox();
+            labelAdviser = new Label();
+            btnFeesAndSettings = new Button();
             btnClear = new Button();
             txtCapacity = new TextBox();
             lblCap = new Label();
             dgvInfo = new DataGridView();
+            dgvCode = new DataGridViewTextBoxColumn();
+            dgvName = new DataGridViewTextBoxColumn();
+            dgvGrade = new DataGridViewTextBoxColumn();
+            dgvYear = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            dgvCapacity = new DataGridViewTextBoxColumn();
+            dgvAdviser = new DataGridViewTextBoxColumn();
             btnActivate = new Button();
             txtSchoolYear = new TextBox();
             cmbGradeLevel = new ComboBox();
@@ -49,16 +59,6 @@
             lblSectionName = new Label();
             lblSectionCode = new Label();
             lblSectionManagement = new Label();
-            btnFeesAndSettings = new Button();
-            labelAdviser = new Label();
-            txtAdviser = new TextBox();
-            dgvCode = new DataGridViewTextBoxColumn();
-            dgvName = new DataGridViewTextBoxColumn();
-            dgvGrade = new DataGridViewTextBoxColumn();
-            dgvYear = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
-            dgvCapacity = new DataGridViewTextBoxColumn();
-            dgvAdviser = new DataGridViewTextBoxColumn();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvInfo).BeginInit();
             SuspendLayout();
@@ -92,6 +92,43 @@
             panel1.Size = new Size(1357, 777);
             panel1.TabIndex = 0;
             // 
+            // txtAdviser
+            // 
+            txtAdviser.BorderStyle = BorderStyle.FixedSingle;
+            txtAdviser.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtAdviser.ForeColor = SystemColors.WindowText;
+            txtAdviser.Location = new Point(794, 262);
+            txtAdviser.Margin = new Padding(3, 2, 3, 2);
+            txtAdviser.Name = "txtAdviser";
+            txtAdviser.Size = new Size(265, 39);
+            txtAdviser.TabIndex = 46;
+            // 
+            // labelAdviser
+            // 
+            labelAdviser.AutoSize = true;
+            labelAdviser.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelAdviser.ForeColor = Color.Black;
+            labelAdviser.Location = new Point(584, 264);
+            labelAdviser.Name = "labelAdviser";
+            labelAdviser.Size = new Size(101, 32);
+            labelAdviser.TabIndex = 45;
+            labelAdviser.Text = "Adviser:";
+            // 
+            // btnFeesAndSettings
+            // 
+            btnFeesAndSettings.BackColor = Color.Gainsboro;
+            btnFeesAndSettings.FlatStyle = FlatStyle.Flat;
+            btnFeesAndSettings.Font = new Font("Segoe UI", 15F);
+            btnFeesAndSettings.ForeColor = Color.Black;
+            btnFeesAndSettings.Location = new Point(24, 370);
+            btnFeesAndSettings.Margin = new Padding(3, 2, 3, 2);
+            btnFeesAndSettings.Name = "btnFeesAndSettings";
+            btnFeesAndSettings.Size = new Size(184, 40);
+            btnFeesAndSettings.TabIndex = 44;
+            btnFeesAndSettings.Text = "Fees / SY Settings";
+            btnFeesAndSettings.UseVisualStyleBackColor = false;
+            btnFeesAndSettings.Click += btnFeesAndSettings_Click;
+            // 
             // btnClear
             // 
             btnClear.BackColor = Color.Maroon;
@@ -100,7 +137,7 @@
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClear.ForeColor = Color.White;
-            btnClear.Location = new Point(1157, 287);
+            btnClear.Location = new Point(1106, 366);
             btnClear.Margin = new Padding(3, 2, 3, 2);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(186, 49);
@@ -136,37 +173,91 @@
             // 
             dgvInfo.AllowUserToAddRows = false;
             dgvInfo.BackgroundColor = Color.FromArgb(224, 224, 224);
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = SystemColors.Control;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dgvInfo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvInfo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvInfo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvInfo.Columns.AddRange(new DataGridViewColumn[] { dgvCode, dgvName, dgvGrade, dgvYear, Column1, dgvCapacity, dgvAdviser });
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.White;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-            dgvInfo.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgvInfo.DefaultCellStyle = dataGridViewCellStyle2;
             dgvInfo.Location = new Point(3, 429);
             dgvInfo.Margin = new Padding(3, 2, 3, 2);
             dgvInfo.Name = "dgvInfo";
             dgvInfo.ReadOnly = true;
             dgvInfo.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Sunken;
             dgvInfo.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders;
-            dataGridViewCellStyle6.BackColor = Color.FromArgb(224, 224, 224);
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
-            dgvInfo.RowsDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(224, 224, 224);
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dgvInfo.RowsDefaultCellStyle = dataGridViewCellStyle3;
             dgvInfo.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvInfo.Size = new Size(1340, 311);
             dgvInfo.TabIndex = 12;
             dgvInfo.CellClick += dgvInfo_CellClick;
+            // 
+            // dgvCode
+            // 
+            dgvCode.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dgvCode.HeaderText = "Code";
+            dgvCode.MinimumWidth = 6;
+            dgvCode.Name = "dgvCode";
+            dgvCode.ReadOnly = true;
+            // 
+            // dgvName
+            // 
+            dgvName.HeaderText = "Name";
+            dgvName.MinimumWidth = 6;
+            dgvName.Name = "dgvName";
+            dgvName.ReadOnly = true;
+            dgvName.Width = 300;
+            // 
+            // dgvGrade
+            // 
+            dgvGrade.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dgvGrade.HeaderText = "Grade";
+            dgvGrade.MinimumWidth = 6;
+            dgvGrade.Name = "dgvGrade";
+            dgvGrade.ReadOnly = true;
+            // 
+            // dgvYear
+            // 
+            dgvYear.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            dgvYear.HeaderText = "Year";
+            dgvYear.MinimumWidth = 6;
+            dgvYear.Name = "dgvYear";
+            dgvYear.ReadOnly = true;
+            // 
+            // Column1
+            // 
+            Column1.HeaderText = "Status";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // dgvCapacity
+            // 
+            dgvCapacity.HeaderText = "Capacity";
+            dgvCapacity.MinimumWidth = 6;
+            dgvCapacity.Name = "dgvCapacity";
+            dgvCapacity.ReadOnly = true;
+            dgvCapacity.Width = 80;
+            // 
+            // dgvAdviser
+            // 
+            dgvAdviser.HeaderText = "Adviser";
+            dgvAdviser.Name = "dgvAdviser";
+            dgvAdviser.ReadOnly = true;
+            dgvAdviser.Width = 300;
             // 
             // btnActivate
             // 
@@ -177,7 +268,7 @@
             btnActivate.FlatStyle = FlatStyle.Flat;
             btnActivate.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnActivate.ForeColor = Color.White;
-            btnActivate.Location = new Point(1157, 219);
+            btnActivate.Location = new Point(902, 366);
             btnActivate.Margin = new Padding(3, 2, 3, 2);
             btnActivate.Name = "btnActivate";
             btnActivate.Size = new Size(186, 49);
@@ -214,7 +305,7 @@
             btnDeactivate.FlatStyle = FlatStyle.Flat;
             btnDeactivate.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDeactivate.ForeColor = Color.White;
-            btnDeactivate.Location = new Point(1157, 150);
+            btnDeactivate.Location = new Point(691, 366);
             btnDeactivate.Margin = new Padding(3, 2, 3, 2);
             btnDeactivate.Name = "btnDeactivate";
             btnDeactivate.Size = new Size(186, 49);
@@ -231,7 +322,7 @@
             btnUpdate.FlatStyle = FlatStyle.Flat;
             btnUpdate.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnUpdate.ForeColor = Color.White;
-            btnUpdate.Location = new Point(1157, 81);
+            btnUpdate.Location = new Point(482, 366);
             btnUpdate.Margin = new Padding(3, 2, 3, 2);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(186, 49);
@@ -249,7 +340,7 @@
             btnAdd.FlatStyle = FlatStyle.Flat;
             btnAdd.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAdd.ForeColor = Color.White;
-            btnAdd.Location = new Point(1157, 11);
+            btnAdd.Location = new Point(276, 366);
             btnAdd.Margin = new Padding(3, 2, 3, 2);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(186, 49);
@@ -334,97 +425,6 @@
             lblSectionManagement.Size = new Size(317, 41);
             lblSectionManagement.TabIndex = 0;
             lblSectionManagement.Text = "Section Management";
-            // 
-            // btnFeesAndSettings
-            // 
-            btnFeesAndSettings.BackColor = Color.Gainsboro;
-            btnFeesAndSettings.FlatStyle = FlatStyle.Flat;
-            btnFeesAndSettings.Font = new Font("Segoe UI", 15F);
-            btnFeesAndSettings.ForeColor = Color.Black;
-            btnFeesAndSettings.Location = new Point(24, 370);
-            btnFeesAndSettings.Margin = new Padding(3, 2, 3, 2);
-            btnFeesAndSettings.Name = "btnFeesAndSettings";
-            btnFeesAndSettings.Size = new Size(184, 40);
-            btnFeesAndSettings.TabIndex = 44;
-            btnFeesAndSettings.Text = "Fees / SY Settings";
-            btnFeesAndSettings.UseVisualStyleBackColor = false;
-            btnFeesAndSettings.Click += btnFeesAndSettings_Click;
-            // 
-            // labelAdviser
-            // 
-            labelAdviser.AutoSize = true;
-            labelAdviser.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelAdviser.ForeColor = Color.Black;
-            labelAdviser.Location = new Point(584, 264);
-            labelAdviser.Name = "labelAdviser";
-            labelAdviser.Size = new Size(101, 32);
-            labelAdviser.TabIndex = 45;
-            labelAdviser.Text = "Adviser:";
-            // 
-            // txtAdviser
-            // 
-            txtAdviser.BorderStyle = BorderStyle.FixedSingle;
-            txtAdviser.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtAdviser.ForeColor = SystemColors.WindowText;
-            txtAdviser.Location = new Point(794, 262);
-            txtAdviser.Margin = new Padding(3, 2, 3, 2);
-            txtAdviser.Name = "txtAdviser";
-            txtAdviser.Size = new Size(265, 39);
-            txtAdviser.TabIndex = 46;
-            // 
-            // dgvCode
-            // 
-            dgvCode.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dgvCode.HeaderText = "Code";
-            dgvCode.MinimumWidth = 6;
-            dgvCode.Name = "dgvCode";
-            dgvCode.ReadOnly = true;
-            // 
-            // dgvName
-            // 
-            dgvName.HeaderText = "Name";
-            dgvName.MinimumWidth = 6;
-            dgvName.Name = "dgvName";
-            dgvName.ReadOnly = true;
-            dgvName.Width = 300;
-            // 
-            // dgvGrade
-            // 
-            dgvGrade.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dgvGrade.HeaderText = "Grade";
-            dgvGrade.MinimumWidth = 6;
-            dgvGrade.Name = "dgvGrade";
-            dgvGrade.ReadOnly = true;
-            // 
-            // dgvYear
-            // 
-            dgvYear.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dgvYear.HeaderText = "Year";
-            dgvYear.MinimumWidth = 6;
-            dgvYear.Name = "dgvYear";
-            dgvYear.ReadOnly = true;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Status";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
-            // 
-            // dgvCapacity
-            // 
-            dgvCapacity.HeaderText = "Capacity";
-            dgvCapacity.MinimumWidth = 6;
-            dgvCapacity.Name = "dgvCapacity";
-            dgvCapacity.ReadOnly = true;
-            dgvCapacity.Width = 80;
-            // 
-            // dgvAdviser
-            // 
-            dgvAdviser.HeaderText = "Adviser";
-            dgvAdviser.Name = "dgvAdviser";
-            dgvAdviser.ReadOnly = true;
-            dgvAdviser.Width = 300;
             // 
             // SectionManagement
             // 
