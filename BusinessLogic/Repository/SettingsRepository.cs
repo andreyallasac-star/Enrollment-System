@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Globalization;
 using Microsoft.Data.SqlClient;
 using Model;
 
@@ -42,6 +43,47 @@ namespace BusinessLogic.Repository
                 using (var cmd = new SqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@SY", schoolYear);
+                    return cmd.ExecuteNonQuery() > 0;
+                }
+            }
+        }
+
+        public decimal GetStandardEnrollmentFee()
+        {
+            try
+            {
+                using (var conn = new SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    using (var cmd = new SqlCommand("SELECT SettingValue FROM SchoolSettings WHERE SettingKey = 'StandardEnrollmentFee'", conn))
+                    {
+                        var val = cmd.ExecuteScalar();
+                        if (val != null && val != DBNull.Value &&
+                            decimal.TryParse(val.ToString(), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal fee) &&
+                            fee > 0)
+                        {
+                            return fee;
+                        }
+                    }
+                }
+            }
+            catch { }
+            return 2000.00m;
+        }
+
+        public bool SetStandardEnrollmentFee(decimal amount)
+        {
+            using (var conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string sql = @"
+                    IF EXISTS (SELECT 1 FROM SchoolSettings WHERE SettingKey = 'StandardEnrollmentFee')
+                        UPDATE SchoolSettings SET SettingValue = @Val WHERE SettingKey = 'StandardEnrollmentFee'
+                    ELSE
+                        INSERT INTO SchoolSettings (SettingKey, SettingValue) VALUES ('StandardEnrollmentFee', @Val)";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@Val", amount.ToString("F2", CultureInfo.InvariantCulture));
                     return cmd.ExecuteNonQuery() > 0;
                 }
             }

@@ -16,7 +16,7 @@ BEGIN
             NULLIF(s.Municipality, ''), 
             NULLIF(s.Province, '')) AS Address,
         CASE WHEN ISNULL(LTRIM(RTRIM(s.GuardianFirstName)), '') <> '' AND ISNULL(LTRIM(RTRIM(s.GuardianLastName)), '') <> '' THEN 1 ELSE 0 END AS HasGuardian,
-        ISNULL(e.SchoolYear, a.SchoolYear) AS SchoolYear,
+        ISNULL(a.SchoolYear, e.SchoolYear) AS SchoolYear,
         ISNULL(secEnr.GradeLevel, ISNULL(a.GradeLevel, secAsm.GradeLevel)) AS GradeLevel,
         ISNULL(secEnr.SectionName, secAsm.SectionName) AS Section,
         ISNULL(e.SectionCode, a.SectionCode) AS SectionCode,
@@ -37,12 +37,6 @@ BEGIN
         ISNULL((SELECT SUM(p.AmountPaid) FROM Payments p WHERE p.AssessmentId = a.AssessmentId AND ISNULL(p.Status, 'Active') = 'Active'), 0) AS TotalPaid
     FROM Students s
     OUTER APPLY (
-        SELECT TOP 1 en.EnrollmentId, en.SchoolYear, en.SectionCode, en.RequirementsStatus
-        FROM Enrollments en
-        WHERE en.StudentId = s.StudentId AND en.Status = 'Enrolled'
-        ORDER BY en.EnrollmentDate DESC
-    ) e
-    OUTER APPLY (
         SELECT TOP 1 asm.AssessmentId, asm.SchoolYear, asm.GradeLevel, asm.SectionCode,
                      asm.TuitionFee, asm.OtherFee, asm.DiscountName, asm.DiscountAmount,
                      asm.TotalAssessment, asm.Status, asm.PaymentPlan, asm.EnrollmentFee,
@@ -50,9 +44,16 @@ BEGIN
         FROM Assessments asm
         WHERE asm.StudentId = s.StudentId
           AND asm.Status <> 'Voided'
-          AND (e.SchoolYear IS NULL OR asm.SchoolYear = e.SchoolYear)
         ORDER BY asm.AssessmentId DESC
     ) a
+    OUTER APPLY (
+        SELECT TOP 1 en.EnrollmentId, en.SchoolYear, en.SectionCode, en.RequirementsStatus
+        FROM Enrollments en
+        WHERE en.StudentId = s.StudentId
+          AND en.Status = 'Enrolled'
+          AND (a.SchoolYear IS NULL OR en.SchoolYear = a.SchoolYear)
+        ORDER BY en.EnrollmentDate DESC
+    ) e
     LEFT JOIN Sections secEnr ON e.SectionCode = secEnr.SectionCode
     LEFT JOIN Sections secAsm ON a.SectionCode = secAsm.SectionCode
     WHERE s.StudentId = @Keyword

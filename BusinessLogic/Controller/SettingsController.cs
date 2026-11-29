@@ -35,6 +35,27 @@ namespace BusinessLogic.Controller
             }
         }
 
+        public decimal GetStandardEnrollmentFee()
+        {
+            try { return _repo.GetStandardEnrollmentFee(); }
+            catch { return 2000.00m; }
+        }
+
+        public string SetStandardEnrollmentFee(decimal amount)
+        {
+            if (amount <= 0)
+                return "Standard Enrollment Fee must be greater than zero.";
+
+            try
+            {
+                return _repo.SetStandardEnrollmentFee(amount) ? "Success" : "Could not save Standard Enrollment Fee.";
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
+        }
+
         public List<GradeLevelFee> GetAllFees()
         {
             try { return _repo.GetAllFees(); }

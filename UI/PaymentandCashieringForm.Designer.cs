@@ -513,7 +513,6 @@
             txtCashTendered.Size = new Size(218, 34);
             txtCashTendered.TabIndex = 32;
             txtCashTendered.TextAlign = HorizontalAlignment.Right;
-            txtCashTendered.TextChanged += txtCashTendered_TextChanged;
             // 
             // labelChange
             // 

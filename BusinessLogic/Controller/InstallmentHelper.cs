@@ -1,32 +1,42 @@
 ﻿using System;
 using System.Collections.Generic;
+using BusinessLogic.Repository;
 using Model;
 
 namespace BusinessLogic.Controller
 {
     public static class InstallmentHelper
     {
-        public const decimal StandardEnrollmentFee = 2000.00m;
+        public static decimal StandardEnrollmentFee
+        {
+            get
+            {
+                try { return new SettingsRepository().GetStandardEnrollmentFee(); }
+                catch { return 2000.00m; }
+            }
+        }
 
         public static (decimal EnrollmentFee, int InstallmentCount, decimal InstallmentAmount, string SummaryText) ComputePlan(decimal totalAssessment, string paymentPlan)
         {
             if (totalAssessment <= 0)
                 return (0m, 0, 0m, "Fully Covered by Discount (₱0.00 due)");
 
+            decimal stdDown = StandardEnrollmentFee;
+
             if (paymentPlan == "Installment - Quarterly")
             {
-                decimal down = Math.Min(StandardEnrollmentFee, totalAssessment);
+                decimal down = Math.Min(stdDown, totalAssessment);
                 decimal remaining = Math.Max(0m, totalAssessment - down);
                 decimal perQuarter = Math.Round(remaining / 4m, 2);
-                return (down, 4, perQuarter, $"Enrollment Fee: ₱{down:N2} | 4 Quarterly: ₱{perQuarter:N2}/qtr");
+                return (down, 4, perQuarter, $"Enrollment Fee: ₱{down:N2}\n                          4 Quarterly: ₱{perQuarter:N2}/qtr");
             }
 
             if (paymentPlan == "Installment - Monthly")
             {
-                decimal down = Math.Min(StandardEnrollmentFee, totalAssessment);
+                decimal down = Math.Min(stdDown, totalAssessment);
                 decimal remaining = Math.Max(0m, totalAssessment - down);
                 decimal perMonth = Math.Round(remaining / 10m, 2);
-                return (down, 10, perMonth, $"Enrollment Fee: ₱{down:N2} | 10 Monthly: ₱{perMonth:N2}/mo");
+                return (down, 10, perMonth, $"Enrollment Fee: ₱{down:N2}\n                          10 Monthly: ₱{perMonth:N2}/mo");
             }
 
             return (totalAssessment, 1, totalAssessment, $"Full Payment Due Upon Enrollment: ₱{totalAssessment:N2}");

@@ -67,6 +67,9 @@ namespace BusinessLogic.Controller
 
             try
             {
+                if (!_paymentRepo.IsStudentActive(payment.StudentId))
+                    return (false, "Cannot process payment for an inactive student. Activate them in Student Management first.", 0);
+
                 payment.ChangeAmount = Math.Max(0m, payment.AmountTendered - payment.AmountPaid);
                 int receiptId = _paymentRepo.ProcessPayment(payment, assessmentId);
 
@@ -77,7 +80,7 @@ namespace BusinessLogic.Controller
             }
             catch (Exception ex)
             {
-                return (false, "Database error: " + ex.Message, 0);
+                return (false, "Payment error: " + ex.Message, 0);
             }
         }
 

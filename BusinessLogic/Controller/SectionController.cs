@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using BusinessLogic.Repository;
 using Model;
 
@@ -33,6 +34,9 @@ namespace BusinessLogic.Controller
             section.SectionName = section.SectionName.Trim();
             section.AdviserName = string.IsNullOrWhiteSpace(section.AdviserName) ? "TBA" : section.AdviserName.Trim();
 
+            if (!Regex.IsMatch(section.AdviserName, @"^[\p{L}\s\.\-']+$"))
+                return "Adviser Name must contain letters only (no numbers or special characters).";
+
             try
             {
                 if (_sectionRepo.SectionCodeExists(section.SectionCode))
@@ -57,8 +61,19 @@ namespace BusinessLogic.Controller
             section.SectionName = section.SectionName.Trim();
             section.AdviserName = string.IsNullOrWhiteSpace(section.AdviserName) ? "TBA" : section.AdviserName.Trim();
 
+            if (!Regex.IsMatch(section.AdviserName, @"^[\p{L}\s\.\-']+$"))
+                return "Adviser Name must contain letters only (no numbers or special characters).";
+
             try
             {
+                int occupants = _sectionRepo.GetActiveSectionOccupantCount(section.SectionCode);
+                if (section.Capacity < occupants)
+                    return $"Cannot lower capacity to {section.Capacity}: Section '{section.SectionCode}' currently has {occupants} active assessed/enrolled student(s).";
+
+                var existing = _sectionRepo.GetAllSections().Find(s => s.SectionCode == section.SectionCode);
+                if (existing != null && occupants > 0 && (existing.GradeLevel != section.GradeLevel || existing.SchoolYear != section.SchoolYear))
+                    return $"Cannot change Grade Level or School Year of Section '{section.SectionCode}' because {occupants} student(s) are already assigned to it.";
+
                 return _sectionRepo.UpdateSection(section) ? "Success" : "Failed to update section.";
             }
             catch (Exception ex)
@@ -70,7 +85,14 @@ namespace BusinessLogic.Controller
         public string DeactivateSection(string sectionCode)
         {
             if (string.IsNullOrWhiteSpace(sectionCode)) return "Please select a section to deactivate.";
-            try { return _sectionRepo.DeactivateSection(sectionCode) ? "Success" : "Failed to deactivate section. It may already be Inactive."; }
+            try
+            {
+                int occupants = _sectionRepo.GetActiveSectionOccupantCount(sectionCode);
+                if (occupants > 0)
+                    return $"Cannot deactivate Section '{sectionCode}': {occupants} active assessed/enrolled student(s) are currently assigned to it.";
+
+                return _sectionRepo.DeactivateSection(sectionCode) ? "Success" : "Failed to deactivate section. It may already be Inactive.";
+            }
             catch (Exception ex) { return "Database error while deactivating section: " + ex.Message; }
         }
 

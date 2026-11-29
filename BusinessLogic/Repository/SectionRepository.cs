@@ -88,6 +88,25 @@ namespace BusinessLogic.Repository
             }
         }
 
+        public int GetActiveSectionOccupantCount(string sectionCode)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string sql = @"
+                    SELECT COUNT(DISTINCT StudentId) FROM (
+                        SELECT StudentId FROM Enrollments WHERE SectionCode = @SectionCode AND Status = 'Enrolled'
+                        UNION
+                        SELECT StudentId FROM Assessments WHERE SectionCode = @SectionCode AND Status <> 'Voided'
+                    ) combined";
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@SectionCode", sectionCode);
+                    return Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+        }
+
         public List<Section> GetAllSections()
         {
             var sections = new List<Section>();

@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            btnPrintCOR = new Button();
             btnSearch = new Button();
             btnCancelEnrollment = new Button();
             label1 = new Label();
@@ -60,7 +61,6 @@
             lblSection = new Label();
             btnClear = new Button();
             btnEnroll = new Button();
-            btnPrintCOR = new Button();
             panel1.SuspendLayout();
             panelStudentDetails.SuspendLayout();
             gbEnrollmentRequirements.SuspendLayout();
@@ -83,6 +83,20 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1824, 904);
             panel1.TabIndex = 0;
+            // 
+            // btnPrintCOR
+            // 
+            btnPrintCOR.BackColor = Color.Gainsboro;
+            btnPrintCOR.FlatStyle = FlatStyle.Flat;
+            btnPrintCOR.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPrintCOR.ForeColor = Color.Black;
+            btnPrintCOR.Location = new Point(31, 478);
+            btnPrintCOR.Name = "btnPrintCOR";
+            btnPrintCOR.Size = new Size(257, 42);
+            btnPrintCOR.TabIndex = 41;
+            btnPrintCOR.Text = "Print Registration Form";
+            btnPrintCOR.UseVisualStyleBackColor = false;
+            btnPrintCOR.Click += btnPrintCOR_Click;
             // 
             // btnSearch
             // 
@@ -176,7 +190,7 @@
             lblPaymentClearance.AutoSize = true;
             lblPaymentClearance.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             lblPaymentClearance.ForeColor = Color.FromArgb(51, 65, 85);
-            lblPaymentClearance.Location = new Point(741, 227);
+            lblPaymentClearance.Location = new Point(656, 227);
             lblPaymentClearance.Name = "lblPaymentClearance";
             lblPaymentClearance.Size = new Size(40, 30);
             lblPaymentClearance.TabIndex = 23;
@@ -187,7 +201,7 @@
             labelPaymentStatus.AutoSize = true;
             labelPaymentStatus.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             labelPaymentStatus.ForeColor = Color.FromArgb(51, 65, 85);
-            labelPaymentStatus.Location = new Point(536, 227);
+            labelPaymentStatus.Location = new Point(451, 240);
             labelPaymentStatus.Name = "labelPaymentStatus";
             labelPaymentStatus.Size = new Size(170, 30);
             labelPaymentStatus.TabIndex = 22;
@@ -198,7 +212,7 @@
             lblAssessmentStatus.AutoSize = true;
             lblAssessmentStatus.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             lblAssessmentStatus.ForeColor = Color.FromArgb(51, 65, 85);
-            lblAssessmentStatus.Location = new Point(741, 165);
+            lblAssessmentStatus.Location = new Point(656, 165);
             lblAssessmentStatus.Name = "lblAssessmentStatus";
             lblAssessmentStatus.Size = new Size(40, 30);
             lblAssessmentStatus.TabIndex = 21;
@@ -209,7 +223,7 @@
             labelAssessmentStatus.AutoSize = true;
             labelAssessmentStatus.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             labelAssessmentStatus.ForeColor = Color.FromArgb(51, 65, 85);
-            labelAssessmentStatus.Location = new Point(536, 165);
+            labelAssessmentStatus.Location = new Point(451, 178);
             labelAssessmentStatus.Name = "labelAssessmentStatus";
             labelAssessmentStatus.Size = new Size(199, 30);
             labelAssessmentStatus.TabIndex = 20;
@@ -330,7 +344,7 @@
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             label7.ForeColor = Color.FromArgb(51, 65, 85);
-            label7.Location = new Point(536, 47);
+            label7.Location = new Point(451, 47);
             label7.Name = "label7";
             label7.Size = new Size(135, 30);
             label7.TabIndex = 12;
@@ -341,7 +355,7 @@
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             label8.ForeColor = Color.FromArgb(51, 65, 85);
-            label8.Location = new Point(536, 110);
+            label8.Location = new Point(451, 110);
             label8.Name = "label8";
             label8.Size = new Size(98, 30);
             label8.TabIndex = 13;
@@ -363,7 +377,7 @@
             lblStudentId.AutoSize = true;
             lblStudentId.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             lblStudentId.ForeColor = Color.FromArgb(51, 65, 85);
-            lblStudentId.Location = new Point(197, 47);
+            lblStudentId.Location = new Point(171, 47);
             lblStudentId.Name = "lblStudentId";
             lblStudentId.Size = new Size(40, 30);
             lblStudentId.TabIndex = 2;
@@ -374,7 +388,7 @@
             lblStudentName.AutoSize = true;
             lblStudentName.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             lblStudentName.ForeColor = Color.FromArgb(51, 65, 85);
-            lblStudentName.Location = new Point(197, 110);
+            lblStudentName.Location = new Point(171, 110);
             lblStudentName.Name = "lblStudentName";
             lblStudentName.Size = new Size(40, 30);
             lblStudentName.TabIndex = 3;
@@ -396,7 +410,7 @@
             lblGender.AutoSize = true;
             lblGender.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             lblGender.ForeColor = Color.FromArgb(51, 65, 85);
-            lblGender.Location = new Point(197, 165);
+            lblGender.Location = new Point(171, 165);
             lblGender.Name = "lblGender";
             lblGender.Size = new Size(40, 30);
             lblGender.TabIndex = 5;
@@ -407,7 +421,7 @@
             lblGradeLevel.AutoSize = true;
             lblGradeLevel.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             lblGradeLevel.ForeColor = Color.FromArgb(51, 65, 85);
-            lblGradeLevel.Location = new Point(741, 47);
+            lblGradeLevel.Location = new Point(656, 47);
             lblGradeLevel.Name = "lblGradeLevel";
             lblGradeLevel.Size = new Size(40, 30);
             lblGradeLevel.TabIndex = 6;
@@ -418,7 +432,7 @@
             lblSection.AutoSize = true;
             lblSection.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold);
             lblSection.ForeColor = Color.FromArgb(51, 65, 85);
-            lblSection.Location = new Point(741, 110);
+            lblSection.Location = new Point(656, 110);
             lblSection.Name = "lblSection";
             lblSection.Size = new Size(40, 30);
             lblSection.TabIndex = 7;
@@ -451,20 +465,6 @@
             btnEnroll.Text = "ENROLL";
             btnEnroll.UseVisualStyleBackColor = false;
             btnEnroll.Click += btnEnroll_Click;
-            // 
-            // btnPrintCOR
-            // 
-            btnPrintCOR.BackColor = Color.Gainsboro;
-            btnPrintCOR.FlatStyle = FlatStyle.Flat;
-            btnPrintCOR.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPrintCOR.ForeColor = Color.Black;
-            btnPrintCOR.Location = new Point(31, 478);
-            btnPrintCOR.Name = "btnPrintCOR";
-            btnPrintCOR.Size = new Size(257, 42);
-            btnPrintCOR.TabIndex = 41;
-            btnPrintCOR.Text = "Print Registration Form";
-            btnPrintCOR.UseVisualStyleBackColor = false;
-            btnPrintCOR.Click += btnPrintCOR_Click;
             // 
             // StudentEnrollment
             // 

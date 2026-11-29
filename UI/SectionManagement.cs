@@ -30,6 +30,12 @@ namespace UI
             cmbGradeLevel.Items.AddRange(new string[] { "Grade 7", "Grade 8", "Grade 9", "Grade 10" });
 
             btnFeesAndSettings.Visible = (_userRole == "Admin");
+
+            txtAdviser.KeyPress += (s, e) =>
+            {
+                if (!char.IsControl(e.KeyChar) && !char.IsLetter(e.KeyChar) && e.KeyChar != ' ' && e.KeyChar != '.' && e.KeyChar != '-' && e.KeyChar != '\'')
+                    e.Handled = true;
+            };
         }
 
         private void SectionManagement_Load(object sender, EventArgs e)
@@ -157,7 +163,7 @@ namespace UI
                 }
                 else
                 {
-                    MessageBox.Show(result, "Update Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(result, "Update Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
             catch (Exception ex)
@@ -183,7 +189,7 @@ namespace UI
                 }
                 else
                 {
-                    MessageBox.Show(result, "Deactivation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(result, "Deactivation Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
             catch (Exception ex)

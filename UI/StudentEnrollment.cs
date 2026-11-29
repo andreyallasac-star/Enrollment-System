@@ -69,19 +69,30 @@ namespace UI
 
             if (elig.Assessment != null)
             {
-                lblAssessmentStatus.Text = $"Assessed (SY {elig.Assessment.SchoolYear}) — {elig.Assessment.PaymentPlan} | ₱{elig.Assessment.TotalAssessment:N2}";
+                lblAssessmentStatus.Text = $"Assessed (SY {elig.Assessment.SchoolYear}) \n{elig.Assessment.PaymentPlan} | ₱{elig.Assessment.TotalAssessment:N2}";
                 lblAssessmentStatus.ForeColor = Color.DarkBlue;
             }
             else
             {
-                lblAssessmentStatus.Text = "NOT ASSESSED — Go to Assessment first";
+                lblAssessmentStatus.Text = "NOT ASSESSED — \nGo to Assessment first";
                 lblAssessmentStatus.ForeColor = Color.Crimson;
             }
 
-            if (_activeEnrollment != null)
+            bool isEnrolledForCurrentAssessment = _activeEnrollment != null &&
+                (elig.Assessment == null || _activeEnrollment.SchoolYear == elig.Assessment.SchoolYear);
+
+            if (isEnrolledForCurrentAssessment)
             {
-                lblPaymentClearance.Text = $"ENROLLED (SY {_activeEnrollment.SchoolYear}) — {elig.StatusText}";
-                lblPaymentClearance.ForeColor = Color.ForestGreen;
+                if (elig.Eligible)
+                {
+                    lblPaymentClearance.Text = $"ENROLLED (SY {_activeEnrollment.SchoolYear}) \n{elig.StatusText}";
+                    lblPaymentClearance.ForeColor = Color.ForestGreen;
+                }
+                else
+                {
+                    lblPaymentClearance.Text = $"ENROLLED (SY {_activeEnrollment.SchoolYear}) — PAYMENT VOIDED/UNPAID\nRe-pay at Cashier or Cancel Enrollment";
+                    lblPaymentClearance.ForeColor = Color.Crimson;
+                }
 
                 chkPSA.Checked = _activeEnrollment.HasPSA;
                 chkForm138.Checked = _activeEnrollment.HasForm138;
@@ -283,7 +294,7 @@ namespace UI
                 prompt.MaximizeBox = false;
                 prompt.MinimizeBox = false;
 
-                Label lbl = new Label { Left = 18, Top = 16, Width = 390, Text = "Enter reason for cancelling enrollment (e.g., Withdrawn / Transferred Out):" };
+                Label lbl = new Label { Left = 18, Top = 16, Width = 390, Text = "Enter reason for cancelling enrollment (Withdrawn / Transferred Out):" };
                 TextBox txt = new TextBox { Left = 18, Top = 44, Width = 386, Height = 60, Multiline = true };
                 Button btnOk = new Button { Text = "Confirm", Left = 228, Top = 116, Width = 84, DialogResult = DialogResult.OK };
                 Button btnCancel = new Button { Text = "Cancel", Left = 320, Top = 116, Width = 84, DialogResult = DialogResult.Cancel };
@@ -302,35 +313,6 @@ namespace UI
                     return txt.Text.Trim();
                 }
                 return null;
-            }
-        }
-
-        private void btnCancelEnrollment_Click(object sender, EventArgs e)
-        {
-            if (lblStudentId.Text == "---")
-            {
-                MessageBox.Show("Please search for an enrolled student first.", "Cancel Enrollment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to CANCEL / VOID the active enrollment of {lblStudentName.Text} ({lblStudentId.Text})?\n\n" +
-                "This will release their section slot and void any unpaid assessment for this school year.",
-                "Confirm Cancel / Void Enrollment",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
-
-            if (confirm != DialogResult.Yes) return;
-
-            var res = _enrollmentController.CancelEnrollment(lblStudentId.Text, "Cancelled / Student withdrew enrollment");
-            if (res.Success)
-            {
-                MessageBox.Show(res.Message, "Enrollment Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearForm();
-            }
-            else
-            {
-                MessageBox.Show(res.Message, "Cancellation Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

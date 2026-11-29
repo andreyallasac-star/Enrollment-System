@@ -292,7 +292,7 @@
             lblWelcome.BackColor = Color.RoyalBlue;
             lblWelcome.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblWelcome.ForeColor = Color.Black;
-            lblWelcome.Location = new Point(783, 27);
+            lblWelcome.Location = new Point(908, 27);
             lblWelcome.Margin = new Padding(2, 0, 2, 0);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(176, 37);

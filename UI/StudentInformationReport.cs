@@ -164,7 +164,7 @@ namespace UI
                             EscapeCsv(row.Cells[1].Value?.ToString()),
                             EscapeCsv(row.Cells[2].Value?.ToString()),
                             EscapeCsv(row.Cells[3].Value?.ToString()),
-                            EscapeCsv(row.Cells[4].Value?.ToString())));
+                            EscapeCsv(" " + row.Cells[4].Value?.ToString())));
                     }
 
                     File.WriteAllText(sfd.FileName, sb.ToString(), new UTF8Encoding(true));
