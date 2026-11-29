@@ -58,7 +58,7 @@
             panel222.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel222.AutoScroll = true;
             panel222.AutoSize = true;
-            panel222.BackColor = Color.FromArgb(224, 224, 224);
+            panel222.BackColor = Color.White;
             panel222.Controls.Add(panel7);
             panel222.Controls.Add(panel6);
             panel222.Controls.Add(panel5);
@@ -193,7 +193,7 @@
             label8.AutoSize = true;
             label8.Font = new Font("Microsoft Sans Serif", 18F);
             label8.ForeColor = Color.LimeGreen;
-            label8.Location = new Point(78, 18);
+            label8.Location = new Point(91, 18);
             label8.Name = "label8";
             label8.Size = new Size(206, 29);
             label8.TabIndex = 3;

@@ -95,6 +95,22 @@ namespace UI
             }
         }
 
+        private void btnPrintSOA_Click(object sender, EventArgs e)
+        {
+            if (_currentProfile == null)
+            {
+                MessageBox.Show("Please search for a student first.", "Print SOA", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var payments = _paymentController.GetPaymentsForAssessment(_currentProfile.StudentId, _currentProfile.AssessmentId);
+            PrintHelper.PreviewStatementOfAccount(new SoaData
+            {
+                Profile = _currentProfile,
+                Payments = payments
+            });
+        }
+
         private void ClearLabels()
         {
             _currentProfile = null;

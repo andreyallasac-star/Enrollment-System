@@ -1,11 +1,6 @@
 ﻿using BusinessLogic.Controller;
-using Microsoft.Data.SqlClient;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
+using System.Timers;
 using System.Windows.Forms;
 
 namespace UI
@@ -19,9 +14,6 @@ namespace UI
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            AuthController authController = new AuthController();
-            var result = authController.Login(txtUsername.Text, txtPassword.Text);
-
             if (string.IsNullOrWhiteSpace(txtUsername.Text))
             {
                 MessageBox.Show("Please enter the account's username.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -40,20 +32,21 @@ namespace UI
                 return;
             }
 
+            AuthController authController = new AuthController();
+            var result = authController.Login(txtUsername.Text.Trim(), txtPassword.Text);
+
             if (result.Success)
             {
-                if (result.Role == "Admin")
+                if (result.Role == "Admin" || result.Role == "Registrar" || result.Role == "Cashier")
                 {
                     DashboardForm dashboard = new DashboardForm(result.Username, result.Role);
                     dashboard.Show();
+                    this.Hide();
                 }
-                else if (result.Role == "Staff")
+                else
                 {
-                    StaffDashboardForm dashboard = new StaffDashboardForm(result.Username, result.Role);
-                    dashboard.Show();
+                    MessageBox.Show($"Unrecognized user role: {result.Role}. Please contact the Administrator.", "Access Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-
-                this.Hide();
             }
             else
             {
@@ -61,9 +54,20 @@ namespace UI
             }
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void btnClear_Click(object sender, EventArgs e)
         {
+            txtUsername.Clear();
+            txtPassword.Clear();
+        }
 
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Are you sure you want to exit", "Exit Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                this.Close();
+            }
         }
     }
 }

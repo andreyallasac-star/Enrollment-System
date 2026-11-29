@@ -28,12 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DashboardForm));
             label1 = new Label();
             panel1 = new Panel();
-            btnLogout = new Button();
-            label6 = new Label();
-            lblWelcome = new Label();
-            label2 = new Label();
+            pictureBox1 = new PictureBox();
             panel2 = new Panel();
             btnStudentInfoReport = new Button();
             btnPaymentHistoryReceipts = new Button();
@@ -45,9 +43,12 @@
             btnUserAccount = new Button();
             btnSearch = new Button();
             btnDashboard = new Button();
+            btnLogout = new Button();
+            label6 = new Label();
+            lblWelcome = new Label();
             panel3 = new Panel();
-            panel4 = new Panel();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel2.SuspendLayout();
             SuspendLayout();
             // 
@@ -55,28 +56,208 @@
             // 
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(64, 18);
+            label1.Font = new Font("Segoe UI", 35F, FontStyle.Bold);
+            label1.ForeColor = Color.Black;
+            label1.Location = new Point(99, 17);
             label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(322, 32);
+            label1.Size = new Size(474, 62);
             label1.TabIndex = 0;
-            label1.Text = "Student Enrollment System";
+            label1.Text = "ANIC HIGH SCHOOL";
             // 
             // panel1
             // 
-            panel1.BackColor = Color.DeepSkyBlue;
+            panel1.BackColor = Color.RoyalBlue;
+            panel1.Controls.Add(pictureBox1);
+            panel1.Controls.Add(panel2);
             panel1.Controls.Add(btnLogout);
             panel1.Controls.Add(label6);
             panel1.Controls.Add(lblWelcome);
-            panel1.Controls.Add(label2);
             panel1.Controls.Add(label1);
-            panel1.Location = new Point(5, -3);
+            panel1.Location = new Point(-2, -3);
             panel1.Margin = new Padding(2, 3, 2, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1536, 70);
+            panel1.Size = new Size(1543, 1200);
             panel1.TabIndex = 1;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(14, 12);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(80, 74);
+            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 5;
+            pictureBox1.TabStop = false;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.RoyalBlue;
+            panel2.Controls.Add(btnStudentInfoReport);
+            panel2.Controls.Add(btnPaymentHistoryReceipts);
+            panel2.Controls.Add(btnPaymentCashiering);
+            panel2.Controls.Add(btnAssessment);
+            panel2.Controls.Add(btnStudentEnrollment);
+            panel2.Controls.Add(btnSectionManagement);
+            panel2.Controls.Add(btnStudentManagement);
+            panel2.Controls.Add(btnUserAccount);
+            panel2.Controls.Add(btnSearch);
+            panel2.Controls.Add(btnDashboard);
+            panel2.Location = new Point(2, 72);
+            panel2.Margin = new Padding(2, 3, 2, 3);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(289, 950);
+            panel2.TabIndex = 2;
+            // 
+            // btnStudentInfoReport
+            // 
+            btnStudentInfoReport.BackColor = Color.RoyalBlue;
+            btnStudentInfoReport.FlatStyle = FlatStyle.Flat;
+            btnStudentInfoReport.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold);
+            btnStudentInfoReport.ForeColor = Color.Black;
+            btnStudentInfoReport.Location = new Point(11, 652);
+            btnStudentInfoReport.Margin = new Padding(2, 3, 2, 3);
+            btnStudentInfoReport.Name = "btnStudentInfoReport";
+            btnStudentInfoReport.Size = new Size(263, 54);
+            btnStudentInfoReport.TabIndex = 11;
+            btnStudentInfoReport.Text = "Student Information Report";
+            btnStudentInfoReport.UseVisualStyleBackColor = false;
+            btnStudentInfoReport.Click += btnStudentInfoReport_Click;
+            // 
+            // btnPaymentHistoryReceipts
+            // 
+            btnPaymentHistoryReceipts.BackColor = Color.RoyalBlue;
+            btnPaymentHistoryReceipts.FlatStyle = FlatStyle.Flat;
+            btnPaymentHistoryReceipts.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold);
+            btnPaymentHistoryReceipts.ForeColor = Color.Black;
+            btnPaymentHistoryReceipts.Location = new Point(11, 445);
+            btnPaymentHistoryReceipts.Margin = new Padding(2, 3, 2, 3);
+            btnPaymentHistoryReceipts.Name = "btnPaymentHistoryReceipts";
+            btnPaymentHistoryReceipts.Size = new Size(263, 54);
+            btnPaymentHistoryReceipts.TabIndex = 10;
+            btnPaymentHistoryReceipts.Text = "Payment History/ Receipts";
+            btnPaymentHistoryReceipts.UseVisualStyleBackColor = false;
+            btnPaymentHistoryReceipts.Click += btnPaymentHistoryReceipts_Click;
+            // 
+            // btnPaymentCashiering
+            // 
+            btnPaymentCashiering.BackColor = Color.RoyalBlue;
+            btnPaymentCashiering.FlatStyle = FlatStyle.Flat;
+            btnPaymentCashiering.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPaymentCashiering.ForeColor = Color.Black;
+            btnPaymentCashiering.Location = new Point(11, 374);
+            btnPaymentCashiering.Margin = new Padding(2, 3, 2, 3);
+            btnPaymentCashiering.Name = "btnPaymentCashiering";
+            btnPaymentCashiering.Size = new Size(263, 54);
+            btnPaymentCashiering.TabIndex = 9;
+            btnPaymentCashiering.Text = "Payment/Cashiering";
+            btnPaymentCashiering.UseVisualStyleBackColor = false;
+            btnPaymentCashiering.Click += btnPaymentCashiering_Click;
+            // 
+            // btnAssessment
+            // 
+            btnAssessment.BackColor = Color.RoyalBlue;
+            btnAssessment.FlatStyle = FlatStyle.Flat;
+            btnAssessment.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAssessment.ForeColor = Color.Black;
+            btnAssessment.Location = new Point(11, 304);
+            btnAssessment.Margin = new Padding(2, 3, 2, 3);
+            btnAssessment.Name = "btnAssessment";
+            btnAssessment.Size = new Size(263, 54);
+            btnAssessment.TabIndex = 6;
+            btnAssessment.Text = "Student Assessment";
+            btnAssessment.UseVisualStyleBackColor = false;
+            btnAssessment.Click += btnAssessment_Click;
+            // 
+            // btnStudentEnrollment
+            // 
+            btnStudentEnrollment.BackColor = Color.RoyalBlue;
+            btnStudentEnrollment.FlatStyle = FlatStyle.Flat;
+            btnStudentEnrollment.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnStudentEnrollment.ForeColor = Color.Black;
+            btnStudentEnrollment.Location = new Point(11, 515);
+            btnStudentEnrollment.Margin = new Padding(2, 3, 2, 3);
+            btnStudentEnrollment.Name = "btnStudentEnrollment";
+            btnStudentEnrollment.Size = new Size(263, 54);
+            btnStudentEnrollment.TabIndex = 7;
+            btnStudentEnrollment.Text = "Student Enrollment";
+            btnStudentEnrollment.UseVisualStyleBackColor = false;
+            btnStudentEnrollment.Click += btnStudentEnrollment_Click;
+            // 
+            // btnSectionManagement
+            // 
+            btnSectionManagement.BackColor = Color.RoyalBlue;
+            btnSectionManagement.FlatStyle = FlatStyle.Flat;
+            btnSectionManagement.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSectionManagement.ForeColor = Color.Black;
+            btnSectionManagement.Location = new Point(11, 90);
+            btnSectionManagement.Margin = new Padding(2, 3, 2, 3);
+            btnSectionManagement.Name = "btnSectionManagement";
+            btnSectionManagement.Size = new Size(263, 54);
+            btnSectionManagement.TabIndex = 6;
+            btnSectionManagement.Text = "Section Management";
+            btnSectionManagement.UseVisualStyleBackColor = false;
+            btnSectionManagement.Click += btnSectionManagement_Click;
+            // 
+            // btnStudentManagement
+            // 
+            btnStudentManagement.BackColor = Color.RoyalBlue;
+            btnStudentManagement.FlatStyle = FlatStyle.Flat;
+            btnStudentManagement.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnStudentManagement.ForeColor = Color.Black;
+            btnStudentManagement.Location = new Point(11, 162);
+            btnStudentManagement.Margin = new Padding(2, 3, 2, 3);
+            btnStudentManagement.Name = "btnStudentManagement";
+            btnStudentManagement.Size = new Size(263, 54);
+            btnStudentManagement.TabIndex = 5;
+            btnStudentManagement.Text = "Student Management";
+            btnStudentManagement.UseVisualStyleBackColor = false;
+            btnStudentManagement.Click += btnStudentManagement_Click;
+            // 
+            // btnUserAccount
+            // 
+            btnUserAccount.BackColor = Color.RoyalBlue;
+            btnUserAccount.FlatStyle = FlatStyle.Flat;
+            btnUserAccount.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold);
+            btnUserAccount.ForeColor = Color.Black;
+            btnUserAccount.Location = new Point(11, 234);
+            btnUserAccount.Margin = new Padding(2, 3, 2, 3);
+            btnUserAccount.Name = "btnUserAccount";
+            btnUserAccount.Size = new Size(263, 54);
+            btnUserAccount.TabIndex = 5;
+            btnUserAccount.Text = "User Account Management";
+            btnUserAccount.UseVisualStyleBackColor = false;
+            btnUserAccount.Click += btnUserAccount_Click;
+            // 
+            // btnSearch
+            // 
+            btnSearch.BackColor = Color.RoyalBlue;
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSearch.ForeColor = Color.Black;
+            btnSearch.Location = new Point(11, 584);
+            btnSearch.Margin = new Padding(2, 3, 2, 3);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(263, 54);
+            btnSearch.TabIndex = 4;
+            btnSearch.Text = "Student Account Search";
+            btnSearch.UseVisualStyleBackColor = false;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // btnDashboard
+            // 
+            btnDashboard.BackColor = Color.RoyalBlue;
+            btnDashboard.FlatStyle = FlatStyle.Flat;
+            btnDashboard.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDashboard.ForeColor = Color.Black;
+            btnDashboard.Location = new Point(11, 19);
+            btnDashboard.Margin = new Padding(2, 3, 2, 3);
+            btnDashboard.Name = "btnDashboard";
+            btnDashboard.Size = new Size(263, 54);
+            btnDashboard.TabIndex = 3;
+            btnDashboard.Text = "Dashboard";
+            btnDashboard.UseVisualStyleBackColor = false;
+            btnDashboard.Click += btnDashboard_Click;
             // 
             // btnLogout
             // 
@@ -108,219 +289,36 @@
             // lblWelcome
             // 
             lblWelcome.AutoSize = true;
-            lblWelcome.BackColor = Color.DeepSkyBlue;
-            lblWelcome.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblWelcome.ForeColor = SystemColors.Control;
-            lblWelcome.Location = new Point(974, 19);
+            lblWelcome.BackColor = Color.RoyalBlue;
+            lblWelcome.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblWelcome.ForeColor = Color.Black;
+            lblWelcome.Location = new Point(783, 27);
             lblWelcome.Margin = new Padding(2, 0, 2, 0);
             lblWelcome.Name = "lblWelcome";
-            lblWelcome.Size = new Size(31, 32);
+            lblWelcome.Size = new Size(176, 37);
             lblWelcome.TabIndex = 4;
-            lblWelcome.Text = "A";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.BackColor = Color.DeepSkyBlue;
-            label2.Font = new Font("Segoe UI", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.ForeColor = SystemColors.Control;
-            label2.Location = new Point(11, 7);
-            label2.Margin = new Padding(2, 0, 2, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(64, 45);
-            label2.TabIndex = 2;
-            label2.Text = "🎓";
-            // 
-            // panel2
-            // 
-            panel2.BackColor = Color.FromArgb(224, 224, 224);
-            panel2.Controls.Add(btnStudentInfoReport);
-            panel2.Controls.Add(btnPaymentHistoryReceipts);
-            panel2.Controls.Add(btnPaymentCashiering);
-            panel2.Controls.Add(btnAssessment);
-            panel2.Controls.Add(btnStudentEnrollment);
-            panel2.Controls.Add(btnSectionManagement);
-            panel2.Controls.Add(btnStudentManagement);
-            panel2.Controls.Add(btnUserAccount);
-            panel2.Controls.Add(btnSearch);
-            panel2.Controls.Add(btnDashboard);
-            panel2.Location = new Point(10, 70);
-            panel2.Margin = new Padding(2, 3, 2, 3);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(270, 792);
-            panel2.TabIndex = 2;
-            // 
-            // btnStudentInfoReport
-            // 
-            btnStudentInfoReport.BackColor = Color.Azure;
-            btnStudentInfoReport.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnStudentInfoReport.ForeColor = Color.Black;
-            btnStudentInfoReport.Location = new Point(18, 647);
-            btnStudentInfoReport.Margin = new Padding(2, 3, 2, 3);
-            btnStudentInfoReport.Name = "btnStudentInfoReport";
-            btnStudentInfoReport.Size = new Size(229, 54);
-            btnStudentInfoReport.TabIndex = 11;
-            btnStudentInfoReport.Text = "Student Information Report";
-            btnStudentInfoReport.UseVisualStyleBackColor = false;
-            btnStudentInfoReport.Click += btnStudentInfoReport_Click;
-            // 
-            // btnPaymentHistoryReceipts
-            // 
-            btnPaymentHistoryReceipts.BackColor = Color.Azure;
-            btnPaymentHistoryReceipts.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnPaymentHistoryReceipts.ForeColor = Color.Black;
-            btnPaymentHistoryReceipts.Location = new Point(18, 577);
-            btnPaymentHistoryReceipts.Margin = new Padding(2, 3, 2, 3);
-            btnPaymentHistoryReceipts.Name = "btnPaymentHistoryReceipts";
-            btnPaymentHistoryReceipts.Size = new Size(229, 54);
-            btnPaymentHistoryReceipts.TabIndex = 10;
-            btnPaymentHistoryReceipts.Text = "Payment History/ Receipts";
-            btnPaymentHistoryReceipts.UseVisualStyleBackColor = false;
-            btnPaymentHistoryReceipts.Click += btnPaymentHistoryReceipts_Click;
-            // 
-            // btnPaymentCashiering
-            // 
-            btnPaymentCashiering.BackColor = Color.Azure;
-            btnPaymentCashiering.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnPaymentCashiering.ForeColor = Color.Black;
-            btnPaymentCashiering.Location = new Point(18, 509);
-            btnPaymentCashiering.Margin = new Padding(2, 3, 2, 3);
-            btnPaymentCashiering.Name = "btnPaymentCashiering";
-            btnPaymentCashiering.Size = new Size(229, 54);
-            btnPaymentCashiering.TabIndex = 9;
-            btnPaymentCashiering.Text = "Payment/Cashiering";
-            btnPaymentCashiering.UseVisualStyleBackColor = false;
-            btnPaymentCashiering.Click += btnPaymentCashiering_Click;
-            // 
-            // btnAssessment
-            // 
-            btnAssessment.BackColor = Color.Azure;
-            btnAssessment.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnAssessment.ForeColor = Color.Black;
-            btnAssessment.Location = new Point(18, 438);
-            btnAssessment.Margin = new Padding(2, 3, 2, 3);
-            btnAssessment.Name = "btnAssessment";
-            btnAssessment.Size = new Size(229, 54);
-            btnAssessment.TabIndex = 6;
-            btnAssessment.Text = "Student Assessment";
-            btnAssessment.UseVisualStyleBackColor = false;
-            btnAssessment.Click += btnAssessment_Click;
-            // 
-            // btnStudentEnrollment
-            // 
-            btnStudentEnrollment.BackColor = Color.Azure;
-            btnStudentEnrollment.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnStudentEnrollment.ForeColor = Color.Black;
-            btnStudentEnrollment.Location = new Point(18, 368);
-            btnStudentEnrollment.Margin = new Padding(2, 3, 2, 3);
-            btnStudentEnrollment.Name = "btnStudentEnrollment";
-            btnStudentEnrollment.Size = new Size(229, 54);
-            btnStudentEnrollment.TabIndex = 7;
-            btnStudentEnrollment.Text = "Student Enrollment";
-            btnStudentEnrollment.UseVisualStyleBackColor = false;
-            btnStudentEnrollment.Click += btnStudentEnrollment_Click;
-            // 
-            // btnSectionManagement
-            // 
-            btnSectionManagement.BackColor = Color.Azure;
-            btnSectionManagement.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnSectionManagement.ForeColor = Color.Black;
-            btnSectionManagement.Location = new Point(18, 300);
-            btnSectionManagement.Margin = new Padding(2, 3, 2, 3);
-            btnSectionManagement.Name = "btnSectionManagement";
-            btnSectionManagement.Size = new Size(229, 54);
-            btnSectionManagement.TabIndex = 6;
-            btnSectionManagement.Text = "Section Management";
-            btnSectionManagement.UseVisualStyleBackColor = false;
-            btnSectionManagement.Click += btnSectionManagement_Click;
-            // 
-            // btnStudentManagement
-            // 
-            btnStudentManagement.BackColor = Color.Azure;
-            btnStudentManagement.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnStudentManagement.ForeColor = Color.Black;
-            btnStudentManagement.Location = new Point(18, 231);
-            btnStudentManagement.Margin = new Padding(2, 3, 2, 3);
-            btnStudentManagement.Name = "btnStudentManagement";
-            btnStudentManagement.Size = new Size(229, 54);
-            btnStudentManagement.TabIndex = 5;
-            btnStudentManagement.Text = "Student Management";
-            btnStudentManagement.UseVisualStyleBackColor = false;
-            btnStudentManagement.Click += btnStudentManagement_Click;
-            // 
-            // btnUserAccount
-            // 
-            btnUserAccount.BackColor = Color.Azure;
-            btnUserAccount.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnUserAccount.ForeColor = Color.Black;
-            btnUserAccount.Location = new Point(18, 161);
-            btnUserAccount.Margin = new Padding(2, 3, 2, 3);
-            btnUserAccount.Name = "btnUserAccount";
-            btnUserAccount.Size = new Size(229, 54);
-            btnUserAccount.TabIndex = 5;
-            btnUserAccount.Text = "User Account Management";
-            btnUserAccount.UseVisualStyleBackColor = false;
-            btnUserAccount.Click += btnUserAccount_Click;
-            // 
-            // btnSearch
-            // 
-            btnSearch.BackColor = Color.Azure;
-            btnSearch.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnSearch.ForeColor = Color.Black;
-            btnSearch.Location = new Point(18, 90);
-            btnSearch.Margin = new Padding(2, 3, 2, 3);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(229, 54);
-            btnSearch.TabIndex = 4;
-            btnSearch.Text = "Student Account Search";
-            btnSearch.UseVisualStyleBackColor = false;
-            btnSearch.Click += btnSearch_Click;
-            // 
-            // btnDashboard
-            // 
-            btnDashboard.BackColor = Color.Azure;
-            btnDashboard.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnDashboard.ForeColor = Color.Black;
-            btnDashboard.Location = new Point(18, 19);
-            btnDashboard.Margin = new Padding(2, 3, 2, 3);
-            btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(229, 54);
-            btnDashboard.TabIndex = 3;
-            btnDashboard.Text = "Dashboard";
-            btnDashboard.UseVisualStyleBackColor = false;
-            btnDashboard.Click += btnDashboard_Click;
+            lblWelcome.Text = "Welcome ---";
             // 
             // panel3
             // 
             panel3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel3.AutoScroll = true;
             panel3.AutoSize = true;
-            panel3.BackColor = Color.FromArgb(224, 224, 224);
+            panel3.BackColor = Color.White;
             panel3.BorderStyle = BorderStyle.FixedSingle;
-            panel3.Location = new Point(286, 70);
+            panel3.Location = new Point(284, 88);
             panel3.Margin = new Padding(2, 3, 2, 3);
             panel3.Name = "panel3";
-            panel3.Size = new Size(1248, 792);
+            panel3.Size = new Size(1608, 1182);
             panel3.TabIndex = 3;
-            // 
-            // panel4
-            // 
-            panel4.BackColor = Color.DeepSkyBlue;
-            panel4.Location = new Point(5, 65);
-            panel4.Margin = new Padding(2, 3, 2, 3);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(9, 1082);
-            panel4.TabIndex = 12;
             // 
             // DashboardForm
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(1109, 630);
-            Controls.Add(panel4);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
+            ClientSize = new Size(1326, 788);
             Controls.Add(panel3);
+            Controls.Add(panel1);
             ForeColor = SystemColors.ControlLightLight;
             FormBorderStyle = FormBorderStyle.None;
             Margin = new Padding(2, 3, 2, 3);
@@ -332,6 +330,7 @@
             Load += DashboardForm_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel2.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -341,7 +340,6 @@
 
         private Label label1;
         private Panel panel1;
-        private Label label2;
         private Label label6;
         private Panel panel2;
         private Button btnDashboard;
@@ -357,6 +355,6 @@
         private Button btnLogout;
         private Panel panel3;
         private Label lblWelcome;
-        private Panel panel4;
+        private PictureBox pictureBox1;
     }
 }

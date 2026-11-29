@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using BusinessLogic.Repository;
 using Model;
 
@@ -12,12 +11,14 @@ namespace BusinessLogic.Controller
 
         public List<Section> GetAllSections()
         {
-            return _sectionRepo.GetAllSections();
+            try { return _sectionRepo.GetAllSections(); }
+            catch { return new List<Section>(); }
         }
 
         public List<string> GetDistinctSchoolYears()
         {
-            return _sectionRepo.GetDistinctSchoolYears();
+            try { return _sectionRepo.GetDistinctSchoolYears(); }
+            catch { return new List<string>(); }
         }
 
         public string CreateSection(Section section)
@@ -30,6 +31,7 @@ namespace BusinessLogic.Controller
 
             section.SectionCode = section.SectionCode.Trim();
             section.SectionName = section.SectionName.Trim();
+            section.AdviserName = string.IsNullOrWhiteSpace(section.AdviserName) ? "TBA" : section.AdviserName.Trim();
 
             try
             {
@@ -50,8 +52,10 @@ namespace BusinessLogic.Controller
             if (string.IsNullOrWhiteSpace(section.SectionName)) return "Section Name is required.";
             if (string.IsNullOrWhiteSpace(section.GradeLevel)) return "Please select a Grade Level.";
             if (string.IsNullOrWhiteSpace(section.SchoolYear)) return "School Year is required.";
+            if (section.Capacity <= 0) return "Capacity must be greater than zero.";
 
             section.SectionName = section.SectionName.Trim();
+            section.AdviserName = string.IsNullOrWhiteSpace(section.AdviserName) ? "TBA" : section.AdviserName.Trim();
 
             try
             {
@@ -65,46 +69,16 @@ namespace BusinessLogic.Controller
 
         public string DeactivateSection(string sectionCode)
         {
-            if (string.IsNullOrWhiteSpace(sectionCode))
-                return "Please select a section to deactivate.";
-
-            try
-            {
-                if (_sectionRepo.DeactivateSection(sectionCode))
-                {
-                    return "Success";
-                }
-                else
-                {
-                    return "Failed to deactivate section. It may already be Inactive.";
-                }
-            }
-            catch (Exception ex)
-            {
-                return "Database error while deactivating section: " + ex.Message;
-            }
+            if (string.IsNullOrWhiteSpace(sectionCode)) return "Please select a section to deactivate.";
+            try { return _sectionRepo.DeactivateSection(sectionCode) ? "Success" : "Failed to deactivate section. It may already be Inactive."; }
+            catch (Exception ex) { return "Database error while deactivating section: " + ex.Message; }
         }
 
         public string ActivateSection(string sectionCode)
         {
-            if (string.IsNullOrWhiteSpace(sectionCode))
-                return "Section Code is required.";
-
-            try
-            {
-                if (_sectionRepo.ActivateSection(sectionCode))
-                {
-                    return "Success";
-                }
-                else
-                {
-                    return "Failed to activate section. It may already be Active.";
-                }
-            }
-            catch (Exception ex)
-            {
-                return "Database error while activating section: " + ex.Message;
-            }
+            if (string.IsNullOrWhiteSpace(sectionCode)) return "Section Code is required.";
+            try { return _sectionRepo.ActivateSection(sectionCode) ? "Success" : "Failed to activate section. It may already be Active."; }
+            catch (Exception ex) { return "Database error while activating section: " + ex.Message; }
         }
     }
 }

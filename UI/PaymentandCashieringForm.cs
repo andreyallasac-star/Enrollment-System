@@ -454,5 +454,10 @@ namespace UI
 
             dataGridView1.Rows.Clear();
         }
+
+        private void txtCashTendered_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

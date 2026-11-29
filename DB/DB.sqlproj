@@ -94,9 +94,19 @@
     <Build Include="StoredProc\GetStudentById.sql" />
     <Build Include="StoredProc\GetDashboardMetrics.sql" />
     <Build Include="StoredProc\SearchPaymentHistory.sql" />
+    <Build Include="PostScript\SchoolSettings_Seed.sql" />
+    <Build Include="PostScript\Subjects_Seed.sql" />
+    <Build Include="PostScript\StudentGrades_Seed.sql" />
+    <Build Include="PostScript\ExistingData_Backfill.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="PostScript\GradeLevelFees_Seed.sql" />
     <None Include="PostScript\Sections_Seed.sql" />
+    <Build Include="Table\Discounts.sql" />
+    <None Include="PostScript\Discounts_Seed.sql" />
+    <None Include="PostScript\Enrollments_Seed.sql" />
+    <None Include="Table\SchoolSettings.sql" />
+    <None Include="Table\Subjects.sql" />
+    <None Include="Table\StudentGrades.sql" />
   </ItemGroup>
 </Project>

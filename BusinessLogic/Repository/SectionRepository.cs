@@ -3,7 +3,6 @@ using Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Text;
 using System.Configuration;
 
 namespace BusinessLogic.Repository
@@ -24,6 +23,8 @@ namespace BusinessLogic.Repository
                 cmd.Parameters.AddWithValue("@SectionName", section.SectionName);
                 cmd.Parameters.AddWithValue("@GradeLevel", section.GradeLevel);
                 cmd.Parameters.AddWithValue("@SchoolYear", section.SchoolYear);
+                cmd.Parameters.AddWithValue("@Capacity", section.Capacity);
+                cmd.Parameters.AddWithValue("@AdviserName", string.IsNullOrWhiteSpace(section.AdviserName) ? "TBA" : section.AdviserName.Trim());
 
                 return cmd.ExecuteNonQuery() > 0;
             }
@@ -41,6 +42,8 @@ namespace BusinessLogic.Repository
                 cmd.Parameters.AddWithValue("@SectionName", section.SectionName);
                 cmd.Parameters.AddWithValue("@GradeLevel", section.GradeLevel);
                 cmd.Parameters.AddWithValue("@SchoolYear", section.SchoolYear);
+                cmd.Parameters.AddWithValue("@Capacity", section.Capacity);
+                cmd.Parameters.AddWithValue("@AdviserName", string.IsNullOrWhiteSpace(section.AdviserName) ? "TBA" : section.AdviserName.Trim());
 
                 return cmd.ExecuteNonQuery() > 0;
             }
@@ -51,9 +54,7 @@ namespace BusinessLogic.Repository
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "UPDATE Sections SET Status = 'Inactive' WHERE SectionCode = @SectionCode AND Status = 'Active'";
-
-                using (SqlCommand cmd = new SqlCommand(query, conn))
+                using (SqlCommand cmd = new SqlCommand("UPDATE Sections SET Status = 'Inactive' WHERE SectionCode = @SectionCode AND Status = 'Active'", conn))
                 {
                     cmd.Parameters.AddWithValue("@SectionCode", sectionCode);
                     return cmd.ExecuteNonQuery() > 0;
@@ -66,9 +67,7 @@ namespace BusinessLogic.Repository
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "UPDATE Sections SET Status = 'Active' WHERE SectionCode = @SectionCode AND Status = 'Inactive'";
-
-                using (SqlCommand cmd = new SqlCommand(query, conn))
+                using (SqlCommand cmd = new SqlCommand("UPDATE Sections SET Status = 'Active' WHERE SectionCode = @SectionCode AND Status = 'Inactive'", conn))
                 {
                     cmd.Parameters.AddWithValue("@SectionCode", sectionCode);
                     return cmd.ExecuteNonQuery() > 0;
@@ -108,6 +107,8 @@ namespace BusinessLogic.Repository
                             SectionName = reader["SectionName"] != DBNull.Value ? reader["SectionName"].ToString() : "",
                             GradeLevel = reader["GradeLevel"].ToString(),
                             SchoolYear = reader["SchoolYear"] != DBNull.Value ? reader["SchoolYear"].ToString() : "",
+                            Capacity = reader["Capacity"] != DBNull.Value ? Convert.ToInt32(reader["Capacity"]) : 40,
+                            AdviserName = reader["AdviserName"] != DBNull.Value ? reader["AdviserName"].ToString() : "TBA",
                             Status = reader["Status"].ToString()
                         });
                     }

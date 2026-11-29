@@ -305,6 +305,35 @@ namespace UI
             }
         }
 
+        private void btnCancelEnrollment_Click(object sender, EventArgs e)
+        {
+            if (lblStudentId.Text == "---")
+            {
+                MessageBox.Show("Please search for an enrolled student first.", "Cancel Enrollment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to CANCEL / VOID the active enrollment of {lblStudentName.Text} ({lblStudentId.Text})?\n\n" +
+                "This will release their section slot and void any unpaid assessment for this school year.",
+                "Confirm Cancel / Void Enrollment",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm != DialogResult.Yes) return;
+
+            var res = _enrollmentController.CancelEnrollment(lblStudentId.Text, "Cancelled / Student withdrew enrollment");
+            if (res.Success)
+            {
+                MessageBox.Show(res.Message, "Enrollment Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearForm();
+            }
+            else
+            {
+                MessageBox.Show(res.Message, "Cancellation Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
         private void btnClear_Click(object sender, EventArgs e)
         {
             try

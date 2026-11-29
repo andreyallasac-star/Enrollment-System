@@ -256,5 +256,14 @@ namespace UI
         private void lblStudentID_Click(object sender, EventArgs e)
         {
         }
+
+        private void lblStudentID_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btnVoidPayment_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
