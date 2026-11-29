@@ -43,10 +43,9 @@
             btnUserAccount = new Button();
             btnSearch = new Button();
             btnDashboard = new Button();
-            btnLogout = new Button();
-            label6 = new Label();
             lblWelcome = new Label();
             panel3 = new Panel();
+            btnLogout = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel2.SuspendLayout();
@@ -70,14 +69,12 @@
             panel1.BackColor = Color.RoyalBlue;
             panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(panel2);
-            panel1.Controls.Add(btnLogout);
-            panel1.Controls.Add(label6);
             panel1.Controls.Add(lblWelcome);
             panel1.Controls.Add(label1);
             panel1.Location = new Point(-2, -3);
             panel1.Margin = new Padding(2, 3, 2, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1543, 1200);
+            panel1.Size = new Size(1940, 1200);
             panel1.TabIndex = 1;
             // 
             // pictureBox1
@@ -93,6 +90,7 @@
             // panel2
             // 
             panel2.BackColor = Color.RoyalBlue;
+            panel2.Controls.Add(btnLogout);
             panel2.Controls.Add(btnStudentInfoReport);
             panel2.Controls.Add(btnPaymentHistoryReceipts);
             panel2.Controls.Add(btnPaymentCashiering);
@@ -259,40 +257,13 @@
             btnDashboard.UseVisualStyleBackColor = false;
             btnDashboard.Click += btnDashboard_Click;
             // 
-            // btnLogout
-            // 
-            btnLogout.BackColor = Color.DeepSkyBlue;
-            btnLogout.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(1398, 14);
-            btnLogout.Margin = new Padding(2, 3, 2, 3);
-            btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(123, 46);
-            btnLogout.TabIndex = 4;
-            btnLogout.Text = "Logout";
-            btnLogout.UseVisualStyleBackColor = false;
-            btnLogout.Click += btnLogout_Click;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.BackColor = Color.DeepSkyBlue;
-            label6.Font = new Font("Segoe UI", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label6.ForeColor = SystemColors.Control;
-            label6.Location = new Point(1582, 10);
-            label6.Margin = new Padding(2, 0, 2, 0);
-            label6.Name = "label6";
-            label6.Size = new Size(45, 45);
-            label6.TabIndex = 4;
-            label6.Text = " │";
-            // 
             // lblWelcome
             // 
             lblWelcome.AutoSize = true;
             lblWelcome.BackColor = Color.RoyalBlue;
             lblWelcome.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblWelcome.ForeColor = Color.Black;
-            lblWelcome.Location = new Point(908, 27);
+            lblWelcome.Location = new Point(1119, 28);
             lblWelcome.Margin = new Padding(2, 0, 2, 0);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(176, 37);
@@ -309,14 +280,29 @@
             panel3.Location = new Point(284, 88);
             panel3.Margin = new Padding(2, 3, 2, 3);
             panel3.Name = "panel3";
-            panel3.Size = new Size(1608, 1182);
+            panel3.Size = new Size(2208, 1494);
             panel3.TabIndex = 3;
+            // 
+            // btnLogout
+            // 
+            btnLogout.BackColor = Color.Crimson;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new Font("Segoe UI Semibold", 13.2000008F, FontStyle.Bold);
+            btnLogout.ForeColor = Color.Black;
+            btnLogout.Location = new Point(11, 847);
+            btnLogout.Margin = new Padding(2, 3, 2, 3);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(263, 54);
+            btnLogout.TabIndex = 12;
+            btnLogout.Text = "Logout";
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // DashboardForm
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(1326, 788);
+            ClientSize = new Size(1926, 1100);
             Controls.Add(panel3);
             Controls.Add(panel1);
             ForeColor = SystemColors.ControlLightLight;
@@ -340,7 +326,6 @@
 
         private Label label1;
         private Panel panel1;
-        private Label label6;
         private Panel panel2;
         private Button btnDashboard;
         private Button btnStudentEnrollment;
@@ -352,9 +337,9 @@
         private Button btnPaymentHistoryReceipts;
         private Button btnPaymentCashiering;
         private Button btnAssessment;
-        private Button btnLogout;
         private Panel panel3;
         private Label lblWelcome;
         private PictureBox pictureBox1;
+        private Button btnLogout;
     }
 }
