@@ -15,9 +15,13 @@ BEGIN
             NULLIF(s.Barangay, ''), 
             NULLIF(s.Municipality, ''), 
             NULLIF(s.Province, '')) AS Address,
-        e.SchoolYear,
-        sec.GradeLevel,
-        sec.SectionName AS Section,
+        CASE WHEN ISNULL(LTRIM(RTRIM(s.GuardianFirstName)), '') <> '' AND ISNULL(LTRIM(RTRIM(s.GuardianLastName)), '') <> '' THEN 1 ELSE 0 END AS HasGuardian,
+        ISNULL(e.SchoolYear, a.SchoolYear) AS SchoolYear,
+        ISNULL(secEnr.GradeLevel, ISNULL(a.GradeLevel, secAsm.GradeLevel)) AS GradeLevel,
+        ISNULL(secEnr.SectionName, secAsm.SectionName) AS Section,
+        ISNULL(e.SectionCode, a.SectionCode) AS SectionCode,
+        ISNULL(secEnr.AdviserName, ISNULL(secAsm.AdviserName, 'TBA')) AS AdviserName,
+        CASE WHEN e.EnrollmentId IS NOT NULL THEN 'Enrolled' ELSE 'Not Enrolled' END AS EnrollmentStatus,
         ISNULL(e.RequirementsStatus, 'N/A') AS RequirementsStatus,
         ISNULL(a.AssessmentId, 0) AS AssessmentId,
         ISNULL(a.TuitionFee, 0) AS TuitionFee,
@@ -26,23 +30,31 @@ BEGIN
         ISNULL(a.DiscountAmount, 0) AS DiscountAmount,
         ISNULL(a.TotalAssessment, 0) AS TotalAssessment,
         ISNULL(a.Status, 'Not Assessed') AS AssessmentStatus,
-        ISNULL((SELECT SUM(p.AmountPaid) FROM Payments p WHERE p.AssessmentId = a.AssessmentId), 0) AS TotalPaid
+        ISNULL(a.PaymentPlan, 'Full Payment') AS PaymentPlan,
+        ISNULL(a.EnrollmentFee, 0) AS EnrollmentFee,
+        ISNULL(a.InstallmentCount, 0) AS InstallmentCount,
+        ISNULL(a.InstallmentAmount, 0) AS InstallmentAmount,
+        ISNULL((SELECT SUM(p.AmountPaid) FROM Payments p WHERE p.AssessmentId = a.AssessmentId AND ISNULL(p.Status, 'Active') = 'Active'), 0) AS TotalPaid
     FROM Students s
     OUTER APPLY (
-        SELECT TOP 1 en.SchoolYear, en.SectionCode, en.RequirementsStatus
+        SELECT TOP 1 en.EnrollmentId, en.SchoolYear, en.SectionCode, en.RequirementsStatus
         FROM Enrollments en
         WHERE en.StudentId = s.StudentId AND en.Status = 'Enrolled'
         ORDER BY en.EnrollmentDate DESC
     ) e
-    LEFT JOIN Sections sec ON e.SectionCode = sec.SectionCode
     OUTER APPLY (
-        SELECT TOP 1 asm.AssessmentId, asm.TuitionFee, asm.OtherFee, asm.DiscountName, asm.DiscountAmount, asm.TotalAssessment, asm.Status
+        SELECT TOP 1 asm.AssessmentId, asm.SchoolYear, asm.GradeLevel, asm.SectionCode,
+                     asm.TuitionFee, asm.OtherFee, asm.DiscountName, asm.DiscountAmount,
+                     asm.TotalAssessment, asm.Status, asm.PaymentPlan, asm.EnrollmentFee,
+                     asm.InstallmentCount, asm.InstallmentAmount
         FROM Assessments asm
         WHERE asm.StudentId = s.StudentId
-          AND asm.SchoolYear = e.SchoolYear
           AND asm.Status <> 'Voided'
+          AND (e.SchoolYear IS NULL OR asm.SchoolYear = e.SchoolYear)
         ORDER BY asm.AssessmentId DESC
     ) a
+    LEFT JOIN Sections secEnr ON e.SectionCode = secEnr.SectionCode
+    LEFT JOIN Sections secAsm ON a.SectionCode = secAsm.SectionCode
     WHERE s.StudentId = @Keyword
        OR s.LRN = @Keyword
        OR (s.FirstName + ' ' + s.LastName) LIKE '%' + @Keyword + '%';
