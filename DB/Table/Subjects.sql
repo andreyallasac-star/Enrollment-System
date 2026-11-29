@@ -1,0 +1,6 @@
+﻿CREATE TABLE Subjects (
+    SubjectId INT PRIMARY KEY IDENTITY(1,1),
+    SubjectCode NVARCHAR(20) NOT NULL UNIQUE,
+    SubjectName NVARCHAR(100) NOT NULL,
+    GradeLevel NVARCHAR(20) NOT NULL
+);

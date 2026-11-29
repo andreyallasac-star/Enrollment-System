@@ -4,5 +4,6 @@ CREATE TABLE Sections (
     GradeLevel NVARCHAR(20) NOT NULL,
     SchoolYear NVARCHAR(10) NOT NULL,
     Capacity INT NOT NULL DEFAULT 40 CHECK (Capacity > 0),
-	Status NVARCHAR(20) NOT NULL DEFAULT 'Active' 
+    AdviserName NVARCHAR(100) NOT NULL DEFAULT 'TBA',
+    Status NVARCHAR(20) NOT NULL DEFAULT 'Active'
 );

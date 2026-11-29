@@ -105,5 +105,8 @@
     <Build Include="Table\Discounts.sql" />
     <None Include="PostScript\Discounts_Seed.sql" />
     <None Include="PostScript\Enrollments_Seed.sql" />
+    <None Include="Table\SchoolSettings.sql" />
+    <None Include="Table\Subjects.sql" />
+    <None Include="Table\StudentGrades.sql" />
   </ItemGroup>
 </Project>
