@@ -257,15 +257,16 @@
             // 
             // btnBack
             // 
-            btnBack.BackColor = Color.Gainsboro;
+            btnBack.BackColor = Color.Red;
             btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.Font = new Font("Segoe UI", 13F);
+            btnBack.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold);
             btnBack.ForeColor = Color.Black;
-            btnBack.Location = new Point(855, 5);
+            btnBack.Location = new Point(889, 2);
+            btnBack.Margin = new Padding(3, 2, 3, 2);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(59, 34);
-            btnBack.TabIndex = 44;
-            btnBack.Text = "Back";
+            btnBack.Size = new Size(35, 38);
+            btnBack.TabIndex = 47;
+            btnBack.Text = "X";
             btnBack.UseVisualStyleBackColor = false;
             btnBack.Click += btnBack_Click;
             // 

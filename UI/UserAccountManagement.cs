@@ -1,10 +1,5 @@
 ﻿using BusinessLogic.Controller;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 using Model;
 
@@ -37,157 +32,197 @@ namespace UI
 
         private void btnCreate_Click(object sender, EventArgs e)
         {
-            if (_selectedUserId != 0)
+            try
             {
-                MessageBox.Show("An existing user is currently selected. Click Update to edit this user.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (_selectedUserId != 0)
+                {
+                    MessageBox.Show("An existing user is currently selected. Click Update to edit, or click the selected row again to switch back to Create mode.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string role = cmbRoles.SelectedItem?.ToString();
+                if (string.IsNullOrWhiteSpace(role))
+                {
+                    MessageBox.Show("Please select a Role.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult confirm = MessageBox.Show(
+                    $"Are you sure you want to create user '{txtUsername.Text.Trim()}' with role '{role}'?",
+                    "Confirm Create User",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm != DialogResult.Yes) return;
+
+                User newUser = new User
+                {
+                    Username = txtUsername.Text.Trim(),
+                    PasswordHash = txtPassword.Text,
+                    Role = role
+                };
+
+                string result = _userController.CreateUser(newUser);
+
+                if (result == "Success")
+                {
+                    MessageBox.Show("User created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearForm();
+                    RefreshGrid();
+                }
+                else
+                {
+                    MessageBox.Show(result, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
-
-            string role = cmbRoles.SelectedItem?.ToString();
-            if (string.IsNullOrWhiteSpace(role))
+            catch (Exception ex)
             {
-                MessageBox.Show("Please select a Role.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to create user '{txtUsername.Text.Trim()}' with role '{role}'?",
-                "Confirm Create User",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            User newUser = new User
-            {
-                Username = txtUsername.Text.Trim(),
-                PasswordHash = txtPassword.Text,
-                Role = role
-            };
-
-            string result = _userController.CreateUser(newUser);
-
-            if (result == "Success")
-            {
-                MessageBox.Show("User created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearForm();
-                RefreshGrid();
-            }
-            else
-            {
-                MessageBox.Show(result, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error creating user: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (_selectedUserId == 0)
+            try
             {
-                MessageBox.Show("Please select a user from the grid to update.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (_selectedUserId == 0)
+                {
+                    MessageBox.Show("Please select a user from the grid to update.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string role = cmbRoles.SelectedItem?.ToString();
+                if (string.IsNullOrWhiteSpace(role))
+                {
+                    MessageBox.Show("Please select a Role.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult confirm = MessageBox.Show(
+                    $"Are you sure you want to update user '{txtUsername.Text}'?",
+                    "Confirm Update User",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirm != DialogResult.Yes) return;
+
+                User updatedUser = new User
+                {
+                    UserId = _selectedUserId,
+                    PasswordHash = txtPassword.Text,
+                    Role = role
+                };
+
+                string result = _userController.UpdateUser(updatedUser);
+
+                if (result == "Success")
+                {
+                    MessageBox.Show("User updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearForm();
+                    RefreshGrid();
+                }
+                else
+                {
+                    MessageBox.Show(result, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
-
-            string role = cmbRoles.SelectedItem?.ToString();
-            if (string.IsNullOrWhiteSpace(role))
+            catch (Exception ex)
             {
-                MessageBox.Show("Please select a Role.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to update user '{txtUsername.Text}'?",
-                "Confirm Update User",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            User updatedUser = new User
-            {
-                UserId = _selectedUserId,
-                PasswordHash = txtPassword.Text,
-                Role = role
-            };
-
-            string result = _userController.UpdateUser(updatedUser);
-
-            if (result == "Success")
-            {
-                MessageBox.Show("User updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearForm();
-                RefreshGrid();
-            }
-            else
-            {
-                MessageBox.Show(result, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error updating user: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnDeactivate_Click(object sender, EventArgs e)
         {
-            if (_selectedUserId == 0)
+            try
             {
-                MessageBox.Show("Please select a user from the grid to deactivate.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+                if (_selectedUserId == 0)
+                {
+                    MessageBox.Show("Please select a user from the grid to deactivate.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
-            DialogResult confirm = MessageBox.Show("Are you sure you want to deactivate this user?", "Confirm Deactivation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (confirm == DialogResult.Yes)
+                DialogResult confirm = MessageBox.Show("Are you sure you want to deactivate this user?", "Confirm Deactivation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (confirm == DialogResult.Yes)
+                {
+                    string result = _userController.DeactivateUser(_selectedUserId);
+                    if (result == "Success")
+                    {
+                        MessageBox.Show("User deactivated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        ClearForm();
+                        RefreshGrid();
+                    }
+                    else
+                    {
+                        MessageBox.Show(result, "Deactivation Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                }
+            }
+            catch (Exception ex)
             {
-                string result = _userController.DeactivateUser(_selectedUserId);
-                if (result == "Success")
-                {
-                    MessageBox.Show("User deactivated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    ClearForm();
-                    RefreshGrid();
-                }
-                else
-                {
-                    MessageBox.Show(result, "Deactivation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                MessageBox.Show("Error deactivating user: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnActivate_Click(object sender, EventArgs e)
         {
-            if (_selectedUserId == 0)
+            try
             {
-                MessageBox.Show("Please select a user from the grid to activate.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (_selectedUserId == 0)
+                {
+                    MessageBox.Show("Please select a user from the grid to activate.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult confirm = MessageBox.Show($"Are you sure you want to activate User ID: {_selectedUserId}?", "Confirm Activation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (confirm == DialogResult.Yes)
+                {
+                    string result = _userController.ReactivateUser(_selectedUserId);
+
+                    if (result == "Success")
+                    {
+                        MessageBox.Show("User activated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        ClearForm();
+                        RefreshGrid();
+                    }
+                    else
+                    {
+                        MessageBox.Show(result, "Activation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
             }
-
-            DialogResult confirm = MessageBox.Show($"Are you sure you want to activate User ID: {_selectedUserId}?", "Confirm Activation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (confirm == DialogResult.Yes)
+            catch (Exception ex)
             {
-                string result = _userController.ReactivateUser(_selectedUserId);
-
-                if (result == "Success")
-                {
-                    MessageBox.Show("User activated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    ClearForm();
-                    RefreshGrid();
-                }
-                else
-                {
-                    MessageBox.Show(result, "Activation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                MessageBox.Show("Error activating user: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void dgvStudentInfo_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            try
             {
+                if (e.RowIndex < 0) return;
                 DataGridViewRow row = dgvStudentInfo.Rows[e.RowIndex];
                 if (row.IsNewRow || row.Cells[0].Value == null) return;
 
-                _selectedUserId = Convert.ToInt32(row.Cells[0].Value);
+                int clickedId = Convert.ToInt32(row.Cells[0].Value);
+                if (clickedId == _selectedUserId)
+                {
+                    ClearForm();
+                    dgvStudentInfo.ClearSelection();
+                    return;
+                }
+
+                _selectedUserId = clickedId;
                 txtUsername.Text = row.Cells[1].Value?.ToString() ?? "";
                 cmbRoles.SelectedItem = row.Cells[2].Value?.ToString();
                 txtPassword.Text = "";
-
                 txtUsername.Enabled = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error selecting user: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

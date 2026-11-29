@@ -11,6 +11,19 @@ namespace BusinessLogic.Repository
     {
         private readonly string connectionString = ConfigurationManager.ConnectionStrings["EnrollmentDB"].ConnectionString;
 
+        public bool IsStudentActive(string studentId)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (var cmd = new SqlCommand("SELECT COUNT(1) FROM Students WHERE StudentId = @StudentId AND Status = 'Active'", conn))
+                {
+                    cmd.Parameters.AddWithValue("@StudentId", studentId);
+                    return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+                }
+            }
+        }
+
         public Assessment GetStudentAssessment(string studentId)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
@@ -116,6 +129,27 @@ namespace BusinessLogic.Repository
                 {
                     try
                     {
+                        if (targetAssessmentId > 0)
+                        {
+                            using (var balCmd = new SqlCommand(@"
+                                SELECT a.TotalAssessment - ISNULL((SELECT SUM(p.AmountPaid) FROM Payments p WHERE p.AssessmentId = a.AssessmentId AND ISNULL(p.Status, 'Active') = 'Active'), 0)
+                                FROM Assessments a WITH (UPDLOCK, HOLDLOCK)
+                                WHERE a.AssessmentId = @AssessmentId
+                                  AND a.StudentId = @StudentId
+                                  AND a.Status <> 'Voided'", conn, tx))
+                            {
+                                balCmd.Parameters.AddWithValue("@AssessmentId", targetAssessmentId);
+                                balCmd.Parameters.AddWithValue("@StudentId", payment.StudentId);
+                                var val = balCmd.ExecuteScalar();
+                                if (val == null || val == DBNull.Value)
+                                    throw new InvalidOperationException("Assessment does not belong to this student, is no longer active, or has been voided.");
+
+                                decimal liveBalance = Convert.ToDecimal(val);
+                                if (payment.AmountPaid > liveBalance)
+                                    throw new InvalidOperationException($"Payment of ₱{payment.AmountPaid:N2} exceeds the live remaining balance of ₱{liveBalance:N2}.");
+                            }
+                        }
+
                         var cmd = new SqlCommand(@"
                             INSERT INTO Payments (StudentId, AssessmentId, AmountPaid, AmountTendered, ChangeAmount, PaymentMethod, ProcessedBy, PaymentDate, Status)
                             OUTPUT INSERTED.ReceiptId
@@ -158,7 +192,7 @@ namespace BusinessLogic.Repository
                     {
                         int assessmentId = 0;
                         string currentStatus = "";
-                        using (var checkCmd = new SqlCommand("SELECT ISNULL(AssessmentId, 0) AS AssessmentId, ISNULL(Status, 'Active') AS Status FROM Payments WHERE ReceiptId = @ReceiptId", conn, tx))
+                        using (var checkCmd = new SqlCommand("SELECT ISNULL(AssessmentId, 0) AS AssessmentId, ISNULL(Status, 'Active') AS Status FROM Payments WITH (UPDLOCK, HOLDLOCK) WHERE ReceiptId = @ReceiptId", conn, tx))
                         {
                             checkCmd.Parameters.AddWithValue("@ReceiptId", receiptId);
                             using (var r = checkCmd.ExecuteReader())
@@ -328,6 +362,19 @@ namespace BusinessLogic.Repository
 
         public DataTable SearchPaymentHistory(string studentId, string receiptId, DateTime dateFrom, DateTime dateTo)
         {
+            int? parsedReceiptId = null;
+            if (!string.IsNullOrWhiteSpace(receiptId))
+            {
+                string cleaned = receiptId.Trim();
+                if (cleaned.StartsWith("INV-", StringComparison.OrdinalIgnoreCase))
+                    cleaned = cleaned.Substring(4);
+
+                if (int.TryParse(cleaned, out int validId) && validId > 0)
+                    parsedReceiptId = validId;
+                else
+                    return new DataTable();
+            }
+
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
@@ -337,11 +384,7 @@ namespace BusinessLogic.Repository
                     cmd.Parameters.AddWithValue("@DateFrom", dateFrom.Date);
                     cmd.Parameters.AddWithValue("@DateTo", dateTo.Date);
                     cmd.Parameters.AddWithValue("@StudentId", string.IsNullOrWhiteSpace(studentId) ? (object)DBNull.Value : studentId.Trim());
-
-                    if (!string.IsNullOrWhiteSpace(receiptId) && int.TryParse(receiptId.Trim(), out int parsedReceiptId))
-                        cmd.Parameters.AddWithValue("@ReceiptId", parsedReceiptId);
-                    else
-                        cmd.Parameters.AddWithValue("@ReceiptId", DBNull.Value);
+                    cmd.Parameters.AddWithValue("@ReceiptId", parsedReceiptId.HasValue ? (object)parsedReceiptId.Value : DBNull.Value);
 
                     DataTable dt = new DataTable();
                     using (SqlDataAdapter da = new SqlDataAdapter(cmd)) da.Fill(dt);

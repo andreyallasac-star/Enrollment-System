@@ -26,6 +26,7 @@ namespace UI
         {
             _processedBy = string.IsNullOrWhiteSpace(processedBy) ? "admin" : processedBy;
             InitializeComponent();
+            dtpPayment.Enabled = false;
 
             dataGridView1.GridColor = Color.Black;
             dataGridView1.DefaultCellStyle.ForeColor = Color.Black;
@@ -126,7 +127,7 @@ namespace UI
             }
         }
 
-        private void LoadStudentPaymentView(string studentId, StudentProfileDTO profile = null)
+        private void LoadStudentPaymentView(string studentId, StudentProfileDTO profile = null, bool showStatusPopup = true)
         {
             if (profile == null) profile = _searchController.SearchStudent(studentId);
             if (profile == null) return;
@@ -147,9 +148,10 @@ namespace UI
                     _currentAssessmentId = 0;
                     _totalAssessment = latest.TotalAssessment;
                     paidLookupAssessmentId = latest.AssessmentId;
-                    lblPaymentPlanInfo.Text = $"Plan: {latest.PaymentPlan} | FULLY PAID";
+                    lblPaymentPlanInfo.Text = $"SY {latest.SchoolYear} | {latest.PaymentPlan} | FULLY PAID";
                     lblPaymentPlanInfo.ForeColor = Color.ForestGreen;
-                    MessageBox.Show("This student is already fully paid.", "Fully Paid", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    if (showStatusPopup)
+                        MessageBox.Show("This student is already fully paid.", "Fully Paid", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
@@ -157,8 +159,10 @@ namespace UI
                     _totalAssessment = 0m;
                     lblPaymentPlanInfo.Text = "No active assessment found — Assess student first";
                     lblPaymentPlanInfo.ForeColor = Color.Crimson;
-                    MessageBox.Show("No active assessment found for this student. They must be assessed before paying.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    if (showStatusPopup)
+                        MessageBox.Show("No active assessment found for this student. They must be assessed before paying.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
+                cmbPaymentMethod.Enabled = false;
             }
             else
             {
@@ -166,8 +170,18 @@ namespace UI
                 _totalAssessment = _activeAssessment.TotalAssessment;
                 paidLookupAssessmentId = _activeAssessment.AssessmentId;
 
-                var summary = InstallmentHelper.ComputePlan(_activeAssessment.TotalAssessment, _activeAssessment.PaymentPlan);
-                lblPaymentPlanInfo.Text = $"Plan: {_activeAssessment.PaymentPlan} | {summary.SummaryText}";
+                decimal lockedDown = _activeAssessment.EnrollmentFee > 0
+                    ? _activeAssessment.EnrollmentFee
+                    : Math.Min(InstallmentHelper.StandardEnrollmentFee, _activeAssessment.TotalAssessment);
+                string planSummary;
+                if (_activeAssessment.PaymentPlan == "Installment - Quarterly")
+                    planSummary = $"Enrollment Fee: ₱{lockedDown:N2} | 4 Quarterly: ₱{_activeAssessment.InstallmentAmount:N2}/qtr";
+                else if (_activeAssessment.PaymentPlan == "Installment - Monthly")
+                    planSummary = $"Enrollment Fee: ₱{lockedDown:N2} | 10 Monthly: ₱{_activeAssessment.InstallmentAmount:N2}/mo";
+                else
+                    planSummary = $"Full Payment Due Upon Enrollment: ₱{_activeAssessment.TotalAssessment:N2}";
+
+                lblPaymentPlanInfo.Text = $"SY {_activeAssessment.SchoolYear} | {_activeAssessment.PaymentPlan} | {planSummary}";
                 lblPaymentPlanInfo.ForeColor = Color.DarkBlue;
 
                 _isUpdatingMode = true;
@@ -175,6 +189,7 @@ namespace UI
                     ? "Installment"
                     : "Cash (Full Payment)";
                 _isUpdatingMode = false;
+                cmbPaymentMethod.Enabled = _activeAssessment.PaymentPlan.StartsWith("Installment");
             }
 
             _totalPaid = paidLookupAssessmentId.HasValue
@@ -382,7 +397,7 @@ namespace UI
                     }
 
                     string currentId = lblID.Text;
-                    LoadStudentPaymentView(currentId);
+                    LoadStudentPaymentView(currentId, null, showStatusPopup: false);
                     lblReceipt.Text = result.ReceiptId.ToString();
                 }
                 else
@@ -448,16 +463,12 @@ namespace UI
             if (cmbPaymentMethod.Items.Count > 0)
             {
                 _isUpdatingMode = true;
+                cmbPaymentMethod.Enabled = true;
                 cmbPaymentMethod.SelectedIndex = 0;
                 _isUpdatingMode = false;
             }
 
             dataGridView1.Rows.Clear();
-        }
-
-        private void txtCashTendered_TextChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }

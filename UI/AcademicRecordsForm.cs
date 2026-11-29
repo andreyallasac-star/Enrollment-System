@@ -252,6 +252,12 @@ namespace UI
                     return;
                 }
 
+                if (dgvGrades.Rows.Count == 0)
+                {
+                    MessageBox.Show("Please click 'Load Subjects' first before saving grades.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 dgvGrades.EndEdit();
                 var grades = CollectGradesFromGrid(out string parseError);
                 if (parseError != null)

@@ -102,6 +102,9 @@ namespace BusinessLogic.Controller
                 if (g.RemedialRating.HasValue && (g.RemedialRating.Value < 60 || g.RemedialRating.Value > 100))
                     return $"Invalid Remedial Rating for {g.SubjectName}. Grades must be between 60 and 100.";
 
+                if (g.RemedialRating.HasValue && g.FinalRating >= 75m)
+                    return $"Remedial Rating is not allowed for {g.SubjectName} because the student already passed (Final Rating: {g.FinalRating:0.##}).";
+
                 g.Remarks = g.EffectiveRating >= 75m ? "Passed" : "Failed";
             }
 

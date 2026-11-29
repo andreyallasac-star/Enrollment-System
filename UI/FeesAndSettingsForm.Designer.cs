@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             gbCurrentSchoolYear = new GroupBox();
             btnSaveSchoolYear = new Button();
             labelCurrentSchoolYear = new Label();
@@ -67,6 +67,9 @@
             label2 = new Label();
             label3 = new Label();
             btnBack = new Button();
+            lblEnrollmentFee = new Label();
+            txtEnrollmentFee = new TextBox();
+            btnSaveEnrollmentFee = new Button();
             gbCurrentSchoolYear.SuspendLayout();
             gbTuitionMiscFees.SuspendLayout();
             gbDiscounts.SuspendLayout();
@@ -77,6 +80,9 @@
             // gbCurrentSchoolYear
             // 
             gbCurrentSchoolYear.BackColor = Color.Gainsboro;
+            gbCurrentSchoolYear.Controls.Add(btnSaveEnrollmentFee);
+            gbCurrentSchoolYear.Controls.Add(txtEnrollmentFee);
+            gbCurrentSchoolYear.Controls.Add(lblEnrollmentFee);
             gbCurrentSchoolYear.Controls.Add(btnSaveSchoolYear);
             gbCurrentSchoolYear.Controls.Add(labelCurrentSchoolYear);
             gbCurrentSchoolYear.Controls.Add(txtCurrentSchoolYear);
@@ -87,7 +93,7 @@
             gbCurrentSchoolYear.Size = new Size(401, 262);
             gbCurrentSchoolYear.TabIndex = 0;
             gbCurrentSchoolYear.TabStop = false;
-            gbCurrentSchoolYear.Text = "Current School Year";
+            gbCurrentSchoolYear.Text = "School Year / Enrollment Fee";
             // 
             // btnSaveSchoolYear
             // 
@@ -95,7 +101,7 @@
             btnSaveSchoolYear.FlatStyle = FlatStyle.Flat;
             btnSaveSchoolYear.Font = new Font("Segoe UI", 13F);
             btnSaveSchoolYear.ForeColor = Color.Black;
-            btnSaveSchoolYear.Location = new Point(199, 107);
+            btnSaveSchoolYear.Location = new Point(200, 89);
             btnSaveSchoolYear.Name = "btnSaveSchoolYear";
             btnSaveSchoolYear.Size = new Size(150, 34);
             btnSaveSchoolYear.TabIndex = 44;
@@ -327,6 +333,7 @@
             dgvFees.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvFees.Size = new Size(808, 278);
             dgvFees.TabIndex = 3;
+            dgvFees.CellClick += dgvFees_CellClick;
             dgvFees.CellContentClick += dgvFees_CellContentClick;
             // 
             // colFeeId
@@ -350,16 +357,16 @@
             // 
             // colTuition
             // 
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colTuition.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colTuition.DefaultCellStyle = dataGridViewCellStyle4;
             colTuition.HeaderText = "Tuition";
             colTuition.Name = "colTuition";
             colTuition.ReadOnly = true;
             // 
             // colMisc
             // 
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colMisc.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colMisc.DefaultCellStyle = dataGridViewCellStyle5;
             colMisc.HeaderText = "Misc. Fee";
             colMisc.Name = "colMisc";
             colMisc.ReadOnly = true;
@@ -376,6 +383,7 @@
             dgvDiscounts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDiscounts.Size = new Size(401, 278);
             dgvDiscounts.TabIndex = 4;
+            dgvDiscounts.CellClick += dgvDiscounts_CellClick;
             dgvDiscounts.CellContentClick += dgvDiscounts_CellContentClick;
             // 
             // colDiscId
@@ -393,8 +401,8 @@
             // 
             // colDiscPercent
             // 
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colDiscPercent.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
+            colDiscPercent.DefaultCellStyle = dataGridViewCellStyle6;
             colDiscPercent.HeaderText = "Discount Percent";
             colDiscPercent.Name = "colDiscPercent";
             colDiscPercent.ReadOnly = true;
@@ -443,17 +451,51 @@
             // 
             // btnBack
             // 
-            btnBack.BackColor = Color.Gainsboro;
+            btnBack.BackColor = Color.Red;
             btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.Font = new Font("Segoe UI", 13F);
+            btnBack.Font = new Font("Segoe UI Black", 15F, FontStyle.Bold);
             btnBack.ForeColor = Color.Black;
-            btnBack.Location = new Point(1200, 5);
+            btnBack.Location = new Point(1233, 3);
+            btnBack.Margin = new Padding(3, 2, 3, 2);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(66, 34);
-            btnBack.TabIndex = 45;
-            btnBack.Text = "Close";
+            btnBack.Size = new Size(35, 38);
+            btnBack.TabIndex = 46;
+            btnBack.Text = "X";
             btnBack.UseVisualStyleBackColor = false;
             btnBack.Click += btnBack_Click;
+            // 
+            // lblEnrollmentFee
+            // 
+            lblEnrollmentFee.AutoSize = true;
+            lblEnrollmentFee.Font = new Font("Segoe UI", 15F);
+            lblEnrollmentFee.Location = new Point(15, 141);
+            lblEnrollmentFee.Name = "lblEnrollmentFee";
+            lblEnrollmentFee.Size = new Size(105, 28);
+            lblEnrollmentFee.TabIndex = 45;
+            lblEnrollmentFee.Text = "Enroll. Fee:";
+            // 
+            // txtEnrollmentFee
+            // 
+            txtEnrollmentFee.Font = new Font("Segoe UI", 15F);
+            txtEnrollmentFee.Location = new Point(130, 141);
+            txtEnrollmentFee.Name = "txtEnrollmentFee";
+            txtEnrollmentFee.Size = new Size(220, 34);
+            txtEnrollmentFee.TabIndex = 46;
+            txtEnrollmentFee.TextAlign = HorizontalAlignment.Right;
+            // 
+            // btnSaveEnrollmentFee
+            // 
+            btnSaveEnrollmentFee.BackColor = Color.Gainsboro;
+            btnSaveEnrollmentFee.FlatStyle = FlatStyle.Flat;
+            btnSaveEnrollmentFee.Font = new Font("Segoe UI", 13F);
+            btnSaveEnrollmentFee.ForeColor = Color.Black;
+            btnSaveEnrollmentFee.Location = new Point(200, 181);
+            btnSaveEnrollmentFee.Name = "btnSaveEnrollmentFee";
+            btnSaveEnrollmentFee.Size = new Size(150, 34);
+            btnSaveEnrollmentFee.TabIndex = 47;
+            btnSaveEnrollmentFee.Text = "Save Enroll. Fee";
+            btnSaveEnrollmentFee.UseVisualStyleBackColor = false;
+            btnSaveEnrollmentFee.Click += btnSaveEnrollmentFee_Click;
             // 
             // FeesAndSettingsForm
             // 
@@ -473,6 +515,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "FeesAndSettingsForm";
             Text = "FeesAndSettingsForm";
+            WindowState = FormWindowState.Maximized;
             gbCurrentSchoolYear.ResumeLayout(false);
             gbCurrentSchoolYear.PerformLayout();
             gbTuitionMiscFees.ResumeLayout(false);
@@ -523,5 +566,8 @@
         private TextBox txtDiscountPercent;
         private TextBox txtDiscountName;
         private Button btnBack;
+        private Button btnSaveEnrollmentFee;
+        private TextBox txtEnrollmentFee;
+        private Label lblEnrollmentFee;
     }
 }

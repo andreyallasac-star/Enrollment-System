@@ -13,138 +13,153 @@ namespace BusinessLogic.Repository
         public List<Discount> GetActiveDiscounts()
         {
             var discounts = new List<Discount>();
-            try
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    conn.Open();
-                    var cmd = new SqlCommand(
-                        "SELECT DiscountId, DiscountName, DiscountPercent, IsActive " +
-                        "FROM Discounts WHERE IsActive = 1 " +
-                        "ORDER BY DiscountPercent ASC, DiscountName ASC", conn);
+                conn.Open();
+                var cmd = new SqlCommand(
+                    "SELECT DiscountId, DiscountName, DiscountPercent, IsActive FROM Discounts WHERE IsActive = 1 ORDER BY DiscountPercent ASC, DiscountName ASC", conn);
 
-                    using (var reader = cmd.ExecuteReader())
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
                     {
-                        while (reader.Read())
+                        discounts.Add(new Discount
                         {
-                            discounts.Add(new Discount
-                            {
-                                DiscountId = Convert.ToInt32(reader["DiscountId"]),
-                                DiscountName = reader["DiscountName"].ToString(),
-                                DiscountPercent = Convert.ToDecimal(reader["DiscountPercent"]),
-                                IsActive = Convert.ToBoolean(reader["IsActive"])
-                            });
-                        }
+                            DiscountId = Convert.ToInt32(reader["DiscountId"]),
+                            DiscountName = reader["DiscountName"].ToString(),
+                            DiscountPercent = Convert.ToDecimal(reader["DiscountPercent"]),
+                            IsActive = Convert.ToBoolean(reader["IsActive"])
+                        });
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Database error while fetching discounts: " + ex.Message);
             }
             return discounts;
         }
 
-        public decimal GetTuitionFee(string gradeLevel, string schoolYear)
+        public (decimal TuitionFee, decimal MiscFee) GetGradeFees(string gradeLevel, string schoolYear)
         {
-            try
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                conn.Open();
+                var cmd = new SqlCommand(
+                    "SELECT TuitionFee, ISNULL(MiscFee, 2500.00) AS MiscFee FROM GradeLevelFees WHERE GradeLevel = @GradeLevel AND SchoolYear = @SchoolYear", conn);
+                cmd.Parameters.AddWithValue("@GradeLevel", gradeLevel);
+                cmd.Parameters.AddWithValue("@SchoolYear", schoolYear);
+
+                using (var r = cmd.ExecuteReader())
                 {
-                    conn.Open();
-                    var cmd = new SqlCommand("SELECT TuitionFee FROM GradeLevelFees WHERE GradeLevel = @GradeLevel AND SchoolYear = @SchoolYear", conn);
-                    cmd.Parameters.AddWithValue("@GradeLevel", gradeLevel);
-                    cmd.Parameters.AddWithValue("@SchoolYear", schoolYear);
+                    if (r.Read())
+                        return (Convert.ToDecimal(r["TuitionFee"]), Convert.ToDecimal(r["MiscFee"]));
+                }
 
-                    var result = cmd.ExecuteScalar();
-                    if (result != null && result != DBNull.Value)
-                        return Convert.ToDecimal(result);
+                var fallbackCmd = new SqlCommand(
+                    "SELECT TOP 1 TuitionFee, ISNULL(MiscFee, 2500.00) AS MiscFee FROM GradeLevelFees WHERE GradeLevel = @GradeLevel ORDER BY SchoolYear DESC, FeeId DESC", conn);
+                fallbackCmd.Parameters.AddWithValue("@GradeLevel", gradeLevel);
 
-                    var fallbackCmd = new SqlCommand(
-                        "SELECT TOP 1 TuitionFee FROM GradeLevelFees WHERE GradeLevel = @GradeLevel ORDER BY SchoolYear DESC, FeeId DESC", conn);
-                    fallbackCmd.Parameters.AddWithValue("@GradeLevel", gradeLevel);
-
-                    var fallbackResult = fallbackCmd.ExecuteScalar();
-                    return (fallbackResult != null && fallbackResult != DBNull.Value) ? Convert.ToDecimal(fallbackResult) : 0.00m;
+                using (var fr = fallbackCmd.ExecuteReader())
+                {
+                    if (fr.Read())
+                        return (Convert.ToDecimal(fr["TuitionFee"]), Convert.ToDecimal(fr["MiscFee"]));
                 }
             }
-            catch (Exception ex)
-            {
-                throw new Exception("Database error while fetching tuition fee: " + ex.Message);
-            }
+            return (0.00m, 2500.00m);
         }
+
+        public decimal GetTuitionFee(string gradeLevel, string schoolYear) => GetGradeFees(gradeLevel, schoolYear).TuitionFee;
 
         public bool SaveAssessment(Assessment assessment)
         {
-            try
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    conn.Open();
-                    var cmd = new SqlCommand(
-                        "INSERT INTO Assessments (StudentId, SchoolYear, TuitionFee, OtherFee, DiscountName, DiscountAmount, TotalAssessment, Status) " +
-                        "VALUES (@StudentId, @SchoolYear, @TuitionFee, @OtherFee, @DiscountName, @DiscountAmount, @TotalAssessment, @Status)", conn);
+                conn.Open();
+                var cmd = new SqlCommand(@"
+                    INSERT INTO Assessments (
+                        StudentId, SchoolYear, GradeLevel, SectionCode, TuitionFee, OtherFee,
+                        DiscountName, DiscountAmount, TotalAssessment,
+                        PaymentPlan, EnrollmentFee, InstallmentCount, InstallmentAmount, PromotionStatus, Status
+                    )
+                    VALUES (
+                        @StudentId, @SchoolYear, @GradeLevel, @SectionCode, @TuitionFee, @OtherFee,
+                        @DiscountName, @DiscountAmount, @TotalAssessment,
+                        @PaymentPlan, @EnrollmentFee, @InstallmentCount, @InstallmentAmount, @PromotionStatus, @Status
+                    )", conn);
 
-                    string initialStatus = assessment.TotalAssessment <= 0 ? "Paid" : "Unpaid";
+                string initialStatus = assessment.TotalAssessment <= 0 ? "Paid" : "Unpaid";
 
-                    cmd.Parameters.AddWithValue("@StudentId", assessment.StudentId);
-                    cmd.Parameters.AddWithValue("@SchoolYear", assessment.SchoolYear);
-                    cmd.Parameters.AddWithValue("@TuitionFee", assessment.TuitionFee);
-                    cmd.Parameters.AddWithValue("@OtherFee", assessment.OtherFee);
-                    cmd.Parameters.AddWithValue("@DiscountName", string.IsNullOrWhiteSpace(assessment.DiscountName) ? "None" : assessment.DiscountName);
-                    cmd.Parameters.AddWithValue("@DiscountAmount", assessment.DiscountAmount);
-                    cmd.Parameters.AddWithValue("@TotalAssessment", assessment.TotalAssessment);
-                    cmd.Parameters.AddWithValue("@Status", initialStatus);
+                cmd.Parameters.AddWithValue("@StudentId", assessment.StudentId);
+                cmd.Parameters.AddWithValue("@SchoolYear", assessment.SchoolYear);
+                cmd.Parameters.AddWithValue("@GradeLevel", string.IsNullOrWhiteSpace(assessment.GradeLevel) ? (object)DBNull.Value : assessment.GradeLevel);
+                cmd.Parameters.AddWithValue("@SectionCode", string.IsNullOrWhiteSpace(assessment.SectionCode) ? (object)DBNull.Value : assessment.SectionCode);
+                cmd.Parameters.AddWithValue("@TuitionFee", assessment.TuitionFee);
+                cmd.Parameters.AddWithValue("@OtherFee", assessment.OtherFee);
+                cmd.Parameters.AddWithValue("@DiscountName", string.IsNullOrWhiteSpace(assessment.DiscountName) ? "None" : assessment.DiscountName);
+                cmd.Parameters.AddWithValue("@DiscountAmount", assessment.DiscountAmount);
+                cmd.Parameters.AddWithValue("@TotalAssessment", assessment.TotalAssessment);
+                cmd.Parameters.AddWithValue("@PaymentPlan", string.IsNullOrWhiteSpace(assessment.PaymentPlan) ? "Full Payment" : assessment.PaymentPlan);
+                cmd.Parameters.AddWithValue("@EnrollmentFee", assessment.EnrollmentFee);
+                cmd.Parameters.AddWithValue("@InstallmentCount", assessment.InstallmentCount);
+                cmd.Parameters.AddWithValue("@InstallmentAmount", assessment.InstallmentAmount);
+                cmd.Parameters.AddWithValue("@PromotionStatus", string.IsNullOrWhiteSpace(assessment.PromotionStatus) ? "Eligible" : assessment.PromotionStatus);
+                cmd.Parameters.AddWithValue("@Status", initialStatus);
 
-                    return cmd.ExecuteNonQuery() > 0;
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Database error while saving assessment: " + ex.Message);
+                return cmd.ExecuteNonQuery() > 0;
             }
         }
 
         public bool CheckAssessmentExists(string studentId, string schoolYear)
         {
-            try
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    conn.Open();
-                    var cmd = new SqlCommand(
-                        "SELECT COUNT(1) FROM Assessments WHERE StudentId = @StudentId AND SchoolYear = @SchoolYear AND Status <> 'Voided'", conn);
-                    cmd.Parameters.AddWithValue("@StudentId", studentId);
-                    cmd.Parameters.AddWithValue("@SchoolYear", schoolYear);
+                conn.Open();
+                var cmd = new SqlCommand(
+                    "SELECT COUNT(1) FROM Assessments WHERE StudentId = @StudentId AND SchoolYear = @SchoolYear AND Status <> 'Voided'", conn);
+                cmd.Parameters.AddWithValue("@StudentId", studentId);
+                cmd.Parameters.AddWithValue("@SchoolYear", schoolYear);
 
-                    return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Database error while checking existing assessments: " + ex.Message);
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
             }
         }
 
-        public bool IsStudentEnrolled(string studentId, string schoolYear)
+        public bool IsStudentActive(string studentId)
         {
-            try
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    conn.Open();
-                    var cmd = new SqlCommand(
-                        "SELECT COUNT(1) FROM Enrollments WHERE StudentId = @StudentId AND SchoolYear = @SchoolYear AND Status = 'Enrolled'", conn);
-                    cmd.Parameters.AddWithValue("@StudentId", studentId);
-                    cmd.Parameters.AddWithValue("@SchoolYear", schoolYear);
+                conn.Open();
+                var cmd = new SqlCommand("SELECT COUNT(1) FROM Students WHERE StudentId = @StudentId AND Status = 'Active'", conn);
+                cmd.Parameters.AddWithValue("@StudentId", studentId);
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
 
-                    return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+        public (bool IsFull, int CurrentCount, int Capacity) CheckSectionCapacityIncludingAssessments(string sectionCode)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string sql = @"
+                    SELECT s.Capacity,
+                           (SELECT COUNT(DISTINCT StudentId) FROM (
+                               SELECT StudentId FROM Enrollments WHERE SectionCode = s.SectionCode AND Status = 'Enrolled'
+                               UNION
+                               SELECT StudentId FROM Assessments WHERE SectionCode = s.SectionCode AND Status <> 'Voided'
+                           ) combined) AS CurrentCount
+                    FROM Sections s
+                    WHERE s.SectionCode = @SectionCode";
+                using (var cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@SectionCode", sectionCode);
+                    using (var r = cmd.ExecuteReader())
+                    {
+                        if (r.Read())
+                        {
+                            int cap = Convert.ToInt32(r["Capacity"]);
+                            int cnt = Convert.ToInt32(r["CurrentCount"]);
+                            return (cnt >= cap, cnt, cap);
+                        }
+                    }
                 }
             }
-            catch (Exception ex)
-            {
-                throw new Exception("Database error while checking enrollment: " + ex.Message);
-            }
+            return (false, 0, 0);
         }
     }
 }

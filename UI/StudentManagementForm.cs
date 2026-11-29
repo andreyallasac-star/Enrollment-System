@@ -1,13 +1,8 @@
 ﻿using BusinessLogic.Controller;
 using Model;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace UI
 {
@@ -21,46 +16,92 @@ namespace UI
             InitializeComponent();
             dgvStudentRecords.DefaultCellStyle.ForeColor = Color.Black;
             dgvStudentRecords.DefaultCellStyle.BackColor = Color.White;
-
             dgvStudentRecords.RowsDefaultCellStyle.ForeColor = Color.Black;
             dgvStudentRecords.RowsDefaultCellStyle.BackColor = Color.White;
-
             dgvStudentRecords.AlternatingRowsDefaultCellStyle.ForeColor = Color.Black;
             dgvStudentRecords.AlternatingRowsDefaultCellStyle.BackColor = Color.White;
+            dgvStudentRecords.ReadOnly = true;
+            dgvStudentRecords.AllowUserToAddRows = false;
 
             txtStudentID.PlaceholderText = "Auto-generated or previous campus ID";
             txtLRN.PlaceholderText = "12-digit LRN";
 
-            dgvStudentRecords.ReadOnly = true;
-            dgvStudentRecords.AllowUserToAddRows = false;
+            txtFirstName.KeyPress += NameLettersOnly_KeyPress;
+            txtMiddleName.KeyPress += NameLettersOnly_KeyPress;
+            txtLastName.KeyPress += NameLettersOnly_KeyPress;
+            txtGfname.KeyPress += NameLettersOnly_KeyPress;
+            txtGmname.KeyPress += NameLettersOnly_KeyPress;
+            txtGlname.KeyPress += NameLettersOnly_KeyPress;
+            txtLRN.KeyPress += DigitsOnly_KeyPress;
 
             cmbGender.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbGgender.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStudentType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbGrelationship.DropDownStyle = ComboBoxStyle.DropDownList;
 
             dtpDateofBirth.Format = DateTimePickerFormat.Short;
-            dtpDateofBirth.MinDate = new DateTime(1990, 1, 1);
-            dtpDateofBirth.MaxDate = DateTime.Today;
-            dtpDateofBirth.Value = DateTime.Today.AddYears(-13);
+            dtpDateofBirth.MinDate = new DateTime(1920, 1, 1);
+            dtpDateofBirth.Value = new DateTime(2013, 1, 1);
+            dtpDateofBirth.MaxDate = new DateTime(2014, 12, 31);
 
-            cmbGender.Items.Add("Male");
-            cmbGender.Items.Add("Female");
-            cmbGender.SelectedIndex = 0;
+            cmbGender.Items.Clear();
+            cmbGender.Items.AddRange(new string[] { "Male", "Female" });
 
-            cmbGgender.Items.Add("Male");
-            cmbGgender.Items.Add("Female");
-            cmbGgender.SelectedIndex = 0;
+            cmbGgender.Items.Clear();
+            cmbGgender.Items.AddRange(new string[] { "Male", "Female" });
 
-            cmbStudentType.Items.Add("New");
-            cmbStudentType.Items.Add("Old");
-            cmbStudentType.Items.Add("Transferee");
+            cmbGrelationship.Items.Clear();
+            cmbGrelationship.Items.AddRange(new string[]
+            {
+                "Mother", "Father", "Grandmother", "Grandfather",
+                "Aunt", "Uncle", "Sister", "Brother", "Legal Guardian"
+            });
+            cmbGrelationship.SelectedIndexChanged += cmbGrelationship_SelectedIndexChanged;
+
+            cmbStudentType.Items.Clear();
+            cmbStudentType.Items.AddRange(new string[] { "New", "Old", "Transferee" });
             cmbStudentType.SelectedIndexChanged += cmbStudentType_SelectedIndexChanged;
+        }
+
+        private void NameLettersOnly_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsLetter(e.KeyChar) && e.KeyChar != ' ' && e.KeyChar != '.' && e.KeyChar != '-' && e.KeyChar != '\'')
+                e.Handled = true;
+        }
+
+        private void DigitsOnly_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
+                e.Handled = true;
         }
 
         private void StudentManagementForm_Load(object sender, EventArgs e)
         {
             RefreshGrid();
             ClearForm();
+        }
+
+        private void cmbGrelationship_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                string rel = cmbGrelationship.SelectedItem?.ToString() ?? "";
+                if (rel == "Mother" || rel == "Grandmother" || rel == "Aunt" || rel == "Sister")
+                {
+                    cmbGgender.SelectedItem = "Female";
+                    cmbGgender.Enabled = false;
+                }
+                else if (rel == "Father" || rel == "Grandfather" || rel == "Uncle" || rel == "Brother")
+                {
+                    cmbGgender.SelectedItem = "Male";
+                    cmbGgender.Enabled = false;
+                }
+                else
+                {
+                    cmbGgender.Enabled = true;
+                }
+            }
+            catch { }
         }
 
         private void cmbStudentType_SelectedIndexChanged(object sender, EventArgs e)
@@ -76,43 +117,14 @@ namespace UI
             }
             else if (!string.IsNullOrWhiteSpace(selectedType) && string.IsNullOrWhiteSpace(txtStudentID.Text))
             {
-                try
-                {
-                    txtStudentID.Text = _studentController.GetNextStudentId();
-                    txtStudentID.Enabled = true;
-                }
-                catch
-                {
-
-                }
+                txtStudentID.Text = _studentController.GetNextStudentId();
+                txtStudentID.Enabled = true;
             }
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        private Student BuildStudentFromForm(string studentId)
         {
-            if (!string.IsNullOrWhiteSpace(_selectedStudentId))
-            {
-                MessageBox.Show($"Student '{_selectedStudentId}' is already selected. Click Update to save changes.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            string studentId = txtStudentID.Text.Trim();
-            if (string.IsNullOrWhiteSpace(studentId))
-            {
-                MessageBox.Show("Please enter a Student ID (or previous campus ID for transferees).", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtStudentID.Focus();
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to add student {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()} ({studentId})?",
-                "Confirm Add Student",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            var newStudent = new Student
+            return new Student
             {
                 StudentId = studentId,
                 LRN = txtLRN.Text.Trim(),
@@ -129,12 +141,12 @@ namespace UI
                 Province = txtProvince.Text.Trim(),
                 PostalCode = txtPostal.Text.Trim(),
 
+                GuardianRelationship = cmbGrelationship.SelectedItem?.ToString(),
+                GuardianGender = cmbGgender.SelectedItem?.ToString(),
                 GuardianFirstName = txtGfname.Text.Trim(),
                 GuardianMiddleName = txtGmname.Text.Trim(),
                 GuardianLastName = txtGlname.Text.Trim(),
                 GuardianContact = txtGcontact.Text.Trim(),
-                GuardianRelationship = cmbGrelationship.Text.Trim(),
-                GuardianGender = cmbGgender.SelectedItem?.ToString(),
 
                 GuardianHouseNo = txtGhouseno.Text.Trim(),
                 GuardianBarangay = txtGbarangay.Text.Trim(),
@@ -142,127 +154,123 @@ namespace UI
                 GuardianProvince = txtGprovince.Text.Trim(),
                 GuardianPostalCode = txtGpostal.Text.Trim()
             };
+        }
 
-            string result = _studentController.CreateStudent(newStudent);
-
-            if (result == "Success")
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            try
             {
-                MessageBox.Show("Student created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearForm();
-                RefreshGrid();
+                if (!string.IsNullOrWhiteSpace(_selectedStudentId))
+                {
+                    MessageBox.Show($"Student '{_selectedStudentId}' is selected. Click Update to edit.", "Notice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string studentId = txtStudentID.Text.Trim();
+                if (string.IsNullOrWhiteSpace(studentId))
+                {
+                    MessageBox.Show("Please enter a Student ID.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (MessageBox.Show($"Are you sure you want to add student {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()} ({studentId})?", "Confirm Add Student", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+
+                string result = _studentController.CreateStudent(BuildStudentFromForm(studentId));
+                if (result == "Success")
+                {
+                    MessageBox.Show("Student created successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearForm();
+                    RefreshGrid();
+                }
+                else
+                {
+                    MessageBox.Show(result, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show(result, "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error adding student: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(_selectedStudentId))
+            try
             {
-                MessageBox.Show("Please select a student from the grid to update.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (string.IsNullOrWhiteSpace(_selectedStudentId))
+                {
+                    MessageBox.Show("Please select a student from the grid to update.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (MessageBox.Show($"Are you sure you want to update Student ID: {_selectedStudentId}?", "Confirm Update", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+
+                string result = _studentController.UpdateStudent(BuildStudentFromForm(_selectedStudentId));
+                if (result == "Success")
+                {
+                    MessageBox.Show("Student updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearForm();
+                    RefreshGrid();
+                }
+                else
+                {
+                    MessageBox.Show(result, "Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
-
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to update Student ID: {_selectedStudentId}?",
-                "Confirm Update",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            var updatedStudent = new Student
+            catch (Exception ex)
             {
-                StudentId = _selectedStudentId,
-                LRN = txtLRN.Text.Trim(),
-                FirstName = txtFirstName.Text.Trim(),
-                MiddleName = txtMiddleName.Text.Trim(),
-                LastName = txtLastName.Text.Trim(),
-                DateOfBirth = dtpDateofBirth.Value,
-                Gender = cmbGender.SelectedItem?.ToString(),
-                StudentType = cmbStudentType.SelectedItem?.ToString(),
-
-                HouseNo = txtHouseNo.Text.Trim(),
-                Barangay = txtBarangay.Text.Trim(),
-                Municipality = txtMunicipality.Text.Trim(),
-                Province = txtProvince.Text.Trim(),
-                PostalCode = txtPostal.Text.Trim(),
-
-                GuardianFirstName = txtGfname.Text.Trim(),
-                GuardianMiddleName = txtGmname.Text.Trim(),
-                GuardianLastName = txtGlname.Text.Trim(),
-                GuardianContact = txtGcontact.Text.Trim(),
-                GuardianRelationship = cmbGrelationship.SelectedItem?.ToString(),
-                GuardianGender = cmbGgender.SelectedItem?.ToString(),
-
-                GuardianHouseNo = txtGhouseno.Text.Trim(),
-                GuardianBarangay = txtGbarangay.Text.Trim(),
-                GuardianMunicipality = txtGmunicipality.Text.Trim(),
-                GuardianProvince = txtGprovince.Text.Trim(),
-                GuardianPostalCode = txtGpostal.Text.Trim()
-            };
-
-            string result = _studentController.UpdateStudent(updatedStudent);
-
-            if (result == "Success")
-            {
-                MessageBox.Show("Student updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearForm();
-                RefreshGrid();
-            }
-            else
-            {
-                MessageBox.Show(result, "Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error updating student: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnDeactivate_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(_selectedStudentId))
+            try
             {
-                MessageBox.Show("Please select a student from the grid to deactivate.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                if (string.IsNullOrWhiteSpace(_selectedStudentId))
+                {
+                    MessageBox.Show("Please select a student from the grid to deactivate.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (MessageBox.Show($"Are you sure you want to deactivate Student ID: {_selectedStudentId}?", "Confirm Deactivation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+
+                string result = _studentController.DeactivateStudent(_selectedStudentId);
+                if (result == "Success")
+                {
+                    MessageBox.Show("Student deactivated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ClearForm();
+                    RefreshGrid();
+                }
+                else
+                {
+                    MessageBox.Show(result, "Deactivation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
-
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to deactivate Student ID: {_selectedStudentId}?",
-                "Confirm Deactivation",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            string result = _studentController.DeactivateStudent(_selectedStudentId);
-            if (result == "Success")
+            catch (Exception ex)
             {
-                MessageBox.Show("Student deactivated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                ClearForm();
-                RefreshGrid();
-            }
-            else
-            {
-                MessageBox.Show(result, "Deactivation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error deactivating student: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnActivate_Click(object sender, EventArgs e)
         {
-            if (dgvStudentRecords.SelectedRows.Count == 0)
+            try
             {
-                MessageBox.Show("Please select a student from the grid to activate.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+                if (dgvStudentRecords.SelectedRows.Count == 0)
+                {
+                    MessageBox.Show("Please select a student from the grid to activate.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
-            string selectedStudentId = dgvStudentRecords.SelectedRows[0].Cells[0].Value?.ToString();
+                string selectedStudentId = dgvStudentRecords.SelectedRows[0].Cells[0].Value?.ToString();
+                if (MessageBox.Show($"Are you sure you want to activate Student ID: {selectedStudentId}?", "Confirm Activation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
 
-            DialogResult confirm = MessageBox.Show($"Are you sure you want to activate Student ID: {selectedStudentId}?", "Confirm Activation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (confirm == DialogResult.Yes)
-            {
                 string result = _studentController.ActivateStudent(selectedStudentId);
-
                 if (result == "Success")
                 {
                     MessageBox.Show("Student activated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -274,58 +282,63 @@ namespace UI
                     MessageBox.Show(result, "Activation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error activating student: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void dgvStudentRecords_CellClick_1(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex < 0) return;
+            try
             {
-                try
+                DataGridViewRow row = dgvStudentRecords.Rows[e.RowIndex];
+                if (row.IsNewRow || row.Cells[0].Value == null) return;
+
+                _selectedStudentId = row.Cells[0].Value?.ToString();
+                Student s = _studentController.GetStudentById(_selectedStudentId);
+
+                if (s != null)
                 {
-                    DataGridViewRow row = dgvStudentRecords.Rows[e.RowIndex];
-                    if (row.IsNewRow || row.Cells[0].Value == null) return;
+                    txtStudentID.Text = s.StudentId;
+                    txtLRN.Text = s.LRN;
+                    txtFirstName.Text = s.FirstName;
+                    txtMiddleName.Text = s.MiddleName;
+                    txtLastName.Text = s.LastName;
+                    dtpDateofBirth.Value = (s.DateOfBirth >= dtpDateofBirth.MinDate && s.DateOfBirth <= dtpDateofBirth.MaxDate) ? s.DateOfBirth : new DateTime(2013, 1, 1);
+                    cmbGender.SelectedItem = s.Gender;
+                    cmbStudentType.SelectedItem = s.StudentType;
 
-                    _selectedStudentId = row.Cells[0].Value?.ToString();
+                    txtHouseNo.Text = s.HouseNo;
+                    txtBarangay.Text = s.Barangay;
+                    txtMunicipality.Text = s.Municipality;
+                    txtProvince.Text = s.Province;
+                    txtPostal.Text = s.PostalCode;
 
-                    Student s = _studentController.GetStudentById(_selectedStudentId);
-
-                    if (s != null)
-                    {
-                        txtStudentID.Text = s.StudentId;
-                        txtLRN.Text = s.LRN;
-                        txtFirstName.Text = s.FirstName;
-                        txtMiddleName.Text = s.MiddleName;
-                        txtLastName.Text = s.LastName;
-                        dtpDateofBirth.Value = (s.DateOfBirth >= dtpDateofBirth.MinDate && s.DateOfBirth <= dtpDateofBirth.MaxDate) ? s.DateOfBirth : DateTime.Today.AddYears(-13);
-                        cmbGender.SelectedItem = s.Gender;
-                        cmbStudentType.SelectedItem = s.StudentType;
-
-                        txtHouseNo.Text = s.HouseNo;
-                        txtBarangay.Text = s.Barangay;
-                        txtMunicipality.Text = s.Municipality;
-                        txtProvince.Text = s.Province;
-                        txtPostal.Text = s.PostalCode;
-
-                        txtGfname.Text = s.GuardianFirstName;
-                        txtGmname.Text = s.GuardianMiddleName;
-                        txtGlname.Text = s.GuardianLastName;
-                        txtGcontact.Text = s.GuardianContact;
+                    if (!string.IsNullOrWhiteSpace(s.GuardianRelationship) && cmbGrelationship.Items.Contains(s.GuardianRelationship))
                         cmbGrelationship.SelectedItem = s.GuardianRelationship;
-                        cmbGgender.SelectedItem = s.GuardianGender;
+                    else
+                        cmbGrelationship.SelectedItem = "Legal Guardian";
 
-                        txtGhouseno.Text = s.GuardianHouseNo;
-                        txtGbarangay.Text = s.GuardianBarangay;
-                        txtGmunicipality.Text = s.GuardianMunicipality;
-                        txtGprovince.Text = s.GuardianProvince;
-                        txtGpostal.Text = s.GuardianPostalCode;
-                    }
+                    cmbGgender.SelectedItem = s.GuardianGender;
+                    txtGfname.Text = s.GuardianFirstName;
+                    txtGmname.Text = s.GuardianMiddleName;
+                    txtGlname.Text = s.GuardianLastName;
+                    txtGcontact.Text = s.GuardianContact;
 
-                    txtStudentID.Enabled = false;
+                    txtGhouseno.Text = s.GuardianHouseNo;
+                    txtGbarangay.Text = s.GuardianBarangay;
+                    txtGmunicipality.Text = s.GuardianMunicipality;
+                    txtGprovince.Text = s.GuardianProvince;
+                    txtGpostal.Text = s.GuardianPostalCode;
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error loading student details: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+
+                txtStudentID.Enabled = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading student details: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -340,15 +353,8 @@ namespace UI
                     string guardianName = $"{s.GuardianFirstName} {s.GuardianLastName}".Trim();
 
                     dgvStudentRecords.Rows.Add(
-                        s.StudentId,
-                        fullName,
-                        s.DateOfBirth.ToString("yyyy-MM-dd"),
-                        s.Gender,
-                        s.Status,
-                        s.EnrollmentStatus,
-                        guardianName,
-                        s.GuardianContact
-                    );
+                        s.StudentId, fullName, s.DateOfBirth.ToString("yyyy-MM-dd"),
+                        s.Gender, s.Status, s.EnrollmentStatus, guardianName, s.GuardianContact);
                 }
             }
             catch (Exception ex)
@@ -364,12 +370,14 @@ namespace UI
                 _selectedStudentId = "";
                 cmbStudentType.SelectedIndex = -1;
                 cmbGender.SelectedIndex = -1;
+                cmbGrelationship.SelectedIndex = -1;
                 cmbGgender.SelectedIndex = -1;
+                cmbGgender.Enabled = true;
 
                 txtStudentID.Text = _studentController.GetNextStudentId();
                 txtStudentID.Enabled = true;
                 txtLRN.Clear();
-                dtpDateofBirth.Value = DateTime.Today.AddYears(-13);
+                dtpDateofBirth.Value = new DateTime(2013, 1, 1);
 
                 txtFirstName.Clear();
                 txtMiddleName.Clear();
@@ -385,7 +393,6 @@ namespace UI
                 txtGmname.Clear();
                 txtGlname.Clear();
                 txtGcontact.Clear();
-                cmbGrelationship.SelectedIndex = -1;
 
                 txtGhouseno.Clear();
                 txtGbarangay.Clear();
@@ -395,8 +402,7 @@ namespace UI
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error generating Student ID: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                txtStudentID.Enabled = true;
+                MessageBox.Show("Error clearing form: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

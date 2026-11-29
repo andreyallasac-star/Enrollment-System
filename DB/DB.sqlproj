@@ -62,7 +62,7 @@
     <Folder Include="View" />
   </ItemGroup>
   <ItemGroup>
-    <PostDeploy Include="PostScript\Users_Seed.sql" />
+    <None Include="PostScript\Users_Seed.sql" />
     <Build Include="Table\Users.sql" />
     <Build Include="Table\Students.sql" />
     <Build Include="Table\Sections.sql" />
@@ -94,10 +94,10 @@
     <Build Include="StoredProc\GetStudentById.sql" />
     <Build Include="StoredProc\GetDashboardMetrics.sql" />
     <Build Include="StoredProc\SearchPaymentHistory.sql" />
-    <Build Include="PostScript\SchoolSettings_Seed.sql" />
-    <Build Include="PostScript\Subjects_Seed.sql" />
-    <Build Include="PostScript\StudentGrades_Seed.sql" />
-    <Build Include="PostScript\ExistingData_Backfill.sql" />
+    <None Include="PostScript\SchoolSettings_Seed.sql" />
+    <None Include="PostScript\Subjects_Seed.sql" />
+    <None Include="PostScript\StudentGrades_Seed.sql" />
+    <None Include="PostScript\ExistingData_Backfill.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="PostScript\GradeLevelFees_Seed.sql" />
@@ -105,8 +105,9 @@
     <Build Include="Table\Discounts.sql" />
     <None Include="PostScript\Discounts_Seed.sql" />
     <None Include="PostScript\Enrollments_Seed.sql" />
-    <None Include="Table\SchoolSettings.sql" />
-    <None Include="Table\Subjects.sql" />
-    <None Include="Table\StudentGrades.sql" />
+    <Build Include="Table\SchoolSettings.sql" />
+    <Build Include="Table\Subjects.sql" />
+    <Build Include="Table\StudentGrades.sql" />
+    <PostDeploy Include="PostScript\Seed_Deployment.sql" />
   </ItemGroup>
 </Project>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Windows.Forms;
 using BusinessLogic.Controller;
 using Model;
@@ -9,6 +10,7 @@ namespace UI
     {
         private readonly SettingsController _settingsController = new SettingsController();
         private int _selectedDiscountId = 0;
+        private string _selectedDiscountOriginalName = "";
 
         public FeesAndSettingsForm()
         {
@@ -32,6 +34,7 @@ namespace UI
                 string currentSY = _settingsController.GetCurrentSchoolYear();
                 txtCurrentSchoolYear.Text = currentSY;
                 txtFeeSchoolYear.Text = currentSY;
+                txtEnrollmentFee.Text = _settingsController.GetStandardEnrollmentFee().ToString("N2");
 
                 RefreshFeesGrid();
                 RefreshDiscountsGrid();
@@ -82,6 +85,37 @@ namespace UI
             catch (Exception ex)
             {
                 MessageBox.Show("Error saving school year: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnSaveEnrollmentFee_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string cleaned = txtEnrollmentFee.Text.Replace("₱", "").Replace(",", "").Trim();
+                if (!decimal.TryParse(cleaned, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal enrollFee) || enrollFee <= 0)
+                {
+                    MessageBox.Show("Please enter a valid positive Standard Enrollment Fee amount.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (MessageBox.Show($"Set the Standard Enrollment / Downpayment Fee to ₱{enrollFee:N2}?\n\nAll new Installment assessments will use this amount.", "Confirm Enrollment Fee", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+
+                string res = _settingsController.SetStandardEnrollmentFee(enrollFee);
+                if (res == "Success")
+                {
+                    txtEnrollmentFee.Text = enrollFee.ToString("N2");
+                    MessageBox.Show($"Standard Enrollment Fee updated to ₱{enrollFee:N2}!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show(res, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error saving enrollment fee: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -143,12 +177,16 @@ namespace UI
                 string name = txtDiscountName.Text.Trim();
                 bool active = chkDiscountActive.Checked;
 
+                int saveId = (_selectedDiscountId > 0 && name.Equals(_selectedDiscountOriginalName, StringComparison.OrdinalIgnoreCase))
+                    ? _selectedDiscountId
+                    : 0;
+
                 if (MessageBox.Show($"Save discount '{name}' ({pct:0.##}%, {(active ? "Active" : "Inactive")})?", "Confirm Save Discount", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                     return;
 
                 string res = _settingsController.SaveDiscount(new Discount
                 {
-                    DiscountId = _selectedDiscountId,
+                    DiscountId = saveId,
                     DiscountName = name,
                     DiscountPercent = pct,
                     IsActive = active
@@ -158,6 +196,7 @@ namespace UI
                 {
                     MessageBox.Show("Discount saved successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     _selectedDiscountId = 0;
+                    _selectedDiscountOriginalName = "";
                     txtDiscountName.Clear();
                     txtDiscountPercent.Clear();
                     chkDiscountActive.Checked = true;
@@ -196,6 +235,7 @@ namespace UI
                 var row = dgvDiscounts.Rows[e.RowIndex];
                 _selectedDiscountId = Convert.ToInt32(row.Cells["colDiscId"].Value);
                 txtDiscountName.Text = row.Cells["colDiscName"].Value?.ToString();
+                _selectedDiscountOriginalName = txtDiscountName.Text;
                 txtDiscountPercent.Text = row.Cells["colDiscPercent"].Value?.ToString().Replace("%", "");
                 chkDiscountActive.Checked = row.Cells["colDiscActive"].Value?.ToString() == "Active";
             }

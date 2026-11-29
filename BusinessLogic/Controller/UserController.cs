@@ -11,15 +11,15 @@ namespace BusinessLogic.Controller
 
         public List<User> GetAllUsers()
         {
-            return _userRepository.GetAllUsers();
+            try { return _userRepository.GetAllUsers(); }
+            catch { return new List<User>(); }
         }
 
         public User GetByUsername(string username)
         {
-            if (string.IsNullOrWhiteSpace(username))
-                return null;
-
-            return _userRepository.GetByUsername(username);
+            if (string.IsNullOrWhiteSpace(username)) return null;
+            try { return _userRepository.GetByUsername(username); }
+            catch { return null; }
         }
 
         public string CreateUser(User user)
@@ -28,7 +28,6 @@ namespace BusinessLogic.Controller
                 return "Username and password are required.";
 
             if (user.PasswordHash.Length < 8)
-                
                 return "Password must be at least 8 characters.";
 
             if (string.IsNullOrWhiteSpace(user.Role))
@@ -53,8 +52,6 @@ namespace BusinessLogic.Controller
         public string UpdateUser(User user)
         {
             if (string.IsNullOrWhiteSpace(user.PasswordHash) || user.PasswordHash.Length < 8)
-
-                
                 return "Password must be at least 8 characters.";
 
             if (string.IsNullOrWhiteSpace(user.Role))
@@ -62,6 +59,15 @@ namespace BusinessLogic.Controller
 
             try
             {
+                var allUsers = _userRepository.GetAllUsers();
+                var target = allUsers.Find(u => u.UserId == user.UserId);
+                if (target != null && target.Role == "Admin" && user.Role != "Admin")
+                {
+                    int activeAdmins = allUsers.FindAll(u => u.Role == "Admin" && u.Status == "Active").Count;
+                    if (activeAdmins <= 1)
+                        return "Cannot change role: this is the last active Administrator account.";
+                }
+
                 bool success = _userRepository.UpdateUser(user);
                 return success ? "Success" : "Database error: Could not update user.";
             }
@@ -78,6 +84,15 @@ namespace BusinessLogic.Controller
 
             try
             {
+                var allUsers = _userRepository.GetAllUsers();
+                var target = allUsers.Find(u => u.UserId == userId);
+                if (target != null && target.Role == "Admin" && target.Status == "Active")
+                {
+                    int activeAdmins = allUsers.FindAll(u => u.Role == "Admin" && u.Status == "Active").Count;
+                    if (activeAdmins <= 1)
+                        return "Cannot deactivate the last active Administrator account. Create another Admin first.";
+                }
+
                 bool success = _userRepository.DeactivateUser(userId);
                 return success ? "Success" : "Database error: Could not deactivate user.";
             }

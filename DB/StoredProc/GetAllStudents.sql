@@ -2,6 +2,8 @@
 AS
 BEGIN
     SET NOCOUNT ON;
+    DECLARE @CurrentSY NVARCHAR(10) = (SELECT TOP 1 SettingValue FROM SchoolSettings WHERE SettingKey = 'CurrentSchoolYear');
+
     SELECT 
         s.StudentId,
         s.LRN,
@@ -33,6 +35,8 @@ BEGIN
     LEFT JOIN (
         SELECT StudentId, Status,
                ROW_NUMBER() OVER(PARTITION BY StudentId ORDER BY EnrollmentDate DESC) as rn
-        FROM Enrollments WHERE Status = 'Enrolled'
+        FROM Enrollments
+        WHERE Status = 'Enrolled'
+          AND (@CurrentSY IS NULL OR SchoolYear = @CurrentSY)
     ) e ON s.StudentId = e.StudentId AND e.rn = 1;
 END
