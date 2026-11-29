@@ -57,10 +57,10 @@
             lblSection = new Label();
             panel1 = new Panel();
             panel3 = new Panel();
+            btnPrintSOA = new Button();
             label10 = new Label();
             panel2 = new Panel();
             btnClear = new Button();
-            btnPrintSOA = new Button();
             panel1.SuspendLayout();
             panel3.SuspendLayout();
             panel2.SuspendLayout();
@@ -72,7 +72,7 @@
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI Semibold", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(22, 23);
+            label1.Location = new Point(37, 23);
             label1.Name = "label1";
             label1.Size = new Size(223, 41);
             label1.TabIndex = 0;
@@ -81,20 +81,21 @@
             // txtSearch
             // 
             txtSearch.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtSearch.Location = new Point(22, 82);
+            txtSearch.Location = new Point(39, 82);
             txtSearch.Multiline = true;
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(756, 33);
+            txtSearch.Size = new Size(858, 33);
             txtSearch.TabIndex = 1;
             // 
             // btnSearch
             // 
-            btnSearch.BackColor = Color.DeepSkyBlue;
-            btnSearch.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSearch.ForeColor = SystemColors.Control;
-            btnSearch.Location = new Point(809, 75);
+            btnSearch.BackColor = Color.Gainsboro;
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.Font = new Font("Segoe UI Semibold", 14.2F, FontStyle.Bold);
+            btnSearch.ForeColor = Color.Black;
+            btnSearch.Location = new Point(742, 82);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(155, 42);
+            btnSearch.Size = new Size(155, 33);
             btnSearch.TabIndex = 2;
             btnSearch.Text = "🔍︎ Search";
             btnSearch.UseVisualStyleBackColor = false;
@@ -105,7 +106,7 @@
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.DeepSkyBlue;
+            label2.ForeColor = Color.Black;
             label2.Location = new Point(54, 24);
             label2.Name = "label2";
             label2.Size = new Size(223, 30);
@@ -285,7 +286,7 @@
             label11.AutoSize = true;
             label11.BackColor = Color.Transparent;
             label11.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.ForeColor = Color.DeepSkyBlue;
+            label11.ForeColor = Color.Black;
             label11.Location = new Point(43, 24);
             label11.Name = "label11";
             label11.Size = new Size(272, 30);
@@ -339,6 +340,7 @@
             lblTotalAssessment.Size = new Size(79, 25);
             lblTotalAssessment.TabIndex = 23;
             lblTotalAssessment.Text = "<label>";
+            lblTotalAssessment.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblTotalPaid
             // 
@@ -351,6 +353,7 @@
             lblTotalPaid.Size = new Size(79, 25);
             lblTotalPaid.TabIndex = 24;
             lblTotalPaid.Text = "<label>";
+            lblTotalPaid.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblRemainingBalance
             // 
@@ -363,6 +366,7 @@
             lblRemainingBalance.Size = new Size(79, 25);
             lblRemainingBalance.TabIndex = 25;
             lblRemainingBalance.Text = "<label>";
+            lblRemainingBalance.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label15
             // 
@@ -423,12 +427,26 @@
             panel3.Size = new Size(379, 430);
             panel3.TabIndex = 30;
             // 
+            // btnPrintSOA
+            // 
+            btnPrintSOA.BackColor = Color.Gainsboro;
+            btnPrintSOA.FlatStyle = FlatStyle.Flat;
+            btnPrintSOA.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPrintSOA.ForeColor = Color.Black;
+            btnPrintSOA.Location = new Point(35, 376);
+            btnPrintSOA.Name = "btnPrintSOA";
+            btnPrintSOA.Size = new Size(315, 42);
+            btnPrintSOA.TabIndex = 32;
+            btnPrintSOA.Text = "Print Statements of Account";
+            btnPrintSOA.UseVisualStyleBackColor = false;
+            btnPrintSOA.Click += btnPrintSOA_Click;
+            // 
             // label10
             // 
             label10.AutoSize = true;
             label10.BackColor = Color.Transparent;
             label10.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.ForeColor = Color.DeepSkyBlue;
+            label10.ForeColor = Color.Black;
             label10.Location = new Point(38, 24);
             label10.Name = "label10";
             label10.Size = new Size(281, 30);
@@ -452,36 +470,24 @@
             // 
             // btnClear
             // 
-            btnClear.BackColor = Color.White;
-            btnClear.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClear.ForeColor = Color.DeepSkyBlue;
-            btnClear.Location = new Point(984, 75);
+            btnClear.BackColor = Color.Gainsboro;
+            btnClear.FlatStyle = FlatStyle.Flat;
+            btnClear.Font = new Font("Segoe UI Semibold", 14.2F, FontStyle.Bold);
+            btnClear.ForeColor = Color.Black;
+            btnClear.Location = new Point(903, 82);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(115, 39);
+            btnClear.Size = new Size(115, 33);
             btnClear.TabIndex = 31;
             btnClear.Text = "⟳ Clear";
             btnClear.UseVisualStyleBackColor = false;
             btnClear.Click += btnClear_Click;
-            // 
-            // btnPrintSOA
-            // 
-            btnPrintSOA.BackColor = Color.DeepSkyBlue;
-            btnPrintSOA.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPrintSOA.ForeColor = SystemColors.Control;
-            btnPrintSOA.Location = new Point(43, 309);
-            btnPrintSOA.Name = "btnPrintSOA";
-            btnPrintSOA.Size = new Size(155, 42);
-            btnPrintSOA.TabIndex = 32;
-            btnPrintSOA.Text = "Print SOA";
-            btnPrintSOA.UseVisualStyleBackColor = false;
-            btnPrintSOA.Click += btnPrintSOA_Click;
             // 
             // StudentAccountSearch
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = Color.Azure;
+            BackColor = Color.White;
             ClientSize = new Size(1199, 562);
             Controls.Add(btnClear);
             Controls.Add(panel3);

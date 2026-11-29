@@ -287,5 +287,10 @@ namespace UI
             chkConditional.Checked = false;
             btnCancelEnrollment.Enabled = false;
         }
+
+        private void btnPrintCOR_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

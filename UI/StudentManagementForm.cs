@@ -133,7 +133,7 @@ namespace UI
                 GuardianMiddleName = txtGmname.Text.Trim(),
                 GuardianLastName = txtGlname.Text.Trim(),
                 GuardianContact = txtGcontact.Text.Trim(),
-                GuardianRelationship = txtGrelationship.Text.Trim(),
+                GuardianRelationship = cmbGrelationship.Text.Trim(),
                 GuardianGender = cmbGgender.SelectedItem?.ToString(),
 
                 GuardianHouseNo = txtGhouseno.Text.Trim(),
@@ -194,7 +194,7 @@ namespace UI
                 GuardianMiddleName = txtGmname.Text.Trim(),
                 GuardianLastName = txtGlname.Text.Trim(),
                 GuardianContact = txtGcontact.Text.Trim(),
-                GuardianRelationship = txtGrelationship.Text.Trim(),
+                GuardianRelationship = cmbGrelationship.SelectedItem?.ToString(),
                 GuardianGender = cmbGgender.SelectedItem?.ToString(),
 
                 GuardianHouseNo = txtGhouseno.Text.Trim(),
@@ -310,7 +310,7 @@ namespace UI
                         txtGmname.Text = s.GuardianMiddleName;
                         txtGlname.Text = s.GuardianLastName;
                         txtGcontact.Text = s.GuardianContact;
-                        txtGrelationship.Text = s.GuardianRelationship;
+                        cmbGrelationship.SelectedItem = s.GuardianRelationship;
                         cmbGgender.SelectedItem = s.GuardianGender;
 
                         txtGhouseno.Text = s.GuardianHouseNo;
@@ -385,7 +385,7 @@ namespace UI
                 txtGmname.Clear();
                 txtGlname.Clear();
                 txtGcontact.Clear();
-                txtGrelationship.Clear();
+                cmbGrelationship.SelectedIndex = -1;
 
                 txtGhouseno.Clear();
                 txtGbarangay.Clear();

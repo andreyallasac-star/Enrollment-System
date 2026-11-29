@@ -54,7 +54,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.Azure;
+            panel1.BackColor = Color.White;
             panel1.Controls.Add(btnActivate);
             panel1.Controls.Add(dgvStudentInfo);
             panel1.Controls.Add(btnDeactivate);
@@ -69,19 +69,20 @@
             panel1.Controls.Add(lblUserAccount);
             panel1.ForeColor = Color.Black;
             panel1.Location = new Point(3, 0);
+            panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1536, 965);
+            panel1.Size = new Size(1344, 724);
             panel1.TabIndex = 0;
             // 
             // btnActivate
             // 
             btnActivate.BackColor = Color.ForestGreen;
+            btnActivate.FlatStyle = FlatStyle.Flat;
             btnActivate.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnActivate.ForeColor = SystemColors.Control;
-            btnActivate.Location = new Point(733, 381);
-            btnActivate.Margin = new Padding(3, 4, 3, 4);
+            btnActivate.Location = new Point(641, 286);
             btnActivate.Name = "btnActivate";
-            btnActivate.Size = new Size(149, 54);
+            btnActivate.Size = new Size(130, 40);
             btnActivate.TabIndex = 22;
             btnActivate.Text = "ACTIVATE";
             btnActivate.UseVisualStyleBackColor = false;
@@ -109,7 +110,8 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvStudentInfo.DefaultCellStyle = dataGridViewCellStyle2;
             dgvStudentInfo.GridColor = Color.Gray;
-            dgvStudentInfo.Location = new Point(3, 442);
+            dgvStudentInfo.Location = new Point(3, 332);
+            dgvStudentInfo.Margin = new Padding(3, 2, 3, 2);
             dgvStudentInfo.Name = "dgvStudentInfo";
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Control;
@@ -121,7 +123,7 @@
             dgvStudentInfo.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvStudentInfo.RowHeadersWidth = 51;
             dgvStudentInfo.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvStudentInfo.Size = new Size(1533, 523);
+            dgvStudentInfo.Size = new Size(1341, 392);
             dgvStudentInfo.TabIndex = 10;
             dgvStudentInfo.CellClick += dgvStudentInfo_CellClick;
             // 
@@ -156,11 +158,13 @@
             // btnDeactivate
             // 
             btnDeactivate.BackColor = Color.Red;
+            btnDeactivate.FlatStyle = FlatStyle.Flat;
             btnDeactivate.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDeactivate.ForeColor = Color.White;
-            btnDeactivate.Location = new Point(478, 381);
+            btnDeactivate.Location = new Point(418, 286);
+            btnDeactivate.Margin = new Padding(3, 2, 3, 2);
             btnDeactivate.Name = "btnDeactivate";
-            btnDeactivate.Size = new Size(191, 54);
+            btnDeactivate.Size = new Size(167, 40);
             btnDeactivate.TabIndex = 9;
             btnDeactivate.Text = "DEACTIVATE";
             btnDeactivate.UseVisualStyleBackColor = false;
@@ -169,11 +173,13 @@
             // btnUpdate
             // 
             btnUpdate.BackColor = Color.DeepSkyBlue;
+            btnUpdate.FlatStyle = FlatStyle.Flat;
             btnUpdate.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnUpdate.ForeColor = Color.White;
-            btnUpdate.Location = new Point(271, 381);
+            btnUpdate.Location = new Point(237, 286);
+            btnUpdate.Margin = new Padding(3, 2, 3, 2);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(159, 54);
+            btnUpdate.Size = new Size(139, 40);
             btnUpdate.TabIndex = 8;
             btnUpdate.Text = "UPDATE";
             btnUpdate.UseVisualStyleBackColor = false;
@@ -183,11 +189,13 @@
             // 
             btnCreate.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             btnCreate.BackColor = Color.Green;
+            btnCreate.FlatStyle = FlatStyle.Flat;
             btnCreate.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCreate.ForeColor = Color.White;
-            btnCreate.Location = new Point(65, 381);
+            btnCreate.Location = new Point(57, 286);
+            btnCreate.Margin = new Padding(3, 2, 3, 2);
             btnCreate.Name = "btnCreate";
-            btnCreate.Size = new Size(141, 54);
+            btnCreate.Size = new Size(123, 40);
             btnCreate.TabIndex = 7;
             btnCreate.Text = "CREATE";
             btnCreate.UseVisualStyleBackColor = false;
@@ -197,34 +205,37 @@
             // 
             cmbRoles.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbRoles.FormattingEnabled = true;
-            cmbRoles.Location = new Point(131, 279);
+            cmbRoles.Location = new Point(115, 209);
+            cmbRoles.Margin = new Padding(3, 2, 3, 2);
             cmbRoles.Name = "cmbRoles";
-            cmbRoles.Size = new Size(389, 49);
+            cmbRoles.Size = new Size(341, 40);
             cmbRoles.TabIndex = 6;
             // 
             // txtPassword
             // 
             txtPassword.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPassword.Location = new Point(196, 194);
+            txtPassword.Location = new Point(172, 146);
+            txtPassword.Margin = new Padding(3, 2, 3, 2);
             txtPassword.Name = "txtPassword";
-            txtPassword.Size = new Size(526, 47);
+            txtPassword.Size = new Size(461, 39);
             txtPassword.TabIndex = 5;
             // 
             // txtUsername
             // 
             txtUsername.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtUsername.Location = new Point(196, 120);
+            txtUsername.Location = new Point(172, 90);
+            txtUsername.Margin = new Padding(3, 2, 3, 2);
             txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(526, 47);
+            txtUsername.Size = new Size(461, 39);
             txtUsername.TabIndex = 4;
             // 
             // lblRoles
             // 
             lblRoles.AutoSize = true;
             lblRoles.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRoles.Location = new Point(27, 287);
+            lblRoles.Location = new Point(24, 215);
             lblRoles.Name = "lblRoles";
-            lblRoles.Size = new Size(98, 41);
+            lblRoles.Size = new Size(77, 32);
             lblRoles.TabIndex = 3;
             lblRoles.Text = "Roles:";
             // 
@@ -232,9 +243,9 @@
             // 
             lblPassword.AutoSize = true;
             lblPassword.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPassword.Location = new Point(27, 200);
+            lblPassword.Location = new Point(24, 150);
             lblPassword.Name = "lblPassword";
-            lblPassword.Size = new Size(154, 41);
+            lblPassword.Size = new Size(121, 32);
             lblPassword.TabIndex = 2;
             lblPassword.Text = "Password:";
             // 
@@ -242,9 +253,9 @@
             // 
             lblUsername.AutoSize = true;
             lblUsername.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblUsername.Location = new Point(27, 126);
+            lblUsername.Location = new Point(24, 94);
             lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(163, 41);
+            lblUsername.Size = new Size(130, 32);
             lblUsername.TabIndex = 1;
             lblUsername.Text = "Username:";
             // 
@@ -252,19 +263,20 @@
             // 
             lblUserAccount.AutoSize = true;
             lblUserAccount.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblUserAccount.Location = new Point(27, 29);
+            lblUserAccount.Location = new Point(24, 22);
             lblUserAccount.Name = "lblUserAccount";
-            lblUserAccount.Size = new Size(493, 50);
+            lblUserAccount.Size = new Size(399, 41);
             lblUserAccount.TabIndex = 0;
             lblUserAccount.Text = "User Account Management";
             // 
             // UserAccountManagement
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            ClientSize = new Size(1518, 918);
+            ClientSize = new Size(1199, 562);
             Controls.Add(panel1);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "UserAccountManagement";
             Text = "UserAccountManagement";
             Load += UserAccountManagement_Load;

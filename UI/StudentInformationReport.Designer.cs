@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
@@ -48,6 +48,7 @@
             Column5 = new DataGridViewTextBoxColumn();
             label6 = new Label();
             cmbSchoolYear = new ComboBox();
+            btnExportCsv = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -57,9 +58,9 @@
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(14, 27);
+            label1.Location = new Point(12, 20);
             label1.Name = "label1";
-            label1.Size = new Size(311, 54);
+            label1.Size = new Size(248, 45);
             label1.TabIndex = 0;
             label1.Text = "Student Report";
             // 
@@ -69,9 +70,9 @@
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(14, 113);
+            label2.Location = new Point(12, 85);
             label2.Name = "label2";
-            label2.Size = new Size(210, 41);
+            label2.Size = new Size(168, 32);
             label2.TabIndex = 1;
             label2.Text = "Report Filters";
             // 
@@ -81,9 +82,9 @@
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(14, 176);
+            label3.Location = new Point(12, 132);
             label3.Name = "label3";
-            label3.Size = new Size(179, 38);
+            label3.Size = new Size(140, 30);
             label3.TabIndex = 2;
             label3.Text = "Grade Level*";
             // 
@@ -93,43 +94,43 @@
             label4.BackColor = Color.Transparent;
             label4.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.Black;
-            label4.Location = new Point(604, 176);
+            label4.Location = new Point(528, 132);
             label4.Name = "label4";
-            label4.Size = new Size(122, 38);
+            label4.Size = new Size(97, 30);
             label4.TabIndex = 3;
             label4.Text = "Section*";
             // 
             // cmbGradeLevel
             // 
+            cmbGradeLevel.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbGradeLevel.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbGradeLevel.FormattingEnabled = true;
-            cmbGradeLevel.Location = new Point(14, 218);
-            cmbGradeLevel.Margin = new Padding(3, 4, 3, 4);
+            cmbGradeLevel.Location = new Point(12, 164);
             cmbGradeLevel.Name = "cmbGradeLevel";
-            cmbGradeLevel.Size = new Size(508, 45);
+            cmbGradeLevel.Size = new Size(445, 38);
             cmbGradeLevel.TabIndex = 4;
             // 
             // cmbSection
             // 
+            cmbSection.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSection.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbSection.FormattingEnabled = true;
-            cmbSection.Location = new Point(604, 218);
-            cmbSection.Margin = new Padding(3, 4, 3, 4);
+            cmbSection.Location = new Point(528, 164);
             cmbSection.Name = "cmbSection";
-            cmbSection.Size = new Size(522, 45);
+            cmbSection.Size = new Size(457, 38);
             cmbSection.TabIndex = 5;
             // 
             // btnGenerateReport
             // 
-            btnGenerateReport.BackColor = Color.DeepSkyBlue;
-            btnGenerateReport.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnGenerateReport.ForeColor = SystemColors.Control;
-            btnGenerateReport.Location = new Point(1179, 213);
-            btnGenerateReport.Margin = new Padding(3, 4, 3, 4);
+            btnGenerateReport.BackColor = Color.Gainsboro;
+            btnGenerateReport.FlatStyle = FlatStyle.Flat;
+            btnGenerateReport.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            btnGenerateReport.ForeColor = Color.Black;
+            btnGenerateReport.Location = new Point(991, 164);
             btnGenerateReport.Name = "btnGenerateReport";
-            btnGenerateReport.Size = new Size(258, 45);
+            btnGenerateReport.Size = new Size(164, 38);
             btnGenerateReport.TabIndex = 6;
-            btnGenerateReport.Text = "🔍︎ Generate Report";
+            btnGenerateReport.Text = "Generate Report";
             btnGenerateReport.UseVisualStyleBackColor = false;
             btnGenerateReport.Click += btnGenerateReport_Click;
             // 
@@ -139,43 +140,42 @@
             label5.BackColor = Color.Transparent;
             label5.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(14, 427);
+            label5.Location = new Point(12, 320);
             label5.Name = "label5";
-            label5.Size = new Size(234, 41);
+            label5.Size = new Size(187, 32);
             label5.TabIndex = 7;
             label5.Text = "Student Report";
             // 
             // dataGridView1
             // 
-            dataGridViewCellStyle1.BackColor = Color.White;
-            dataGridViewCellStyle1.ForeColor = Color.Black;
-            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.BackColor = Color.White;
+            dataGridViewCellStyle5.ForeColor = Color.Black;
+            dataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.Control;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5 });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = Color.Black;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
-            dataGridView1.Location = new Point(14, 472);
-            dataGridView1.Margin = new Padding(3, 4, 3, 4);
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = Color.White;
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle7.ForeColor = Color.Black;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridView1.Location = new Point(12, 354);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            dataGridViewCellStyle4.ForeColor = Color.Black;
-            dataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle4;
-            dataGridView1.Size = new Size(1502, 438);
+            dataGridViewCellStyle8.BackColor = Color.White;
+            dataGridViewCellStyle8.ForeColor = Color.Black;
+            dataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridView1.Size = new Size(1314, 328);
             dataGridView1.TabIndex = 8;
             // 
             // Column1
@@ -219,9 +219,9 @@
             label6.BackColor = Color.Transparent;
             label6.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(14, 297);
+            label6.Location = new Point(12, 223);
             label6.Name = "label6";
-            label6.Size = new Size(164, 38);
+            label6.Size = new Size(128, 30);
             label6.TabIndex = 9;
             label6.Text = "School Year";
             // 
@@ -230,18 +230,32 @@
             cmbSchoolYear.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSchoolYear.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             cmbSchoolYear.FormattingEnabled = true;
-            cmbSchoolYear.Location = new Point(10, 343);
-            cmbSchoolYear.Margin = new Padding(3, 4, 3, 4);
+            cmbSchoolYear.Location = new Point(12, 257);
             cmbSchoolYear.Name = "cmbSchoolYear";
-            cmbSchoolYear.Size = new Size(512, 45);
+            cmbSchoolYear.Size = new Size(445, 38);
             cmbSchoolYear.TabIndex = 10;
+            // 
+            // btnExportCsv
+            // 
+            btnExportCsv.BackColor = Color.Gainsboro;
+            btnExportCsv.FlatStyle = FlatStyle.Flat;
+            btnExportCsv.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            btnExportCsv.ForeColor = Color.Black;
+            btnExportCsv.Location = new Point(1162, 310);
+            btnExportCsv.Name = "btnExportCsv";
+            btnExportCsv.Size = new Size(164, 38);
+            btnExportCsv.TabIndex = 11;
+            btnExportCsv.Text = "Export CSV";
+            btnExportCsv.UseVisualStyleBackColor = false;
+            btnExportCsv.Click += btnExportCsv_Click;
             // 
             // StudentInformationReport
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.Azure;
-            ClientSize = new Size(1518, 918);
+            BackColor = Color.White;
+            ClientSize = new Size(1370, 562);
+            Controls.Add(btnExportCsv);
             Controls.Add(cmbSchoolYear);
             Controls.Add(label6);
             Controls.Add(dataGridView1);
@@ -253,7 +267,6 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "StudentInformationReport";
             Text = "StudentInformationReport";
             Load += StudentInformationReport_Load;
@@ -280,5 +293,6 @@
         private DataGridViewTextBoxColumn Column5;
         private Label label6;
         private ComboBox cmbSchoolYear;
+        private Button btnExportCsv;
     }
 }

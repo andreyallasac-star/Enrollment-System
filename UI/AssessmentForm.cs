@@ -236,5 +236,10 @@ namespace UI
         {
 
         }
+
+        private void btnEncodeGrades_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

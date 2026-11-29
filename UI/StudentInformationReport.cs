@@ -124,5 +124,10 @@ namespace UI
                 MessageBox.Show("Error generating report: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void btnExportCsv_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

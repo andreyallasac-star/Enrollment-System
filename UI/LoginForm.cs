@@ -1,5 +1,6 @@
 ﻿using BusinessLogic.Controller;
 using System;
+using System.Timers;
 using System.Windows.Forms;
 
 namespace UI
@@ -50,6 +51,22 @@ namespace UI
             else
             {
                 MessageBox.Show(result.Message, "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            txtUsername.Clear();
+            txtPassword.Clear();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Are you sure you want to exit", "Exit Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                this.Close();
             }
         }
     }
