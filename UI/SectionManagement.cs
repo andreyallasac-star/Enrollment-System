@@ -264,5 +264,15 @@ namespace UI
             txtCapacity.Text = "40";
             txtSectionCode.Enabled = true;
         }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnFeesAndSettings_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

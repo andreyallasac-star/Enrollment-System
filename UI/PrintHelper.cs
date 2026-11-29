@@ -136,10 +136,8 @@ namespace UI
             g.DrawString($"Processed By: {inv.ProcessedBy}", fBold, Brushes.Black, left, y);
             y += 40;
             g.DrawLine(penGray, left, y, left + 220, y);
-            g.DrawLine(penGray, right - 220, y, right, y);
             y += 6;
             g.DrawString("Cashier / Authorized Signature", fSmall, Brushes.DimGray, left, y);
-            g.DrawString("Student / Parent Signature", fSmall, Brushes.DimGray, right - 220, y);
             y += 32;
 
             g.DrawString("This Official Receipt / Billing Invoice serves as valid proof of payment. Keep for your records.", fSmall, Brushes.DimGray, new RectangleF(left, y, width, 20), centerFmt);
@@ -198,7 +196,7 @@ namespace UI
             g.DrawString($"Status:       {p.AssessmentStatus}", fBold, Brushes.Black, left + width / 2, by);
             y += 126;
 
-            g.DrawString("I. ASSESSMENT BREAKDOWN", fSection, Brushes.Black, left, y);
+            g.DrawString("ASSESSMENT BREAKDOWN", fSection, Brushes.Black, left, y);
             y += 24;
 
             void DrawLineItem(string desc, string amount, bool bold = false)
@@ -217,7 +215,7 @@ namespace UI
             DrawLineItem("NET TOTAL ASSESSMENT", $"PHP {p.TotalAssessment:N2}", bold: true);
             y += 16;
 
-            g.DrawString("II. PAYMENTS RECORDED", fSection, Brushes.Black, left, y);
+            g.DrawString("PAYMENTS RECORDED", fSection, Brushes.Black, left, y);
             y += 24;
 
             g.FillRectangle(Brushes.Gainsboro, left, y, width, 24);
@@ -264,10 +262,8 @@ namespace UI
             y += 55;
 
             g.DrawLine(penGray, left, y, left + 220, y);
-            g.DrawLine(penGray, right - 220, y, right, y);
             y += 6;
             g.DrawString("Prepared By (Cashier / Registrar)", fSmall, Brushes.DimGray, left, y);
-            g.DrawString("Acknowledged By (Parent / Guardian)", fSmall, Brushes.DimGray, right - 220, y);
         }
     }
 }
