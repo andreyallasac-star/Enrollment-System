@@ -1,0 +1,37 @@
+﻿INSERT INTO Subjects (SubjectCode, SubjectName, GradeLevel)
+SELECT v.SubjectCode, v.SubjectName, v.GradeLevel
+FROM (VALUES
+    ('FIL7',   'Filipino 7',                  'Grade 7'),
+    ('ENG7',   'English 7',                   'Grade 7'),
+    ('MATH7',  'Mathematics 7',               'Grade 7'),
+    ('SCI7',   'Science 7',                   'Grade 7'),
+    ('AP7',    'Araling Panlipunan 7',        'Grade 7'),
+    ('ESP7',   'Edukasyon sa Pagpapakatao 7', 'Grade 7'),
+    ('TLE7',   'TLE 7',                       'Grade 7'),
+    ('MAPEH7', 'MAPEH 7',                     'Grade 7'),
+    ('FIL8',   'Filipino 8',                  'Grade 8'),
+    ('ENG8',   'English 8',                   'Grade 8'),
+    ('MATH8',  'Mathematics 8',               'Grade 8'),
+    ('SCI8',   'Science 8',                   'Grade 8'),
+    ('AP8',    'Araling Panlipunan 8',        'Grade 8'),
+    ('ESP8',   'Edukasyon sa Pagpapakatao 8', 'Grade 8'),
+    ('TLE8',   'TLE 8',                       'Grade 8'),
+    ('MAPEH8', 'MAPEH 8',                     'Grade 8'),
+    ('FIL9',   'Filipino 9',                  'Grade 9'),
+    ('ENG9',   'English 9',                   'Grade 9'),
+    ('MATH9',  'Mathematics 9',               'Grade 9'),
+    ('SCI9',   'Science 9',                   'Grade 9'),
+    ('AP9',    'Araling Panlipunan 9',        'Grade 9'),
+    ('ESP9',   'Edukasyon sa Pagpapakatao 9', 'Grade 9'),
+    ('TLE9',   'TLE 9',                       'Grade 9'),
+    ('MAPEH9', 'MAPEH 9',                     'Grade 9'),
+    ('FIL10',   'Filipino 10',                  'Grade 10'),
+    ('ENG10',   'English 10',                   'Grade 10'),
+    ('MATH10',  'Mathematics 10',               'Grade 10'),
+    ('SCI10',   'Science 10',                   'Grade 10'),
+    ('AP10',    'Araling Panlipunan 10',        'Grade 10'),
+    ('ESP10',   'Edukasyon sa Pagpapakatao 10', 'Grade 10'),
+    ('TLE10',   'TLE 10',                       'Grade 10'),
+    ('MAPEH10', 'MAPEH 10',                     'Grade 10')
+) AS v(SubjectCode, SubjectName, GradeLevel)
+WHERE NOT EXISTS (SELECT 1 FROM Subjects s WHERE s.SubjectCode = v.SubjectCode);
