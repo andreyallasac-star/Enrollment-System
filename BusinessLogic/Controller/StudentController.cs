@@ -45,8 +45,8 @@ namespace BusinessLogic.Controller
             int age = DateTime.Today.Year - dob.Year;
             if (dob.Date > DateTime.Today.AddYears(-age)) age--;
 
-            if (age < 10 || age > 25)
-                return $"Invalid Date of Birth (age: {age}). Student age must be between 10 and 25 years old for Junior High School.";
+            if (age < 10 || dob.Year < 1920)
+                return $"Invalid Date of Birth (age: {age}). Student must be at least 10 years old and born in 1920 or later.";
 
             return null;
         }
