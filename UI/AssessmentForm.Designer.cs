@@ -128,9 +128,9 @@
             gbSection.Controls.Add(labelSchoolYear);
             gbSection.Controls.Add(labelGradeLevel);
             gbSection.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            gbSection.Location = new Point(993, 140);
+            gbSection.Location = new Point(973, 140);
             gbSection.Name = "gbSection";
-            gbSection.Size = new Size(483, 530);
+            gbSection.Size = new Size(502, 530);
             gbSection.TabIndex = 42;
             gbSection.TabStop = false;
             gbSection.Text = "Section";
@@ -140,7 +140,7 @@
             lstFailedSubjects.FormattingEnabled = true;
             lstFailedSubjects.Location = new Point(12, 260);
             lstFailedSubjects.Name = "lstFailedSubjects";
-            lstFailedSubjects.Size = new Size(362, 132);
+            lstFailedSubjects.Size = new Size(420, 132);
             lstFailedSubjects.TabIndex = 46;
             // 
             // lblPrereqStatus
@@ -284,7 +284,7 @@
             gbFinance.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gbFinance.Location = new Point(485, 140);
             gbFinance.Name = "gbFinance";
-            gbFinance.Size = new Size(502, 530);
+            gbFinance.Size = new Size(482, 530);
             gbFinance.TabIndex = 41;
             gbFinance.TabStop = false;
             gbFinance.Text = "Financial Information";

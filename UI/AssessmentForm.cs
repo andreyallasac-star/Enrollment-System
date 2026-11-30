@@ -205,7 +205,7 @@ namespace UI
                         cmbGradeLevel.Items.Add(_currentStanding.EligibleGradeLevel);
                         cmbGradeLevel.SelectedIndex = 0;
                         cmbGradeLevel.Enabled = false;
-                        lblPrereqStatus.Text = $"PROMOTED — Eligible for {_currentStanding.EligibleGradeLevel} (Avg: {_currentStanding.GeneralAverage:0.##})";
+                        lblPrereqStatus.Text = $"PROMOTED — Eligible for {_currentStanding.EligibleGradeLevel} \n(Avg: {_currentStanding.GeneralAverage:0.##})";
                         lblPrereqStatus.ForeColor = Color.ForestGreen;
                     }
                     else if (_currentStanding.PromotionStatus == "For Remedial")
@@ -213,7 +213,7 @@ namespace UI
                         cmbGradeLevel.Items.Add(_currentStanding.LastGradeLevel);
                         cmbGradeLevel.SelectedIndex = 0;
                         cmbGradeLevel.Enabled = false;
-                        lblPrereqStatus.Text = $"BLOCKED: For Remedial ({_currentStanding.FailedCount} failed subject/s)";
+                        lblPrereqStatus.Text = $"BLOCKED: For Remedial \n({_currentStanding.FailedCount} failed subject/s)";
                         lblPrereqStatus.ForeColor = Color.Crimson;
                         canSave = false;
                     }
@@ -222,7 +222,7 @@ namespace UI
                         cmbGradeLevel.Items.Add(_currentStanding.EligibleGradeLevel);
                         cmbGradeLevel.SelectedIndex = 0;
                         cmbGradeLevel.Enabled = false;
-                        lblPrereqStatus.Text = $"RETAINED — Must repeat {_currentStanding.EligibleGradeLevel} ({_currentStanding.FailedCount} failed)";
+                        lblPrereqStatus.Text = $"RETAINED — Must repeat {_currentStanding.EligibleGradeLevel} \n({_currentStanding.FailedCount} failed)";
                         lblPrereqStatus.ForeColor = Color.DarkOrange;
                     }
                     else if (_currentStanding.PromotionStatus == "Graduate")
@@ -242,7 +242,7 @@ namespace UI
                         cmbGradeLevel.Items.Add(_currentStanding.LastGradeLevel);
                         cmbGradeLevel.SelectedIndex = 0;
                         cmbGradeLevel.Enabled = false;
-                        lblPrereqStatus.Text = $"BLOCKED: For Remedial ({_currentStanding.FailedCount} failed subject/s)";
+                        lblPrereqStatus.Text = $"BLOCKED: For Remedial \n({_currentStanding.FailedCount} failed subject/s)";
                         lblPrereqStatus.ForeColor = Color.Crimson;
                         canSave = false;
                     }
