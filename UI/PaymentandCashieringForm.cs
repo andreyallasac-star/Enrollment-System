@@ -38,7 +38,7 @@ namespace UI
             cmbPaymentMethod.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPaymentMethod.Items.Clear();
             cmbPaymentMethod.Items.AddRange(new string[] { "Cash (Full Payment)", "Installment" });
-
+            txtCashTendered.TextChanged += txtCashTendered_TextChanged;
             ClearForm();
         }
 
@@ -175,13 +175,13 @@ namespace UI
                     : Math.Min(InstallmentHelper.StandardEnrollmentFee, _activeAssessment.TotalAssessment);
                 string planSummary;
                 if (_activeAssessment.PaymentPlan == "Installment - Quarterly")
-                    planSummary = $"Enrollment Fee: ₱{lockedDown:N2} | 4 Quarterly: ₱{_activeAssessment.InstallmentAmount:N2}/qtr";
+                    planSummary = $"Enrollment Fee: ₱{lockedDown:N2}\n4 Quarterly: ₱{_activeAssessment.InstallmentAmount:N2}/qtr";
                 else if (_activeAssessment.PaymentPlan == "Installment - Monthly")
-                    planSummary = $"Enrollment Fee: ₱{lockedDown:N2} | 10 Monthly: ₱{_activeAssessment.InstallmentAmount:N2}/mo";
+                    planSummary = $"Enrollment Fee: ₱{lockedDown:N2}\n10 Monthly: ₱{_activeAssessment.InstallmentAmount:N2}/mo";
                 else
                     planSummary = $"Full Payment Due Upon Enrollment: ₱{_activeAssessment.TotalAssessment:N2}";
 
-                lblPaymentPlanInfo.Text = $"SY {_activeAssessment.SchoolYear} | {_activeAssessment.PaymentPlan} | {planSummary}";
+                lblPaymentPlanInfo.Text = $"SY {_activeAssessment.SchoolYear} | {_activeAssessment.PaymentPlan}\n{planSummary}";
                 lblPaymentPlanInfo.ForeColor = Color.DarkBlue;
 
                 _isUpdatingMode = true;

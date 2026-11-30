@@ -103,9 +103,9 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(12, 3);
+            label1.Location = new Point(14, 4);
             label1.Name = "label1";
-            label1.Size = new Size(260, 32);
+            label1.Size = new Size(324, 41);
             label1.TabIndex = 1;
             label1.Text = "Student Management";
             // 
@@ -114,9 +114,9 @@
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.Black;
-            label4.Location = new Point(21, 442);
+            label4.Location = new Point(24, 589);
             label4.Name = "label4";
-            label4.Size = new Size(159, 25);
+            label4.Size = new Size(200, 32);
             label4.TabIndex = 4;
             label4.Text = "Student Records";
             // 
@@ -126,9 +126,9 @@
             lblStudentId.BackColor = Color.Transparent;
             lblStudentId.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStudentId.ForeColor = Color.Black;
-            lblStudentId.Location = new Point(18, 46);
+            lblStudentId.Location = new Point(21, 61);
             lblStudentId.Name = "lblStudentId";
-            lblStudentId.Size = new Size(98, 21);
+            lblStudentId.Size = new Size(122, 28);
             lblStudentId.TabIndex = 3;
             lblStudentId.Text = "Student ID*";
             // 
@@ -138,9 +138,9 @@
             lblFname.BackColor = Color.Transparent;
             lblFname.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblFname.ForeColor = Color.Black;
-            lblFname.Location = new Point(18, 106);
+            lblFname.Location = new Point(21, 141);
             lblFname.Name = "lblFname";
-            lblFname.Size = new Size(99, 21);
+            lblFname.Size = new Size(124, 28);
             lblFname.TabIndex = 4;
             lblFname.Text = "First Name*";
             // 
@@ -150,9 +150,9 @@
             lblLname.BackColor = Color.Transparent;
             lblLname.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblLname.ForeColor = Color.Black;
-            lblLname.Location = new Point(434, 106);
+            lblLname.Location = new Point(496, 141);
             lblLname.Name = "lblLname";
-            lblLname.Size = new Size(97, 21);
+            lblLname.Size = new Size(121, 28);
             lblLname.TabIndex = 5;
             lblLname.Text = "Last Name*";
             // 
@@ -162,9 +162,9 @@
             lblMname.BackColor = Color.Transparent;
             lblMname.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblMname.ForeColor = Color.Black;
-            lblMname.Location = new Point(229, 106);
+            lblMname.Location = new Point(262, 141);
             lblMname.Name = "lblMname";
-            lblMname.Size = new Size(114, 21);
+            lblMname.Size = new Size(140, 28);
             lblMname.TabIndex = 6;
             lblMname.Text = "Middle Name";
             // 
@@ -174,9 +174,9 @@
             lblDateOfBirth.BackColor = Color.Transparent;
             lblDateOfBirth.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDateOfBirth.ForeColor = Color.Black;
-            lblDateOfBirth.Location = new Point(18, 170);
+            lblDateOfBirth.Location = new Point(21, 227);
             lblDateOfBirth.Name = "lblDateOfBirth";
-            lblDateOfBirth.Size = new Size(114, 21);
+            lblDateOfBirth.Size = new Size(146, 28);
             lblDateOfBirth.TabIndex = 7;
             lblDateOfBirth.Text = "Date of Birth*";
             // 
@@ -186,54 +186,59 @@
             lblGender.BackColor = Color.Transparent;
             lblGender.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGender.ForeColor = Color.Black;
-            lblGender.Location = new Point(371, 170);
+            lblGender.Location = new Point(424, 227);
             lblGender.Name = "lblGender";
-            lblGender.Size = new Size(65, 21);
+            lblGender.Size = new Size(80, 28);
             lblGender.TabIndex = 8;
             lblGender.Text = "Gender";
             // 
             // txtStudentID
             // 
             txtStudentID.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtStudentID.Location = new Point(18, 70);
+            txtStudentID.Location = new Point(21, 93);
+            txtStudentID.Margin = new Padding(3, 4, 3, 4);
             txtStudentID.Multiline = true;
             txtStudentID.Name = "txtStudentID";
-            txtStudentID.Size = new Size(267, 27);
+            txtStudentID.Size = new Size(305, 35);
             txtStudentID.TabIndex = 10;
             // 
             // txtFirstName
             // 
             txtFirstName.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtFirstName.Location = new Point(18, 130);
+            txtFirstName.Location = new Point(21, 173);
+            txtFirstName.Margin = new Padding(3, 4, 3, 4);
             txtFirstName.Multiline = true;
             txtFirstName.Name = "txtFirstName";
-            txtFirstName.Size = new Size(165, 27);
+            txtFirstName.Size = new Size(188, 35);
             txtFirstName.TabIndex = 11;
             // 
             // txtMiddleName
             // 
             txtMiddleName.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtMiddleName.Location = new Point(227, 130);
+            txtMiddleName.Location = new Point(259, 173);
+            txtMiddleName.Margin = new Padding(3, 4, 3, 4);
             txtMiddleName.Multiline = true;
             txtMiddleName.Name = "txtMiddleName";
-            txtMiddleName.Size = new Size(165, 27);
+            txtMiddleName.Size = new Size(188, 35);
             txtMiddleName.TabIndex = 12;
             // 
             // txtLastName
             // 
             txtLastName.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtLastName.Location = new Point(434, 130);
+            txtLastName.Location = new Point(496, 173);
+            txtLastName.Margin = new Padding(3, 4, 3, 4);
             txtLastName.Multiline = true;
             txtLastName.Name = "txtLastName";
-            txtLastName.Size = new Size(165, 27);
+            txtLastName.Size = new Size(188, 35);
             txtLastName.TabIndex = 13;
             // 
             // dtpDateofBirth
             // 
             dtpDateofBirth.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            dtpDateofBirth.Location = new Point(18, 194);
+            dtpDateofBirth.Location = new Point(21, 259);
+            dtpDateofBirth.Margin = new Padding(3, 4, 3, 4);
             dtpDateofBirth.Name = "dtpDateofBirth";
-            dtpDateofBirth.Size = new Size(303, 29);
+            dtpDateofBirth.Size = new Size(346, 34);
             dtpDateofBirth.TabIndex = 15;
             // 
             // cmbGender
@@ -241,9 +246,10 @@
             cmbGender.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbGender.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             cmbGender.FormattingEnabled = true;
-            cmbGender.Location = new Point(371, 192);
+            cmbGender.Location = new Point(424, 256);
+            cmbGender.Margin = new Padding(3, 4, 3, 4);
             cmbGender.Name = "cmbGender";
-            cmbGender.Size = new Size(228, 29);
+            cmbGender.Size = new Size(260, 36);
             cmbGender.TabIndex = 16;
             // 
             // btnAdd
@@ -252,9 +258,10 @@
             btnAdd.FlatStyle = FlatStyle.Flat;
             btnAdd.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAdd.ForeColor = SystemColors.Control;
-            btnAdd.Location = new Point(670, 382);
+            btnAdd.Location = new Point(766, 509);
+            btnAdd.Margin = new Padding(3, 4, 3, 4);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(128, 37);
+            btnAdd.Size = new Size(146, 49);
             btnAdd.TabIndex = 17;
             btnAdd.Text = "Add";
             btnAdd.UseVisualStyleBackColor = false;
@@ -266,9 +273,10 @@
             btnUpdate.FlatStyle = FlatStyle.Flat;
             btnUpdate.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnUpdate.ForeColor = SystemColors.Control;
-            btnUpdate.Location = new Point(830, 382);
+            btnUpdate.Location = new Point(949, 509);
+            btnUpdate.Margin = new Padding(3, 4, 3, 4);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(133, 37);
+            btnUpdate.Size = new Size(152, 49);
             btnUpdate.TabIndex = 18;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = false;
@@ -280,9 +288,10 @@
             btnDeactivate.FlatStyle = FlatStyle.Flat;
             btnDeactivate.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDeactivate.ForeColor = SystemColors.Control;
-            btnDeactivate.Location = new Point(990, 381);
+            btnDeactivate.Location = new Point(1131, 508);
+            btnDeactivate.Margin = new Padding(3, 4, 3, 4);
             btnDeactivate.Name = "btnDeactivate";
-            btnDeactivate.Size = new Size(147, 38);
+            btnDeactivate.Size = new Size(168, 51);
             btnDeactivate.TabIndex = 19;
             btnDeactivate.Text = "Deactivate";
             btnDeactivate.UseVisualStyleBackColor = false;
@@ -298,13 +307,14 @@
             dgvStudentRecords.ColumnHeadersHeight = 29;
             dgvStudentRecords.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvStudentRecords.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5, Column6, Column7, Column8 });
-            dgvStudentRecords.Location = new Point(12, 470);
+            dgvStudentRecords.Location = new Point(14, 627);
+            dgvStudentRecords.Margin = new Padding(3, 4, 3, 4);
             dgvStudentRecords.Name = "dgvStudentRecords";
             dgvStudentRecords.RowHeadersVisible = false;
             dgvStudentRecords.RowHeadersWidth = 51;
             dgvStudentRecords.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dgvStudentRecords.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvStudentRecords.Size = new Size(1316, 218);
+            dgvStudentRecords.Size = new Size(1504, 291);
             dgvStudentRecords.TabIndex = 20;
             dgvStudentRecords.CellClick += dgvStudentRecords_CellClick_1;
             // 
@@ -362,9 +372,10 @@
             btnActivate.FlatStyle = FlatStyle.Flat;
             btnActivate.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnActivate.ForeColor = SystemColors.Control;
-            btnActivate.Location = new Point(1169, 382);
+            btnActivate.Location = new Point(1336, 509);
+            btnActivate.Margin = new Padding(3, 4, 3, 4);
             btnActivate.Name = "btnActivate";
-            btnActivate.Size = new Size(130, 38);
+            btnActivate.Size = new Size(149, 51);
             btnActivate.TabIndex = 21;
             btnActivate.Text = "Activate";
             btnActivate.UseVisualStyleBackColor = false;
@@ -400,9 +411,11 @@
             gbStudentInfo.Controls.Add(txtLastName);
             gbStudentInfo.Controls.Add(lblLname);
             gbStudentInfo.Font = new Font("Segoe UI", 17.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            gbStudentInfo.Location = new Point(21, 38);
+            gbStudentInfo.Location = new Point(24, 51);
+            gbStudentInfo.Margin = new Padding(3, 4, 3, 4);
             gbStudentInfo.Name = "gbStudentInfo";
-            gbStudentInfo.Size = new Size(621, 391);
+            gbStudentInfo.Padding = new Padding(3, 4, 3, 4);
+            gbStudentInfo.Size = new Size(710, 521);
             gbStudentInfo.TabIndex = 22;
             gbStudentInfo.TabStop = false;
             gbStudentInfo.Text = "Student Information";
@@ -410,10 +423,11 @@
             // txtLRN
             // 
             txtLRN.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtLRN.Location = new Point(332, 70);
+            txtLRN.Location = new Point(379, 93);
+            txtLRN.Margin = new Padding(3, 4, 3, 4);
             txtLRN.Multiline = true;
             txtLRN.Name = "txtLRN";
-            txtLRN.Size = new Size(267, 27);
+            txtLRN.Size = new Size(305, 35);
             txtLRN.TabIndex = 30;
             // 
             // lblLRN
@@ -422,9 +436,9 @@
             lblLRN.BackColor = Color.Transparent;
             lblLRN.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblLRN.ForeColor = Color.Black;
-            lblLRN.Location = new Point(332, 46);
+            lblLRN.Location = new Point(379, 61);
             lblLRN.Name = "lblLRN";
-            lblLRN.Size = new Size(48, 21);
+            lblLRN.Size = new Size(60, 28);
             lblLRN.TabIndex = 29;
             lblLRN.Text = "LRN*";
             // 
@@ -433,9 +447,10 @@
             cmbStudentType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStudentType.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             cmbStudentType.FormattingEnabled = true;
-            cmbStudentType.Location = new Point(229, 338);
+            cmbStudentType.Location = new Point(262, 451);
+            cmbStudentType.Margin = new Padding(3, 4, 3, 4);
             cmbStudentType.Name = "cmbStudentType";
-            cmbStudentType.Size = new Size(183, 29);
+            cmbStudentType.Size = new Size(209, 36);
             cmbStudentType.TabIndex = 28;
             // 
             // lblStudentType
@@ -444,19 +459,20 @@
             lblStudentType.BackColor = Color.Transparent;
             lblStudentType.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStudentType.ForeColor = Color.Black;
-            lblStudentType.Location = new Point(232, 314);
+            lblStudentType.Location = new Point(265, 419);
             lblStudentType.Name = "lblStudentType";
-            lblStudentType.Size = new Size(110, 21);
+            lblStudentType.Size = new Size(137, 28);
             lblStudentType.TabIndex = 27;
             lblStudentType.Text = "Student Type";
             // 
             // txtPostal
             // 
             txtPostal.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtPostal.Location = new Point(18, 338);
+            txtPostal.Location = new Point(21, 451);
+            txtPostal.Margin = new Padding(3, 4, 3, 4);
             txtPostal.Multiline = true;
             txtPostal.Name = "txtPostal";
-            txtPostal.Size = new Size(132, 27);
+            txtPostal.Size = new Size(150, 35);
             txtPostal.TabIndex = 26;
             // 
             // lblPostal
@@ -465,19 +481,20 @@
             lblPostal.BackColor = Color.Transparent;
             lblPostal.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPostal.ForeColor = Color.Black;
-            lblPostal.Location = new Point(18, 314);
+            lblPostal.Location = new Point(21, 419);
             lblPostal.Name = "lblPostal";
-            lblPostal.Size = new Size(132, 21);
+            lblPostal.Size = new Size(161, 28);
             lblPostal.TabIndex = 25;
             lblPostal.Text = "Postal/ZIP Code";
             // 
             // txtProvince
             // 
             txtProvince.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtProvince.Location = new Point(476, 271);
+            txtProvince.Location = new Point(544, 361);
+            txtProvince.Margin = new Padding(3, 4, 3, 4);
             txtProvince.Multiline = true;
             txtProvince.Name = "txtProvince";
-            txtProvince.Size = new Size(123, 27);
+            txtProvince.Size = new Size(140, 35);
             txtProvince.TabIndex = 24;
             // 
             // lblProvince
@@ -486,19 +503,20 @@
             lblProvince.BackColor = Color.Transparent;
             lblProvince.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblProvince.ForeColor = Color.Black;
-            lblProvince.Location = new Point(476, 247);
+            lblProvince.Location = new Point(544, 329);
             lblProvince.Name = "lblProvince";
-            lblProvince.Size = new Size(77, 21);
+            lblProvince.Size = new Size(94, 28);
             lblProvince.TabIndex = 23;
             lblProvince.Text = "Province";
             // 
             // txtMunicipality
             // 
             txtMunicipality.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtMunicipality.Location = new Point(298, 271);
+            txtMunicipality.Location = new Point(341, 361);
+            txtMunicipality.Margin = new Padding(3, 4, 3, 4);
             txtMunicipality.Multiline = true;
             txtMunicipality.Name = "txtMunicipality";
-            txtMunicipality.Size = new Size(144, 27);
+            txtMunicipality.Size = new Size(164, 35);
             txtMunicipality.TabIndex = 22;
             // 
             // lblMunicipality
@@ -507,19 +525,20 @@
             lblMunicipality.BackColor = Color.Transparent;
             lblMunicipality.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblMunicipality.ForeColor = Color.Black;
-            lblMunicipality.Location = new Point(298, 247);
+            lblMunicipality.Location = new Point(341, 329);
             lblMunicipality.Name = "lblMunicipality";
-            lblMunicipality.Size = new Size(144, 21);
+            lblMunicipality.Size = new Size(177, 28);
             lblMunicipality.TabIndex = 21;
             lblMunicipality.Text = "City/Municipality";
             // 
             // txtBarangay
             // 
             txtBarangay.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtBarangay.Location = new Point(143, 271);
+            txtBarangay.Location = new Point(163, 361);
+            txtBarangay.Margin = new Padding(3, 4, 3, 4);
             txtBarangay.Multiline = true;
             txtBarangay.Name = "txtBarangay";
-            txtBarangay.Size = new Size(121, 27);
+            txtBarangay.Size = new Size(138, 35);
             txtBarangay.TabIndex = 20;
             // 
             // lblBarangay
@@ -528,9 +547,9 @@
             lblBarangay.BackColor = Color.Transparent;
             lblBarangay.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBarangay.ForeColor = Color.Black;
-            lblBarangay.Location = new Point(143, 247);
+            lblBarangay.Location = new Point(163, 329);
             lblBarangay.Name = "lblBarangay";
-            lblBarangay.Size = new Size(82, 21);
+            lblBarangay.Size = new Size(101, 28);
             lblBarangay.TabIndex = 19;
             lblBarangay.Text = "Barangay";
             // 
@@ -540,19 +559,20 @@
             lblHouseno.BackColor = Color.Transparent;
             lblHouseno.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblHouseno.ForeColor = Color.Black;
-            lblHouseno.Location = new Point(18, 247);
+            lblHouseno.Location = new Point(21, 329);
             lblHouseno.Name = "lblHouseno";
-            lblHouseno.Size = new Size(89, 21);
+            lblHouseno.Size = new Size(110, 28);
             lblHouseno.TabIndex = 18;
             lblHouseno.Text = "House No.";
             // 
             // txtHouseNo
             // 
             txtHouseNo.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtHouseNo.Location = new Point(18, 271);
+            txtHouseNo.Location = new Point(21, 361);
+            txtHouseNo.Margin = new Padding(3, 4, 3, 4);
             txtHouseNo.Multiline = true;
             txtHouseNo.Name = "txtHouseNo";
-            txtHouseNo.Size = new Size(89, 27);
+            txtHouseNo.Size = new Size(101, 35);
             txtHouseNo.TabIndex = 17;
             // 
             // gbGuardianInfo
@@ -581,9 +601,11 @@
             gbGuardianInfo.Controls.Add(txtGfname);
             gbGuardianInfo.Controls.Add(lblGfname);
             gbGuardianInfo.Font = new Font("Segoe UI", 17.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            gbGuardianInfo.Location = new Point(670, 38);
+            gbGuardianInfo.Location = new Point(766, 51);
+            gbGuardianInfo.Margin = new Padding(3, 4, 3, 4);
             gbGuardianInfo.Name = "gbGuardianInfo";
-            gbGuardianInfo.Size = new Size(629, 337);
+            gbGuardianInfo.Padding = new Padding(3, 4, 3, 4);
+            gbGuardianInfo.Size = new Size(719, 449);
             gbGuardianInfo.TabIndex = 23;
             gbGuardianInfo.TabStop = false;
             gbGuardianInfo.Text = "Guardian Information";
@@ -593,18 +615,20 @@
             cmbGrelationship.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbGrelationship.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             cmbGrelationship.FormattingEnabled = true;
-            cmbGrelationship.Location = new Point(18, 58);
+            cmbGrelationship.Location = new Point(21, 77);
+            cmbGrelationship.Margin = new Padding(3, 4, 3, 4);
             cmbGrelationship.Name = "cmbGrelationship";
-            cmbGrelationship.Size = new Size(165, 29);
+            cmbGrelationship.Size = new Size(188, 36);
             cmbGrelationship.TabIndex = 35;
             // 
             // txtGpostal
             // 
             txtGpostal.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGpostal.Location = new Point(215, 230);
+            txtGpostal.Location = new Point(246, 307);
+            txtGpostal.Margin = new Padding(3, 4, 3, 4);
             txtGpostal.Multiline = true;
             txtGpostal.Name = "txtGpostal";
-            txtGpostal.Size = new Size(163, 27);
+            txtGpostal.Size = new Size(186, 35);
             txtGpostal.TabIndex = 27;
             // 
             // lblGpostal
@@ -613,19 +637,20 @@
             lblGpostal.BackColor = Color.Transparent;
             lblGpostal.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGpostal.ForeColor = Color.Black;
-            lblGpostal.Location = new Point(215, 206);
+            lblGpostal.Location = new Point(246, 275);
             lblGpostal.Name = "lblGpostal";
-            lblGpostal.Size = new Size(132, 21);
+            lblGpostal.Size = new Size(161, 28);
             lblGpostal.TabIndex = 27;
             lblGpostal.Text = "Postal/ZIP Code";
             // 
             // txtGprovince
             // 
             txtGprovince.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGprovince.Location = new Point(18, 289);
+            txtGprovince.Location = new Point(21, 385);
+            txtGprovince.Margin = new Padding(3, 4, 3, 4);
             txtGprovince.Multiline = true;
             txtGprovince.Name = "txtGprovince";
-            txtGprovince.Size = new Size(155, 27);
+            txtGprovince.Size = new Size(177, 35);
             txtGprovince.TabIndex = 27;
             // 
             // lblGprovince
@@ -634,19 +659,20 @@
             lblGprovince.BackColor = Color.Transparent;
             lblGprovince.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGprovince.ForeColor = Color.Black;
-            lblGprovince.Location = new Point(18, 265);
+            lblGprovince.Location = new Point(21, 353);
             lblGprovince.Name = "lblGprovince";
-            lblGprovince.Size = new Size(77, 21);
+            lblGprovince.Size = new Size(94, 28);
             lblGprovince.TabIndex = 27;
             lblGprovince.Text = "Province";
             // 
             // txtGmunicipality
             // 
             txtGmunicipality.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGmunicipality.Location = new Point(445, 230);
+            txtGmunicipality.Location = new Point(509, 307);
+            txtGmunicipality.Margin = new Padding(3, 4, 3, 4);
             txtGmunicipality.Multiline = true;
             txtGmunicipality.Name = "txtGmunicipality";
-            txtGmunicipality.Size = new Size(155, 27);
+            txtGmunicipality.Size = new Size(177, 35);
             txtGmunicipality.TabIndex = 27;
             // 
             // lblGmunicipality
@@ -655,19 +681,20 @@
             lblGmunicipality.BackColor = Color.Transparent;
             lblGmunicipality.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGmunicipality.ForeColor = Color.Black;
-            lblGmunicipality.Location = new Point(445, 206);
+            lblGmunicipality.Location = new Point(509, 275);
             lblGmunicipality.Name = "lblGmunicipality";
-            lblGmunicipality.Size = new Size(144, 21);
+            lblGmunicipality.Size = new Size(177, 28);
             lblGmunicipality.TabIndex = 27;
             lblGmunicipality.Text = "City/Municipality";
             // 
             // txtGbarangay
             // 
             txtGbarangay.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGbarangay.Location = new Point(217, 170);
+            txtGbarangay.Location = new Point(248, 227);
+            txtGbarangay.Margin = new Padding(3, 4, 3, 4);
             txtGbarangay.Multiline = true;
             txtGbarangay.Name = "txtGbarangay";
-            txtGbarangay.Size = new Size(163, 27);
+            txtGbarangay.Size = new Size(186, 35);
             txtGbarangay.TabIndex = 27;
             // 
             // lblGbarangay
@@ -676,19 +703,20 @@
             lblGbarangay.BackColor = Color.Transparent;
             lblGbarangay.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGbarangay.ForeColor = Color.Black;
-            lblGbarangay.Location = new Point(215, 146);
+            lblGbarangay.Location = new Point(246, 195);
             lblGbarangay.Name = "lblGbarangay";
-            lblGbarangay.Size = new Size(82, 21);
+            lblGbarangay.Size = new Size(101, 28);
             lblGbarangay.TabIndex = 27;
             lblGbarangay.Text = "Barangay";
             // 
             // txtGhouseno
             // 
             txtGhouseno.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGhouseno.Location = new Point(18, 230);
+            txtGhouseno.Location = new Point(21, 307);
+            txtGhouseno.Margin = new Padding(3, 4, 3, 4);
             txtGhouseno.Multiline = true;
             txtGhouseno.Name = "txtGhouseno";
-            txtGhouseno.Size = new Size(155, 27);
+            txtGhouseno.Size = new Size(177, 35);
             txtGhouseno.TabIndex = 27;
             // 
             // lblGhouseno
@@ -697,9 +725,9 @@
             lblGhouseno.BackColor = Color.Transparent;
             lblGhouseno.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGhouseno.ForeColor = Color.Black;
-            lblGhouseno.Location = new Point(18, 206);
+            lblGhouseno.Location = new Point(21, 275);
             lblGhouseno.Name = "lblGhouseno";
-            lblGhouseno.Size = new Size(89, 21);
+            lblGhouseno.Size = new Size(110, 28);
             lblGhouseno.TabIndex = 27;
             lblGhouseno.Text = "House No.";
             // 
@@ -708,9 +736,10 @@
             cmbGgender.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbGgender.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             cmbGgender.FormattingEnabled = true;
-            cmbGgender.Location = new Point(445, 168);
+            cmbGgender.Location = new Point(509, 224);
+            cmbGgender.Margin = new Padding(3, 4, 3, 4);
             cmbGgender.Name = "cmbGgender";
-            cmbGgender.Size = new Size(165, 29);
+            cmbGgender.Size = new Size(188, 36);
             cmbGgender.TabIndex = 27;
             // 
             // lblGgender
@@ -719,9 +748,9 @@
             lblGgender.BackColor = Color.Transparent;
             lblGgender.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGgender.ForeColor = Color.Black;
-            lblGgender.Location = new Point(445, 144);
+            lblGgender.Location = new Point(509, 192);
             lblGgender.Name = "lblGgender";
-            lblGgender.Size = new Size(65, 21);
+            lblGgender.Size = new Size(80, 28);
             lblGgender.TabIndex = 27;
             lblGgender.Text = "Gender";
             // 
@@ -731,9 +760,9 @@
             lblGrelationship.BackColor = Color.Transparent;
             lblGrelationship.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGrelationship.ForeColor = Color.Black;
-            lblGrelationship.Location = new Point(18, 34);
+            lblGrelationship.Location = new Point(21, 45);
             lblGrelationship.Name = "lblGrelationship";
-            lblGrelationship.Size = new Size(113, 21);
+            lblGrelationship.Size = new Size(139, 28);
             lblGrelationship.TabIndex = 34;
             lblGrelationship.Text = "Relationship*";
             // 
@@ -743,37 +772,40 @@
             lblGcontact.BackColor = Color.Transparent;
             lblGcontact.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGcontact.ForeColor = Color.Black;
-            lblGcontact.Location = new Point(18, 146);
+            lblGcontact.Location = new Point(21, 195);
             lblGcontact.Name = "lblGcontact";
-            lblGcontact.Size = new Size(143, 21);
+            lblGcontact.Size = new Size(177, 28);
             lblGcontact.TabIndex = 33;
             lblGcontact.Text = "Guardian Contact";
             // 
             // txtGcontact
             // 
             txtGcontact.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGcontact.Location = new Point(18, 170);
+            txtGcontact.Location = new Point(21, 227);
+            txtGcontact.Margin = new Padding(3, 4, 3, 4);
             txtGcontact.Multiline = true;
             txtGcontact.Name = "txtGcontact";
-            txtGcontact.Size = new Size(165, 27);
+            txtGcontact.Size = new Size(188, 35);
             txtGcontact.TabIndex = 27;
             // 
             // txtGlname
             // 
             txtGlname.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGlname.Location = new Point(445, 116);
+            txtGlname.Location = new Point(509, 155);
+            txtGlname.Margin = new Padding(3, 4, 3, 4);
             txtGlname.Multiline = true;
             txtGlname.Name = "txtGlname";
-            txtGlname.Size = new Size(165, 27);
+            txtGlname.Size = new Size(188, 35);
             txtGlname.TabIndex = 32;
             // 
             // txtGmname
             // 
             txtGmname.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGmname.Location = new Point(217, 116);
+            txtGmname.Location = new Point(248, 155);
+            txtGmname.Margin = new Padding(3, 4, 3, 4);
             txtGmname.Multiline = true;
             txtGmname.Name = "txtGmname";
-            txtGmname.Size = new Size(165, 27);
+            txtGmname.Size = new Size(188, 35);
             txtGmname.TabIndex = 31;
             // 
             // lblGlname
@@ -782,9 +814,9 @@
             lblGlname.BackColor = Color.Transparent;
             lblGlname.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGlname.ForeColor = Color.Black;
-            lblGlname.Location = new Point(445, 92);
+            lblGlname.Location = new Point(509, 123);
             lblGlname.Name = "lblGlname";
-            lblGlname.Size = new Size(90, 21);
+            lblGlname.Size = new Size(112, 28);
             lblGlname.TabIndex = 30;
             lblGlname.Text = "Last Name";
             // 
@@ -794,19 +826,20 @@
             lblGmname.BackColor = Color.Transparent;
             lblGmname.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGmname.ForeColor = Color.Black;
-            lblGmname.Location = new Point(217, 92);
+            lblGmname.Location = new Point(248, 123);
             lblGmname.Name = "lblGmname";
-            lblGmname.Size = new Size(114, 21);
+            lblGmname.Size = new Size(140, 28);
             lblGmname.TabIndex = 29;
             lblGmname.Text = "Middle Name";
             // 
             // txtGfname
             // 
             txtGfname.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            txtGfname.Location = new Point(18, 116);
+            txtGfname.Location = new Point(21, 155);
+            txtGfname.Margin = new Padding(3, 4, 3, 4);
             txtGfname.Multiline = true;
             txtGfname.Name = "txtGfname";
-            txtGfname.Size = new Size(165, 27);
+            txtGfname.Size = new Size(188, 35);
             txtGfname.TabIndex = 27;
             // 
             // lblGfname
@@ -815,19 +848,19 @@
             lblGfname.BackColor = Color.Transparent;
             lblGfname.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGfname.ForeColor = Color.Black;
-            lblGfname.Location = new Point(18, 92);
+            lblGfname.Location = new Point(21, 123);
             lblGfname.Name = "lblGfname";
-            lblGfname.Size = new Size(92, 21);
+            lblGfname.Size = new Size(115, 28);
             lblGfname.TabIndex = 27;
             lblGfname.Text = "First Name";
             // 
             // StudentManagementForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackColor = Color.White;
-            ClientSize = new Size(1199, 562);
+            ClientSize = new Size(1566, 853);
             Controls.Add(gbGuardianInfo);
             Controls.Add(gbStudentInfo);
             Controls.Add(btnActivate);
@@ -837,6 +870,7 @@
             Controls.Add(btnDeactivate);
             Controls.Add(btnUpdate);
             Controls.Add(btnAdd);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "StudentManagementForm";
             Text = "StudentManagementForm";
             Load += StudentManagementForm_Load;

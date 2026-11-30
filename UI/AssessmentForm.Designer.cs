@@ -86,9 +86,9 @@
             label6.BackColor = Color.Transparent;
             label6.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(12, 27);
+            label6.Location = new Point(14, 36);
             label6.Name = "label6";
-            label6.Size = new Size(318, 45);
+            label6.Size = new Size(403, 54);
             label6.TabIndex = 0;
             label6.Text = "Student Assessment";
             // 
@@ -108,9 +108,8 @@
             panel2.Dock = DockStyle.Fill;
             panel2.ForeColor = Color.White;
             panel2.Location = new Point(0, 0);
-            panel2.Margin = new Padding(3, 2, 3, 2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1386, 737);
+            panel2.Size = new Size(1700, 983);
             panel2.TabIndex = 1;
             panel2.Paint += panel2_Paint;
             // 
@@ -128,9 +127,11 @@
             gbSection.Controls.Add(labelSchoolYear);
             gbSection.Controls.Add(labelGradeLevel);
             gbSection.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            gbSection.Location = new Point(973, 140);
+            gbSection.Location = new Point(1112, 187);
+            gbSection.Margin = new Padding(3, 4, 3, 4);
             gbSection.Name = "gbSection";
-            gbSection.Size = new Size(502, 530);
+            gbSection.Padding = new Padding(3, 4, 3, 4);
+            gbSection.Size = new Size(574, 707);
             gbSection.TabIndex = 42;
             gbSection.TabStop = false;
             gbSection.Text = "Section";
@@ -138,9 +139,10 @@
             // lstFailedSubjects
             // 
             lstFailedSubjects.FormattingEnabled = true;
-            lstFailedSubjects.Location = new Point(12, 260);
+            lstFailedSubjects.Location = new Point(27, 347);
+            lstFailedSubjects.Margin = new Padding(3, 4, 3, 4);
             lstFailedSubjects.Name = "lstFailedSubjects";
-            lstFailedSubjects.Size = new Size(420, 132);
+            lstFailedSubjects.Size = new Size(479, 168);
             lstFailedSubjects.TabIndex = 46;
             // 
             // lblPrereqStatus
@@ -149,9 +151,9 @@
             lblPrereqStatus.BackColor = Color.Transparent;
             lblPrereqStatus.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPrereqStatus.ForeColor = Color.Black;
-            lblPrereqStatus.Location = new Point(12, 395);
+            lblPrereqStatus.Location = new Point(27, 527);
             lblPrereqStatus.Name = "lblPrereqStatus";
-            lblPrereqStatus.Size = new Size(180, 30);
+            lblPrereqStatus.Size = new Size(227, 38);
             lblPrereqStatus.TabIndex = 45;
             lblPrereqStatus.Text = "Prerequisites: ---";
             // 
@@ -161,9 +163,9 @@
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(12, 227);
+            label2.Location = new Point(27, 303);
             label2.Name = "label2";
-            label2.Size = new Size(303, 30);
+            label2.Size = new Size(389, 38);
             label2.TabIndex = 44;
             label2.Text = "Academic / Subject Standing:";
             // 
@@ -173,9 +175,9 @@
             lblSectionCapacity.BackColor = Color.Transparent;
             lblSectionCapacity.Font = new Font("Segoe UI Semibold", 12.2F, FontStyle.Bold);
             lblSectionCapacity.ForeColor = Color.Black;
-            lblSectionCapacity.Location = new Point(12, 155);
+            lblSectionCapacity.Location = new Point(27, 207);
             lblSectionCapacity.Name = "lblSectionCapacity";
-            lblSectionCapacity.Size = new Size(106, 23);
+            lblSectionCapacity.Size = new Size(130, 30);
             lblSectionCapacity.TabIndex = 40;
             lblSectionCapacity.Text = "Capacity: ---";
             // 
@@ -184,10 +186,9 @@
             cmbSchoolYear.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSchoolYear.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbSchoolYear.FormattingEnabled = true;
-            cmbSchoolYear.Location = new Point(152, 42);
-            cmbSchoolYear.Margin = new Padding(3, 2, 3, 2);
+            cmbSchoolYear.Location = new Point(187, 56);
             cmbSchoolYear.Name = "cmbSchoolYear";
-            cmbSchoolYear.Size = new Size(226, 36);
+            cmbSchoolYear.Size = new Size(258, 43);
             cmbSchoolYear.TabIndex = 34;
             // 
             // cmbGradeLevel
@@ -195,10 +196,9 @@
             cmbGradeLevel.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbGradeLevel.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbGradeLevel.FormattingEnabled = true;
-            cmbGradeLevel.Location = new Point(152, 105);
-            cmbGradeLevel.Margin = new Padding(3, 2, 3, 2);
+            cmbGradeLevel.Location = new Point(187, 140);
             cmbGradeLevel.Name = "cmbGradeLevel";
-            cmbGradeLevel.Size = new Size(226, 36);
+            cmbGradeLevel.Size = new Size(258, 43);
             cmbGradeLevel.TabIndex = 35;
             // 
             // cmbSection
@@ -206,10 +206,9 @@
             cmbSection.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSection.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbSection.FormattingEnabled = true;
-            cmbSection.Location = new Point(110, 180);
-            cmbSection.Margin = new Padding(3, 2, 3, 2);
+            cmbSection.Location = new Point(139, 240);
             cmbSection.Name = "cmbSection";
-            cmbSection.Size = new Size(226, 36);
+            cmbSection.Size = new Size(258, 43);
             cmbSection.TabIndex = 36;
             // 
             // lableSection
@@ -218,9 +217,9 @@
             lableSection.BackColor = Color.Transparent;
             lableSection.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lableSection.ForeColor = Color.Black;
-            lableSection.Location = new Point(12, 180);
+            lableSection.Location = new Point(27, 240);
             lableSection.Name = "lableSection";
-            lableSection.Size = new Size(92, 30);
+            lableSection.Size = new Size(117, 38);
             lableSection.TabIndex = 39;
             lableSection.Text = "Section:";
             // 
@@ -230,9 +229,9 @@
             labelSchoolYear.BackColor = Color.Transparent;
             labelSchoolYear.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelSchoolYear.ForeColor = Color.Black;
-            labelSchoolYear.Location = new Point(12, 44);
+            labelSchoolYear.Location = new Point(27, 59);
             labelSchoolYear.Name = "labelSchoolYear";
-            labelSchoolYear.Size = new Size(134, 30);
+            labelSchoolYear.Size = new Size(172, 38);
             labelSchoolYear.TabIndex = 37;
             labelSchoolYear.Text = "School Year:";
             // 
@@ -242,9 +241,9 @@
             labelGradeLevel.BackColor = Color.Transparent;
             labelGradeLevel.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelGradeLevel.ForeColor = Color.Black;
-            labelGradeLevel.Location = new Point(11, 107);
+            labelGradeLevel.Location = new Point(26, 143);
             labelGradeLevel.Name = "labelGradeLevel";
-            labelGradeLevel.Size = new Size(135, 30);
+            labelGradeLevel.Size = new Size(174, 38);
             labelGradeLevel.TabIndex = 38;
             labelGradeLevel.Text = "Grade Level:";
             // 
@@ -254,10 +253,9 @@
             btnEncodeGrades.FlatStyle = FlatStyle.Flat;
             btnEncodeGrades.Font = new Font("Segoe UI", 17.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEncodeGrades.ForeColor = Color.Black;
-            btnEncodeGrades.Location = new Point(394, 681);
-            btnEncodeGrades.Margin = new Padding(3, 2, 3, 2);
+            btnEncodeGrades.Location = new Point(450, 908);
             btnEncodeGrades.Name = "btnEncodeGrades";
-            btnEncodeGrades.Size = new Size(183, 45);
+            btnEncodeGrades.Size = new Size(246, 60);
             btnEncodeGrades.TabIndex = 43;
             btnEncodeGrades.Text = "Encode Grades";
             btnEncodeGrades.UseVisualStyleBackColor = false;
@@ -282,9 +280,11 @@
             gbFinance.Controls.Add(lblTotalAssessment);
             gbFinance.Controls.Add(labelTotalAssessment);
             gbFinance.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            gbFinance.Location = new Point(485, 140);
+            gbFinance.Location = new Point(554, 187);
+            gbFinance.Margin = new Padding(3, 4, 3, 4);
             gbFinance.Name = "gbFinance";
-            gbFinance.Size = new Size(482, 530);
+            gbFinance.Padding = new Padding(3, 4, 3, 4);
+            gbFinance.Size = new Size(551, 707);
             gbFinance.TabIndex = 41;
             gbFinance.TabStop = false;
             gbFinance.Text = "Financial Information";
@@ -295,9 +295,9 @@
             lblInstallmentSummary.BackColor = Color.Transparent;
             lblInstallmentSummary.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblInstallmentSummary.ForeColor = Color.Black;
-            lblInstallmentSummary.Location = new Point(6, 240);
+            lblInstallmentSummary.Location = new Point(7, 320);
             lblInstallmentSummary.Name = "lblInstallmentSummary";
-            lblInstallmentSummary.Size = new Size(40, 30);
+            lblInstallmentSummary.Size = new Size(50, 38);
             lblInstallmentSummary.TabIndex = 35;
             lblInstallmentSummary.Text = "---";
             // 
@@ -306,10 +306,9 @@
             cmbPaymentPlan.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPaymentPlan.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbPaymentPlan.FormattingEnabled = true;
-            cmbPaymentPlan.Location = new Point(194, 184);
-            cmbPaymentPlan.Margin = new Padding(3, 2, 3, 2);
+            cmbPaymentPlan.Location = new Point(222, 245);
             cmbPaymentPlan.Name = "cmbPaymentPlan";
-            cmbPaymentPlan.Size = new Size(245, 36);
+            cmbPaymentPlan.Size = new Size(279, 43);
             cmbPaymentPlan.TabIndex = 33;
             // 
             // labelPaymentPlan
@@ -318,20 +317,19 @@
             labelPaymentPlan.BackColor = Color.Transparent;
             labelPaymentPlan.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelPaymentPlan.ForeColor = Color.Black;
-            labelPaymentPlan.Location = new Point(6, 186);
+            labelPaymentPlan.Location = new Point(7, 248);
             labelPaymentPlan.Name = "labelPaymentPlan";
-            labelPaymentPlan.Size = new Size(153, 30);
+            labelPaymentPlan.Size = new Size(196, 38);
             labelPaymentPlan.TabIndex = 32;
             labelPaymentPlan.Text = "Payment Plan:";
             // 
             // txtOtherFee
             // 
             txtOtherFee.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtOtherFee.Location = new Point(194, 87);
-            txtOtherFee.Margin = new Padding(3, 2, 3, 2);
+            txtOtherFee.Location = new Point(222, 116);
             txtOtherFee.Name = "txtOtherFee";
             txtOtherFee.ReadOnly = true;
-            txtOtherFee.Size = new Size(245, 36);
+            txtOtherFee.Size = new Size(279, 43);
             txtOtherFee.TabIndex = 15;
             txtOtherFee.TextAlign = HorizontalAlignment.Right;
             // 
@@ -341,9 +339,9 @@
             lblTuitionFee.BackColor = Color.Transparent;
             lblTuitionFee.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTuitionFee.ForeColor = Color.Black;
-            lblTuitionFee.Location = new Point(6, 44);
+            lblTuitionFee.Location = new Point(7, 59);
             lblTuitionFee.Name = "lblTuitionFee";
-            lblTuitionFee.Size = new Size(128, 30);
+            lblTuitionFee.Size = new Size(162, 38);
             lblTuitionFee.TabIndex = 5;
             lblTuitionFee.Text = "Tuition Fee:";
             // 
@@ -353,29 +351,29 @@
             lblOtherFee.BackColor = Color.Transparent;
             lblOtherFee.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblOtherFee.ForeColor = Color.Black;
-            lblOtherFee.Location = new Point(6, 90);
+            lblOtherFee.Location = new Point(7, 120);
             lblOtherFee.Name = "lblOtherFee";
-            lblOtherFee.Size = new Size(109, 30);
+            lblOtherFee.Size = new Size(141, 38);
             lblOtherFee.TabIndex = 7;
             lblOtherFee.Text = "Misc. Fee:";
             // 
             // txtTuitionFee
             // 
             txtTuitionFee.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtTuitionFee.Location = new Point(194, 41);
-            txtTuitionFee.Margin = new Padding(3, 2, 3, 2);
+            txtTuitionFee.Location = new Point(222, 55);
             txtTuitionFee.Name = "txtTuitionFee";
             txtTuitionFee.ReadOnly = true;
-            txtTuitionFee.Size = new Size(245, 36);
+            txtTuitionFee.Size = new Size(279, 43);
             txtTuitionFee.TabIndex = 13;
             txtTuitionFee.TextAlign = HorizontalAlignment.Right;
             // 
             // dateTimePicker1
             // 
             dateTimePicker1.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker1.Location = new Point(72, 410);
+            dateTimePicker1.Location = new Point(82, 547);
+            dateTimePicker1.Margin = new Padding(3, 4, 3, 4);
             dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(353, 36);
+            dateTimePicker1.Size = new Size(419, 43);
             dateTimePicker1.TabIndex = 23;
             // 
             // lblDiscount
@@ -384,9 +382,9 @@
             lblDiscount.BackColor = Color.Transparent;
             lblDiscount.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDiscount.ForeColor = Color.Black;
-            lblDiscount.Location = new Point(6, 136);
+            lblDiscount.Location = new Point(7, 181);
             lblDiscount.Name = "lblDiscount";
-            lblDiscount.Size = new Size(106, 30);
+            lblDiscount.Size = new Size(135, 38);
             lblDiscount.TabIndex = 28;
             lblDiscount.Text = "Discount:";
             // 
@@ -395,10 +393,9 @@
             cmbDiscount.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbDiscount.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbDiscount.FormattingEnabled = true;
-            cmbDiscount.Location = new Point(194, 134);
-            cmbDiscount.Margin = new Padding(3, 2, 3, 2);
+            cmbDiscount.Location = new Point(222, 179);
             cmbDiscount.Name = "cmbDiscount";
-            cmbDiscount.Size = new Size(245, 36);
+            cmbDiscount.Size = new Size(279, 43);
             cmbDiscount.TabIndex = 29;
             // 
             // labelDiscountAmount
@@ -407,9 +404,9 @@
             labelDiscountAmount.BackColor = Color.Transparent;
             labelDiscountAmount.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelDiscountAmount.ForeColor = Color.Black;
-            labelDiscountAmount.Location = new Point(6, 326);
+            labelDiscountAmount.Location = new Point(7, 435);
             labelDiscountAmount.Name = "labelDiscountAmount";
-            labelDiscountAmount.Size = new Size(193, 30);
+            labelDiscountAmount.Size = new Size(246, 38);
             labelDiscountAmount.TabIndex = 30;
             labelDiscountAmount.Text = "Discount Amount:";
             // 
@@ -419,9 +416,9 @@
             lblDate.BackColor = Color.Transparent;
             lblDate.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDate.ForeColor = Color.Black;
-            lblDate.Location = new Point(6, 410);
+            lblDate.Location = new Point(7, 547);
             lblDate.Name = "lblDate";
-            lblDate.Size = new Size(65, 30);
+            lblDate.Size = new Size(84, 38);
             lblDate.TabIndex = 8;
             lblDate.Text = "Date:";
             // 
@@ -430,9 +427,9 @@
             lblDiscountAmount.BackColor = Color.Transparent;
             lblDiscountAmount.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblDiscountAmount.ForeColor = Color.Black;
-            lblDiscountAmount.Location = new Point(277, 334);
+            lblDiscountAmount.Location = new Point(317, 445);
             lblDiscountAmount.Name = "lblDiscountAmount";
-            lblDiscountAmount.Size = new Size(190, 30);
+            lblDiscountAmount.Size = new Size(217, 40);
             lblDiscountAmount.TabIndex = 31;
             lblDiscountAmount.Text = "---";
             lblDiscountAmount.TextAlign = ContentAlignment.MiddleRight;
@@ -442,9 +439,9 @@
             lblTotalAssessment.BackColor = Color.Transparent;
             lblTotalAssessment.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTotalAssessment.ForeColor = Color.Black;
-            lblTotalAssessment.Location = new Point(277, 364);
+            lblTotalAssessment.Location = new Point(317, 485);
             lblTotalAssessment.Name = "lblTotalAssessment";
-            lblTotalAssessment.Size = new Size(190, 30);
+            lblTotalAssessment.Size = new Size(217, 40);
             lblTotalAssessment.TabIndex = 27;
             lblTotalAssessment.Text = "---";
             lblTotalAssessment.TextAlign = ContentAlignment.MiddleRight;
@@ -455,9 +452,9 @@
             labelTotalAssessment.BackColor = Color.Transparent;
             labelTotalAssessment.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelTotalAssessment.ForeColor = Color.Black;
-            labelTotalAssessment.Location = new Point(6, 364);
+            labelTotalAssessment.Location = new Point(7, 485);
             labelTotalAssessment.Name = "labelTotalAssessment";
-            labelTotalAssessment.Size = new Size(187, 30);
+            labelTotalAssessment.Size = new Size(241, 38);
             labelTotalAssessment.TabIndex = 9;
             labelTotalAssessment.Text = "Total Assessment:";
             // 
@@ -475,9 +472,11 @@
             gbStudentInfo.Controls.Add(lblStatus);
             gbStudentInfo.Controls.Add(LabelStudentType);
             gbStudentInfo.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            gbStudentInfo.Location = new Point(12, 140);
+            gbStudentInfo.Location = new Point(14, 187);
+            gbStudentInfo.Margin = new Padding(3, 4, 3, 4);
             gbStudentInfo.Name = "gbStudentInfo";
-            gbStudentInfo.Size = new Size(467, 530);
+            gbStudentInfo.Padding = new Padding(3, 4, 3, 4);
+            gbStudentInfo.Size = new Size(534, 707);
             gbStudentInfo.TabIndex = 40;
             gbStudentInfo.TabStop = false;
             gbStudentInfo.Text = "Student Information";
@@ -488,9 +487,9 @@
             lblStudent.BackColor = Color.Transparent;
             lblStudent.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStudent.ForeColor = Color.Black;
-            lblStudent.Location = new Point(22, 44);
+            lblStudent.Location = new Point(25, 59);
             lblStudent.Name = "lblStudent";
-            lblStudent.Size = new Size(161, 30);
+            lblStudent.Size = new Size(206, 38);
             lblStudent.TabIndex = 1;
             lblStudent.Text = "Student Name:";
             // 
@@ -500,9 +499,9 @@
             labelgrade.BackColor = Color.Transparent;
             labelgrade.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelgrade.ForeColor = Color.Black;
-            labelgrade.Location = new Point(22, 90);
+            labelgrade.Location = new Point(25, 120);
             labelgrade.Name = "labelgrade";
-            labelgrade.Size = new Size(77, 30);
+            labelgrade.Size = new Size(101, 38);
             labelgrade.TabIndex = 2;
             labelgrade.Text = "Grade:";
             // 
@@ -512,9 +511,9 @@
             labelsection.BackColor = Color.Transparent;
             labelsection.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelsection.ForeColor = Color.Black;
-            labelsection.Location = new Point(22, 142);
+            labelsection.Location = new Point(25, 189);
             labelsection.Name = "labelsection";
-            labelsection.Size = new Size(92, 30);
+            labelsection.Size = new Size(117, 38);
             labelsection.TabIndex = 3;
             labelsection.Text = "Section:";
             // 
@@ -524,9 +523,9 @@
             labelstatus.BackColor = Color.Transparent;
             labelstatus.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelstatus.ForeColor = Color.Black;
-            labelstatus.Location = new Point(22, 193);
+            labelstatus.Location = new Point(25, 257);
             labelstatus.Name = "labelstatus";
-            labelstatus.Size = new Size(78, 30);
+            labelstatus.Size = new Size(101, 38);
             labelstatus.TabIndex = 4;
             labelstatus.Text = "Status:";
             // 
@@ -536,9 +535,9 @@
             lblStudentName.BackColor = Color.Transparent;
             lblStudentName.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblStudentName.ForeColor = Color.Black;
-            lblStudentName.Location = new Point(192, 44);
+            lblStudentName.Location = new Point(219, 59);
             lblStudentName.Name = "lblStudentName";
-            lblStudentName.Size = new Size(40, 30);
+            lblStudentName.Size = new Size(50, 38);
             lblStudentName.TabIndex = 17;
             lblStudentName.Text = "---";
             // 
@@ -548,9 +547,9 @@
             lblGrade.BackColor = Color.Transparent;
             lblGrade.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblGrade.ForeColor = Color.Black;
-            lblGrade.Location = new Point(115, 90);
+            lblGrade.Location = new Point(131, 120);
             lblGrade.Name = "lblGrade";
-            lblGrade.Size = new Size(40, 30);
+            lblGrade.Size = new Size(50, 38);
             lblGrade.TabIndex = 18;
             lblGrade.Text = "---";
             // 
@@ -560,9 +559,9 @@
             lblSection.BackColor = Color.Transparent;
             lblSection.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSection.ForeColor = Color.Black;
-            lblSection.Location = new Point(120, 142);
+            lblSection.Location = new Point(137, 189);
             lblSection.Name = "lblSection";
-            lblSection.Size = new Size(40, 30);
+            lblSection.Size = new Size(50, 38);
             lblSection.TabIndex = 19;
             lblSection.Text = "---";
             // 
@@ -572,9 +571,9 @@
             lblStudentType.BackColor = Color.Transparent;
             lblStudentType.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblStudentType.ForeColor = Color.Black;
-            lblStudentType.Location = new Point(192, 240);
+            lblStudentType.Location = new Point(219, 320);
             lblStudentType.Name = "lblStudentType";
-            lblStudentType.Size = new Size(40, 30);
+            lblStudentType.Size = new Size(50, 38);
             lblStudentType.TabIndex = 33;
             lblStudentType.Text = "---";
             // 
@@ -584,9 +583,9 @@
             lblStatus.BackColor = Color.Transparent;
             lblStatus.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblStatus.ForeColor = Color.Black;
-            lblStatus.Location = new Point(106, 193);
+            lblStatus.Location = new Point(121, 257);
             lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(40, 30);
+            lblStatus.Size = new Size(50, 38);
             lblStatus.TabIndex = 20;
             lblStatus.Text = "---";
             // 
@@ -596,9 +595,9 @@
             LabelStudentType.BackColor = Color.Transparent;
             LabelStudentType.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             LabelStudentType.ForeColor = Color.Black;
-            LabelStudentType.Location = new Point(22, 240);
+            LabelStudentType.Location = new Point(25, 320);
             LabelStudentType.Name = "LabelStudentType";
-            LabelStudentType.Size = new Size(149, 30);
+            LabelStudentType.Size = new Size(190, 38);
             LabelStudentType.TabIndex = 32;
             LabelStudentType.Text = "Student Type:";
             // 
@@ -608,10 +607,9 @@
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Segoe UI", 17.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSearch.ForeColor = Color.Black;
-            btnSearch.Location = new Point(650, 84);
-            btnSearch.Margin = new Padding(3, 2, 3, 2);
+            btnSearch.Location = new Point(883, 111);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(99, 36);
+            btnSearch.Size = new Size(135, 48);
             btnSearch.TabIndex = 26;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = false;
@@ -620,10 +618,9 @@
             // txtStudentId
             // 
             txtStudentId.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtStudentId.Location = new Point(132, 84);
-            txtStudentId.Margin = new Padding(3, 2, 3, 2);
+            txtStudentId.Location = new Point(172, 114);
             txtStudentId.Name = "txtStudentId";
-            txtStudentId.Size = new Size(617, 36);
+            txtStudentId.Size = new Size(705, 43);
             txtStudentId.TabIndex = 12;
             // 
             // btnSave
@@ -632,10 +629,9 @@
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(228, 681);
-            btnSave.Margin = new Padding(3, 2, 3, 2);
+            btnSave.Location = new Point(261, 908);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(133, 45);
+            btnSave.Size = new Size(152, 60);
             btnSave.TabIndex = 11;
             btnSave.Text = "SAVE";
             btnSave.UseVisualStyleBackColor = false;
@@ -647,10 +643,9 @@
             btnCompute.FlatStyle = FlatStyle.Flat;
             btnCompute.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCompute.ForeColor = Color.White;
-            btnCompute.Location = new Point(23, 681);
-            btnCompute.Margin = new Padding(3, 2, 3, 2);
+            btnCompute.Location = new Point(26, 908);
             btnCompute.Name = "btnCompute";
-            btnCompute.Size = new Size(162, 45);
+            btnCompute.Size = new Size(185, 60);
             btnCompute.TabIndex = 10;
             btnCompute.Text = "COMPUTE";
             btnCompute.UseVisualStyleBackColor = false;
@@ -662,21 +657,20 @@
             lblStudentId.BackColor = Color.Transparent;
             lblStudentId.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStudentId.ForeColor = Color.Black;
-            lblStudentId.Location = new Point(12, 84);
+            lblStudentId.Location = new Point(14, 112);
             lblStudentId.Name = "lblStudentId";
-            lblStudentId.Size = new Size(124, 30);
+            lblStudentId.Size = new Size(158, 38);
             lblStudentId.TabIndex = 0;
             lblStudentId.Text = "Student ID:";
             // 
             // AssessmentForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
-            ClientSize = new Size(1386, 737);
+            ClientSize = new Size(1700, 983);
             Controls.Add(panel2);
             FormBorderStyle = FormBorderStyle.None;
-            Margin = new Padding(3, 2, 3, 2);
             Name = "AssessmentForm";
             Text = "AssessmentForm";
             panel2.ResumeLayout(false);
