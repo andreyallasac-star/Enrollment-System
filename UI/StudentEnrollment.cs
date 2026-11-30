@@ -74,7 +74,7 @@ namespace UI
             }
             else
             {
-                lblAssessmentStatus.Text = "NOT ASSESSED — \nGo to Assessment first";
+                lblAssessmentStatus.Text = "NOT ASSESSED — \nGo to Assessment\nfirst";
                 lblAssessmentStatus.ForeColor = Color.Crimson;
             }
 

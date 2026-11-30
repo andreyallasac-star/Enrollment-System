@@ -29,7 +29,7 @@ namespace BusinessLogic.Controller
             {
                 var assessment = _paymentRepo.GetLatestAssessment(studentId);
                 if (assessment == null)
-                    return (false, "NOT ASSESSED — Assess student first", null, 0m);
+                    return (false, "NOT ASSESSED —\nAssess student first", null, 0m);
 
                 decimal paid = _paymentRepo.GetTotalPaid(studentId, assessment.AssessmentId);
 
