@@ -361,5 +361,10 @@ namespace UI
             btnCancelEnrollment.Enabled = false;
             btnPrintCOR.Enabled = false;
         }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
