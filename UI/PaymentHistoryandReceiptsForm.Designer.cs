@@ -88,9 +88,10 @@
             panel1.Controls.Add(label1);
             panel1.Font = new Font("Segoe UI Symbol", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             panel1.ForeColor = Color.Black;
-            panel1.Location = new Point(2, 2);
+            panel1.Location = new Point(2, 3);
+            panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1344, 724);
+            panel1.Size = new Size(1536, 965);
             panel1.TabIndex = 0;
             // 
             // btnVoidPayment
@@ -99,9 +100,10 @@
             btnVoidPayment.FlatStyle = FlatStyle.Flat;
             btnVoidPayment.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnVoidPayment.ForeColor = Color.White;
-            btnVoidPayment.Location = new Point(797, 401);
+            btnVoidPayment.Location = new Point(911, 535);
+            btnVoidPayment.Margin = new Padding(3, 4, 3, 4);
             btnVoidPayment.Name = "btnVoidPayment";
-            btnVoidPayment.Size = new Size(176, 46);
+            btnVoidPayment.Size = new Size(231, 61);
             btnVoidPayment.TabIndex = 28;
             btnVoidPayment.Text = "Void Payment";
             btnVoidPayment.UseVisualStyleBackColor = false;
@@ -123,9 +125,11 @@
             gbReceipt.Controls.Add(lblReceiptID);
             gbReceipt.Controls.Add(lblDate);
             gbReceipt.Font = new Font("Segoe UI Symbol", 18F, FontStyle.Bold);
-            gbReceipt.Location = new Point(797, 16);
+            gbReceipt.Location = new Point(911, 21);
+            gbReceipt.Margin = new Padding(3, 4, 3, 4);
             gbReceipt.Name = "gbReceipt";
-            gbReceipt.Size = new Size(516, 371);
+            gbReceipt.Padding = new Padding(3, 4, 3, 4);
+            gbReceipt.Size = new Size(590, 495);
             gbReceipt.TabIndex = 27;
             gbReceipt.TabStop = false;
             gbReceipt.Text = "Official Receipt";
@@ -136,9 +140,9 @@
             label6.BackColor = Color.Transparent;
             label6.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(18, 53);
+            label6.Location = new Point(21, 71);
             label6.Name = "label6";
-            label6.Size = new Size(109, 28);
+            label6.Size = new Size(137, 35);
             label6.TabIndex = 12;
             label6.Text = "Receipt ID:";
             // 
@@ -148,9 +152,9 @@
             label8.BackColor = Color.Transparent;
             label8.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label8.ForeColor = Color.Black;
-            label8.Location = new Point(18, 101);
+            label8.Location = new Point(21, 135);
             label8.Name = "label8";
-            label8.Size = new Size(59, 28);
+            label8.Size = new Size(74, 35);
             label8.TabIndex = 14;
             label8.Text = "Date:";
             // 
@@ -160,9 +164,9 @@
             label9.BackColor = Color.Transparent;
             label9.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label9.ForeColor = Color.Black;
-            label9.Location = new Point(18, 145);
+            label9.Location = new Point(21, 193);
             label9.Name = "label9";
-            label9.Size = new Size(114, 28);
+            label9.Size = new Size(142, 35);
             label9.TabIndex = 15;
             label9.Text = "Student ID:";
             // 
@@ -172,9 +176,9 @@
             lblAmountPaid.BackColor = Color.Transparent;
             lblAmountPaid.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblAmountPaid.ForeColor = Color.Black;
-            lblAmountPaid.Location = new Point(172, 285);
+            lblAmountPaid.Location = new Point(197, 380);
             lblAmountPaid.Name = "lblAmountPaid";
-            lblAmountPaid.Size = new Size(86, 28);
+            lblAmountPaid.Size = new Size(108, 35);
             lblAmountPaid.TabIndex = 24;
             lblAmountPaid.Text = "<Label>";
             lblAmountPaid.TextAlign = ContentAlignment.MiddleRight;
@@ -185,9 +189,9 @@
             label10.BackColor = Color.Transparent;
             label10.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label10.ForeColor = Color.Black;
-            label10.Location = new Point(18, 190);
+            label10.Location = new Point(21, 253);
             label10.Name = "label10";
-            label10.Size = new Size(148, 28);
+            label10.Size = new Size(184, 35);
             label10.TabIndex = 16;
             label10.Text = "Student Name:";
             // 
@@ -197,9 +201,9 @@
             lblSection.BackColor = Color.Transparent;
             lblSection.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSection.ForeColor = Color.Black;
-            lblSection.Location = new Point(116, 235);
+            lblSection.Location = new Point(133, 313);
             lblSection.Name = "lblSection";
-            lblSection.Size = new Size(86, 28);
+            lblSection.Size = new Size(108, 35);
             lblSection.TabIndex = 23;
             lblSection.Text = "<Label>";
             // 
@@ -209,9 +213,9 @@
             label11.BackColor = Color.Transparent;
             label11.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label11.ForeColor = Color.Black;
-            label11.Location = new Point(18, 235);
+            label11.Location = new Point(21, 313);
             label11.Name = "label11";
-            label11.Size = new Size(84, 28);
+            label11.Size = new Size(106, 35);
             label11.TabIndex = 17;
             label11.Text = "Section:";
             // 
@@ -221,9 +225,9 @@
             lblStudentName.BackColor = Color.Transparent;
             lblStudentName.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblStudentName.ForeColor = Color.Black;
-            lblStudentName.Location = new Point(184, 190);
+            lblStudentName.Location = new Point(210, 253);
             lblStudentName.Name = "lblStudentName";
-            lblStudentName.Size = new Size(86, 28);
+            lblStudentName.Size = new Size(108, 35);
             lblStudentName.TabIndex = 22;
             lblStudentName.Text = "<Label>";
             // 
@@ -233,9 +237,9 @@
             label12.BackColor = Color.Transparent;
             label12.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label12.ForeColor = Color.Black;
-            label12.Location = new Point(18, 285);
+            label12.Location = new Point(21, 380);
             label12.Name = "label12";
-            label12.Size = new Size(135, 28);
+            label12.Size = new Size(170, 35);
             label12.TabIndex = 18;
             label12.Text = "Amount Paid:";
             // 
@@ -245,9 +249,9 @@
             lblStudentID.BackColor = Color.Transparent;
             lblStudentID.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblStudentID.ForeColor = Color.Black;
-            lblStudentID.Location = new Point(147, 145);
+            lblStudentID.Location = new Point(168, 193);
             lblStudentID.Name = "lblStudentID";
-            lblStudentID.Size = new Size(86, 28);
+            lblStudentID.Size = new Size(108, 35);
             lblStudentID.TabIndex = 21;
             lblStudentID.Text = "<Label>";
             // 
@@ -257,9 +261,9 @@
             lblReceiptID.BackColor = Color.Transparent;
             lblReceiptID.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblReceiptID.ForeColor = Color.Black;
-            lblReceiptID.Location = new Point(143, 53);
+            lblReceiptID.Location = new Point(163, 71);
             lblReceiptID.Name = "lblReceiptID";
-            lblReceiptID.Size = new Size(86, 28);
+            lblReceiptID.Size = new Size(108, 35);
             lblReceiptID.TabIndex = 19;
             lblReceiptID.Text = "<Label>";
             // 
@@ -269,9 +273,9 @@
             lblDate.BackColor = Color.Transparent;
             lblDate.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblDate.ForeColor = Color.Black;
-            lblDate.Location = new Point(88, 101);
+            lblDate.Location = new Point(101, 135);
             lblDate.Name = "lblDate";
-            lblDate.Size = new Size(86, 28);
+            lblDate.Size = new Size(108, 35);
             lblDate.TabIndex = 20;
             lblDate.Text = "<Label>";
             // 
@@ -281,9 +285,10 @@
             btnPrint.FlatStyle = FlatStyle.Flat;
             btnPrint.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPrint.ForeColor = Color.White;
-            btnPrint.Location = new Point(981, 401);
+            btnPrint.Location = new Point(1160, 535);
+            btnPrint.Margin = new Padding(3, 4, 3, 4);
             btnPrint.Name = "btnPrint";
-            btnPrint.Size = new Size(121, 46);
+            btnPrint.Size = new Size(138, 61);
             btnPrint.TabIndex = 25;
             btnPrint.Text = "Print";
             btnPrint.UseVisualStyleBackColor = false;
@@ -295,9 +300,10 @@
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClear.ForeColor = Color.Black;
-            btnClear.Location = new Point(218, 407);
+            btnClear.Location = new Point(249, 543);
+            btnClear.Margin = new Padding(3, 4, 3, 4);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(116, 40);
+            btnClear.Size = new Size(133, 53);
             btnClear.TabIndex = 11;
             btnClear.Text = "Clear";
             btnClear.UseVisualStyleBackColor = false;
@@ -309,9 +315,10 @@
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(59, 407);
+            btnSearch.Location = new Point(67, 543);
+            btnSearch.Margin = new Padding(3, 4, 3, 4);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(128, 40);
+            btnSearch.Size = new Size(146, 53);
             btnSearch.TabIndex = 10;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = false;
@@ -323,11 +330,12 @@
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5, Column6 });
-            dataGridView1.Location = new Point(3, 462);
+            dataGridView1.Location = new Point(3, 616);
+            dataGridView1.Margin = new Padding(3, 4, 3, 4);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(1323, 227);
+            dataGridView1.Size = new Size(1512, 330);
             dataGridView1.StandardTab = true;
             dataGridView1.TabIndex = 9;
             dataGridView1.CellClick += dataGridView1_CellClick;
@@ -374,9 +382,10 @@
             // 
             dtpDateTo.CalendarFont = new Font("Segoe UI Symbol", 12F);
             dtpDateTo.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dtpDateTo.Location = new Point(179, 265);
+            dtpDateTo.Location = new Point(205, 353);
+            dtpDateTo.Margin = new Padding(3, 4, 3, 4);
             dtpDateTo.Name = "dtpDateTo";
-            dtpDateTo.Size = new Size(363, 34);
+            dtpDateTo.Size = new Size(414, 41);
             dtpDateTo.TabIndex = 8;
             // 
             // label5
@@ -385,9 +394,9 @@
             label5.BackColor = Color.Transparent;
             label5.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(59, 271);
+            label5.Location = new Point(67, 361);
             label5.Name = "label5";
-            label5.Size = new Size(86, 28);
+            label5.Size = new Size(108, 35);
             label5.TabIndex = 7;
             label5.Text = "Date To:";
             // 
@@ -395,25 +404,28 @@
             // 
             dtpDateFrom.CalendarFont = new Font("Segoe UI Symbol", 12F);
             dtpDateFrom.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dtpDateFrom.Location = new Point(179, 208);
+            dtpDateFrom.Location = new Point(205, 277);
+            dtpDateFrom.Margin = new Padding(3, 4, 3, 4);
             dtpDateFrom.Name = "dtpDateFrom";
-            dtpDateFrom.Size = new Size(335, 34);
+            dtpDateFrom.Size = new Size(382, 41);
             dtpDateFrom.TabIndex = 6;
             // 
             // txtReceiptId
             // 
             txtReceiptId.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtReceiptId.Location = new Point(179, 149);
+            txtReceiptId.Location = new Point(205, 199);
+            txtReceiptId.Margin = new Padding(3, 4, 3, 4);
             txtReceiptId.Name = "txtReceiptId";
-            txtReceiptId.Size = new Size(335, 34);
+            txtReceiptId.Size = new Size(382, 41);
             txtReceiptId.TabIndex = 5;
             // 
             // txtStudentId
             // 
             txtStudentId.Font = new Font("Segoe UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtStudentId.Location = new Point(179, 92);
+            txtStudentId.Location = new Point(205, 123);
+            txtStudentId.Margin = new Padding(3, 4, 3, 4);
             txtStudentId.Name = "txtStudentId";
-            txtStudentId.Size = new Size(335, 34);
+            txtStudentId.Size = new Size(382, 41);
             txtStudentId.TabIndex = 4;
             // 
             // label4
@@ -422,9 +434,9 @@
             label4.BackColor = Color.Transparent;
             label4.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.Black;
-            label4.Location = new Point(59, 208);
+            label4.Location = new Point(67, 277);
             label4.Name = "label4";
-            label4.Size = new Size(112, 28);
+            label4.Size = new Size(140, 35);
             label4.TabIndex = 3;
             label4.Text = "Date From:";
             // 
@@ -434,9 +446,9 @@
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(59, 149);
+            label3.Location = new Point(67, 199);
             label3.Name = "label3";
-            label3.Size = new Size(109, 28);
+            label3.Size = new Size(137, 35);
             label3.TabIndex = 2;
             label3.Text = "Receipt ID:";
             // 
@@ -446,9 +458,9 @@
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(59, 92);
+            label2.Location = new Point(67, 123);
             label2.Name = "label2";
-            label2.Size = new Size(114, 28);
+            label2.Size = new Size(142, 35);
             label2.TabIndex = 1;
             label2.Text = "Student ID:";
             // 
@@ -458,19 +470,20 @@
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(14, 16);
+            label1.Location = new Point(16, 21);
             label1.Name = "label1";
-            label1.Size = new Size(439, 41);
+            label1.Size = new Size(542, 50);
             label1.TabIndex = 0;
             label1.Text = "Payment History and Receipts";
             // 
             // PaymentHistoryandReceiptsForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1370, 749);
+            ClientSize = new Size(1566, 999);
             Controls.Add(panel1);
             ForeColor = Color.Black;
+            Margin = new Padding(3, 4, 3, 4);
             Name = "PaymentHistoryandReceiptsForm";
             Text = "PaymentHistoryandReceiptsForm";
             panel1.ResumeLayout(false);

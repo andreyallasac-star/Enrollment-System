@@ -58,9 +58,9 @@
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(12, 20);
+            label1.Location = new Point(14, 27);
             label1.Name = "label1";
-            label1.Size = new Size(248, 45);
+            label1.Size = new Size(311, 54);
             label1.TabIndex = 0;
             label1.Text = "Student Report";
             // 
@@ -70,9 +70,9 @@
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(12, 85);
+            label2.Location = new Point(14, 113);
             label2.Name = "label2";
-            label2.Size = new Size(168, 32);
+            label2.Size = new Size(210, 41);
             label2.TabIndex = 1;
             label2.Text = "Report Filters";
             // 
@@ -82,9 +82,9 @@
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.Black;
-            label3.Location = new Point(12, 132);
+            label3.Location = new Point(14, 176);
             label3.Name = "label3";
-            label3.Size = new Size(140, 30);
+            label3.Size = new Size(179, 38);
             label3.TabIndex = 2;
             label3.Text = "Grade Level*";
             // 
@@ -94,9 +94,9 @@
             label4.BackColor = Color.Transparent;
             label4.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.Black;
-            label4.Location = new Point(528, 132);
+            label4.Location = new Point(603, 176);
             label4.Name = "label4";
-            label4.Size = new Size(97, 30);
+            label4.Size = new Size(122, 38);
             label4.TabIndex = 3;
             label4.Text = "Section*";
             // 
@@ -105,9 +105,10 @@
             cmbGradeLevel.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbGradeLevel.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbGradeLevel.FormattingEnabled = true;
-            cmbGradeLevel.Location = new Point(12, 164);
+            cmbGradeLevel.Location = new Point(14, 219);
+            cmbGradeLevel.Margin = new Padding(3, 4, 3, 4);
             cmbGradeLevel.Name = "cmbGradeLevel";
-            cmbGradeLevel.Size = new Size(445, 38);
+            cmbGradeLevel.Size = new Size(508, 45);
             cmbGradeLevel.TabIndex = 4;
             // 
             // cmbSection
@@ -115,9 +116,10 @@
             cmbSection.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSection.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbSection.FormattingEnabled = true;
-            cmbSection.Location = new Point(528, 164);
+            cmbSection.Location = new Point(603, 219);
+            cmbSection.Margin = new Padding(3, 4, 3, 4);
             cmbSection.Name = "cmbSection";
-            cmbSection.Size = new Size(457, 38);
+            cmbSection.Size = new Size(522, 45);
             cmbSection.TabIndex = 5;
             // 
             // btnGenerateReport
@@ -126,9 +128,10 @@
             btnGenerateReport.FlatStyle = FlatStyle.Flat;
             btnGenerateReport.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             btnGenerateReport.ForeColor = Color.Black;
-            btnGenerateReport.Location = new Point(528, 257);
+            btnGenerateReport.Location = new Point(603, 343);
+            btnGenerateReport.Margin = new Padding(3, 4, 3, 4);
             btnGenerateReport.Name = "btnGenerateReport";
-            btnGenerateReport.Size = new Size(164, 38);
+            btnGenerateReport.Size = new Size(214, 51);
             btnGenerateReport.TabIndex = 6;
             btnGenerateReport.Text = "Generate Report";
             btnGenerateReport.UseVisualStyleBackColor = false;
@@ -140,9 +143,9 @@
             label5.BackColor = Color.Transparent;
             label5.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(12, 320);
+            label5.Location = new Point(14, 427);
             label5.Name = "label5";
-            label5.Size = new Size(187, 32);
+            label5.Size = new Size(234, 41);
             label5.TabIndex = 7;
             label5.Text = "Student Report";
             // 
@@ -169,13 +172,14 @@
             dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             dataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
-            dataGridView1.Location = new Point(12, 354);
+            dataGridView1.Location = new Point(14, 472);
+            dataGridView1.Margin = new Padding(3, 4, 3, 4);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
             dataGridViewCellStyle4.BackColor = Color.White;
             dataGridViewCellStyle4.ForeColor = Color.Black;
             dataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle4;
-            dataGridView1.Size = new Size(1314, 328);
+            dataGridView1.Size = new Size(1502, 437);
             dataGridView1.TabIndex = 8;
             // 
             // Column1
@@ -219,9 +223,9 @@
             label6.BackColor = Color.Transparent;
             label6.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(12, 223);
+            label6.Location = new Point(14, 297);
             label6.Name = "label6";
-            label6.Size = new Size(128, 30);
+            label6.Size = new Size(164, 38);
             label6.TabIndex = 9;
             label6.Text = "School Year";
             // 
@@ -230,9 +234,10 @@
             cmbSchoolYear.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSchoolYear.Font = new Font("Segoe UI Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             cmbSchoolYear.FormattingEnabled = true;
-            cmbSchoolYear.Location = new Point(12, 257);
+            cmbSchoolYear.Location = new Point(14, 343);
+            cmbSchoolYear.Margin = new Padding(3, 4, 3, 4);
             cmbSchoolYear.Name = "cmbSchoolYear";
-            cmbSchoolYear.Size = new Size(445, 38);
+            cmbSchoolYear.Size = new Size(508, 45);
             cmbSchoolYear.TabIndex = 10;
             // 
             // btnExportCsv
@@ -241,9 +246,10 @@
             btnExportCsv.FlatStyle = FlatStyle.Flat;
             btnExportCsv.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             btnExportCsv.ForeColor = Color.Black;
-            btnExportCsv.Location = new Point(716, 257);
+            btnExportCsv.Location = new Point(835, 343);
+            btnExportCsv.Margin = new Padding(3, 4, 3, 4);
             btnExportCsv.Name = "btnExportCsv";
-            btnExportCsv.Size = new Size(164, 38);
+            btnExportCsv.Size = new Size(187, 51);
             btnExportCsv.TabIndex = 11;
             btnExportCsv.Text = "Export CSV";
             btnExportCsv.UseVisualStyleBackColor = false;
@@ -251,10 +257,10 @@
             // 
             // StudentInformationReport
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(1370, 562);
+            ClientSize = new Size(1566, 913);
             Controls.Add(btnExportCsv);
             Controls.Add(cmbSchoolYear);
             Controls.Add(label6);
@@ -267,6 +273,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "StudentInformationReport";
             Text = "StudentInformationReport";
             Load += StudentInformationReport_Load;

@@ -197,7 +197,7 @@ namespace UI
                         cmbGradeLevel.Items.AddRange(new object[] { "Grade 8", "Grade 9", "Grade 10" });
                         cmbGradeLevel.SelectedIndex = 0;
                         cmbGradeLevel.Enabled = true;
-                        lblPrereqStatus.Text = "No prior grades encoded — click Encode Grades";
+                        lblPrereqStatus.Text = "No prior grades encoded —\n click Encode Grades";
                         lblPrereqStatus.ForeColor = Color.DarkOrange;
                     }
                     else if (_currentStanding.PromotionStatus == "Promoted")
@@ -268,7 +268,7 @@ namespace UI
                         cmbGradeLevel.Items.AddRange(new object[] { "Grade 7", "Grade 8", "Grade 9", "Grade 10" });
                         cmbGradeLevel.SelectedIndex = 0;
                         cmbGradeLevel.Enabled = true;
-                        lblPrereqStatus.Text = "Transferee — Select Grade or Encode Prior Grades";
+                        lblPrereqStatus.Text = "Transferee — \nSelect Grade or Encode Prior Grades";
                         lblPrereqStatus.ForeColor = Color.DarkOrange;
                     }
                 }
