@@ -21,9 +21,6 @@ namespace UI
             cmbGradeCompleted.Items.AddRange(new string[] { "Grade 7", "Grade 8", "Grade 9", "Grade 10" });
             cmbGradeCompleted.SelectedIndex = 0;
 
-            dgvFees.CellClick += dgvFees_CellClick;
-            dgvDiscounts.CellClick += dgvDiscounts_CellClick;
-
             LoadAllSettings();
         }
 
