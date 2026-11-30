@@ -110,7 +110,7 @@
             panel2.Location = new Point(0, 0);
             panel2.Margin = new Padding(3, 2, 3, 2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1507, 737);
+            panel2.Size = new Size(1386, 737);
             panel2.TabIndex = 1;
             panel2.Paint += panel2_Paint;
             // 
@@ -130,7 +130,7 @@
             gbSection.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             gbSection.Location = new Point(993, 140);
             gbSection.Name = "gbSection";
-            gbSection.Size = new Size(483, 530);
+            gbSection.Size = new Size(502, 530);
             gbSection.TabIndex = 42;
             gbSection.TabStop = false;
             gbSection.Text = "Section";
@@ -140,7 +140,7 @@
             lstFailedSubjects.FormattingEnabled = true;
             lstFailedSubjects.Location = new Point(54, 260);
             lstFailedSubjects.Name = "lstFailedSubjects";
-            lstFailedSubjects.Size = new Size(362, 132);
+            lstFailedSubjects.Size = new Size(420, 132);
             lstFailedSubjects.TabIndex = 46;
             // 
             // lblPrereqStatus
@@ -173,7 +173,7 @@
             lblSectionCapacity.BackColor = Color.Transparent;
             lblSectionCapacity.Font = new Font("Segoe UI Semibold", 12.2F, FontStyle.Bold);
             lblSectionCapacity.ForeColor = Color.Black;
-            lblSectionCapacity.Location = new Point(190, 155);
+            lblSectionCapacity.Location = new Point(159, 149);
             lblSectionCapacity.Name = "lblSectionCapacity";
             lblSectionCapacity.Size = new Size(106, 23);
             lblSectionCapacity.TabIndex = 40;
@@ -673,7 +673,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
-            ClientSize = new Size(1507, 737);
+            ClientSize = new Size(1386, 737);
             Controls.Add(panel2);
             FormBorderStyle = FormBorderStyle.None;
             Margin = new Padding(3, 2, 3, 2);
